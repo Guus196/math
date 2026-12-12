@@ -1,0 +1,1076 @@
+% Standalone review draft. Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm,top=28mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{24,49,74}
+\definecolor{accent}{RGB}{12,100,95}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+pdfauthor={Jasper Groen},pdftitle={Fixed-multiplicity finiteness for ordinary Littlewood--Richardson stretching}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Jasper Groen\quad\textbar\quad Littlewood--Richardson stretching}
+\fancyhead[R]{\small\color{ink}Version 0.2\quad 12 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{accent} RESEARCH MANUSCRIPT\quad / \quad VERSION 0.2\quad / \quad 12 DECEMBER 2026}
+\vspace{1.1em}
+
+\noindent{\LARGE\bfseries\color{ink}Fixed-multiplicity finiteness for ordinary\\[3pt]
+Littlewood--Richardson stretching\par}
+\vspace{.8em}
+\noindent{\large Jasper Groen}\par
+\vspace{1.2em}
+\noindent\textbf{Abstract.}
+We address the finiteness assertion of Conjecture 3.3 of King, Tollu
+and Toumazet. Fix a positive integer \(c\). We propose a proof that only finitely many
+polynomials \(t\mapsto c^{t\nu}_{t\lambda,t\mu}\) occur among all triples of
+partitions with \(c^\nu_{\lambda,\mu}=c\), with no restriction on the rank.
+We separate a combinatorial equivalence, between finiteness and bounded
+degree, from a geometric argument for a uniform bound. The latter proceeds
+by induction on the multiplicity of an orthogonal pair of representations
+of an acyclic quiver. The key steps involve the factorization of a universal
+determinant, monodromy of marked subrepresentations and a bound on the
+irregularity of a factor of a linear incidence. The proposed bound is
+non-effective. We also give a separate criterion for finiteness in terms
+of sections of integral hive fibres.
+\vspace{1em}
+
+\noindent\textbf{Proposed finiteness theorem.}
+For each \(c\geq 1\) there is a finite set \(\mathcal F_c\subset\mathbb Q[t]\)
+such that for every triple of finite partitions with \(c^\nu_{\lambda,\mu}=c\)
+there is one \(P\in\mathcal F_c\) satisfying
+\[
+                  c^{t\nu}_{t\lambda,t\mu}=P(t)
+                  \qquad\text{for all integers }t\geq 1 .
+\]
+In particular, the second value is bounded in terms of \(c\) alone.
+Finiteness alone does not determine the members of \(\mathcal F_3\).
+The companion value-three manuscript addresses that classification.
+\vspace{1em}
+
+\noindent\textbf{Verification status.}
+The general degree bound in Theorem H.3 is a proposed geometric proof
+for independent scrutiny. The formal companion verifies the finiteness
+reduction, including a separate criterion in Section K. It leaves the
+uniform bound open. No result here relies on the value-three classification.
+The research, drafting and formalization used AI assistance, including
+GPT Astra and Claude Opus. The author is responsible for the mathematical
+claims. This manuscript has not been peer reviewed.
+The \href{https://github.com/JasperG134/math/tree/ktt-v0.2/formal}{Lean sources and verification guide} are available on GitHub.
+\vspace{1em}
+
+\noindent\textbf{How the two bounds interact.}
+For a fixed triple it is easy to allow the degree to grow with the number
+of rows. The difficulty is to remove this dependence. Section B uses
+short moves between integral hives to control the values of the polynomial
+once its degree is known. In the other direction, the quiver argument
+tracks two degrees simultaneously, one for the original triple and one
+for its conjugate. A putative failure at the smallest multiplicity must
+survive passage to stable pairs. A prime determinant then leads to the
+incidence bound of Sections~F and~G. In the reducible case,
+Section~H lowers the multiplicity.
+\clearpage
+\tableofcontents
+\medskip
+\section{Introduction}
+For finite partitions \(\lambda,\mu,\nu\), let \(c^\nu_{\lambda,\mu}\) be the
+coefficient of \(s_\nu\) in the product of Schur functions \(s_\lambda s_\mu\).
+Dilation multiplies every part by the same nonnegative integer. We use
+\(P(t)\) for the corresponding coefficient and write \(c=P(1)\).
+
+For example, at \(c=3\) the polynomials \(2t+1\) and
+\(\binom{t+2}{2}\) already differ at \(t=2\). The companion
+paper~\cite{src5} addresses why these should be the only two.
+Here the question is what keeps the set of laws finite when the
+partitions have arbitrarily many rows. Even an affirmative answer
+for every fixed rank would leave this question open.
+
+Conjecture 3.3 of King, Tollu and Toumazet~\cite{src1} asks for fixed-multiplicity finiteness and also makes predictions for small multiplicities. We treat its general finiteness assertion for ordinary LR coefficients, without reclassifying the value-three cases. Garber--Pak--Slonim, \S{}\S{}1.2 and 8.2~\cite{src2} distinguish the general LR problem from their Kostka finiteness theorem and ask even for a bound on the second value. For zero multiplicity the saturation theorem gives identically zero at positive scales. The independent monomial nonnegativity problem is KTT Conjecture 3.1. See Ferudun~\cite{src3} for the bounded-length result. Rassart, Corollary 4.2~\cite{src4} supplies polynomiality in the LR setting.
+
+\textbf{Order of the proof.} The argument in H uses a minimal counterexample from E.2 and G.1. The main route to D.1 uses D.2--D.3 and J. The alternative in D.4--D.6 is supplementary.
+
+\begin{enumerate}
+\item I collects the basic quotient and flag facts and the base-locus lemma. Its flagged vanishing input is proved independently in H.1.
+\item A.1, the localization argument in A.2, and C--E give one-sided degree transfer for general quivers. In E only C and A are needed. Section B is an elementary hive argument turning the eventual degree bound into finiteness.
+\item D.1 is independent of quivers. Either read D.2--D.6, or read D.2--D.3 and J, the finite-order version. The latter is a direct argument in ordinary function fields.
+\item F treats a single intersection type. The incidence facts before imposing that type are marked explicitly in F.2--F.3 and used in G to deduce the type condition for a prime determinant on a primitive pair.
+\item Section L gives an independent route to the determinant-rank step of G.4. It can replace G.2 and G.3 for that step.
+\item H reduces the several-prime case and finishes by induction on the base count. No argument assumes normal generation of an invariant ring, smoothness of an initial quotient, or positivity of a Todd class.
+\end{enumerate}
+
+The companion manuscripts Groen, value-three manuscript~\cite{src5} and the four--five extension~\cite{src6} supply the initial geometric constructions. We spell out the inputs used here. No small-multiplicity classification from those sources is required.
+
+\section{A. The anticanonical base locus and cubic positivity}
+
+Let \(Q\) be a finite acyclic quiver over the complex numbers, \(d\) a sincere dimension vector (positive at each vertex) and \(\theta\) a weight with \(\theta(d)=0\). Stability means strict negativity on proper nonzero subobjects, semistability weak negativity. A stable dimension means one admitting a stable representation. Write \(\langle a,b\rangle=\sum a_i b_i-\sum_{i\to j}a_i b_j\), \(q(a)=\langle a,a\rangle\), and let \(R_d\) be the affine representation space. Use the character \(\prod_i\det(g_i)^{\theta_i}\) on functions under inverse pullback. Section C also permits zeros in the dimension vectors and explicitly reduces to sincere support.
+
+\textbf{Lemma A.1.} Suppose \(R_d^s=R_d^{ss}\ne\varnothing\), and its complement in \(R_d\) has codimension at least two. On the smooth projective quotient \(X\) of dimension \(D=1-q(d)\), the stable base locus of \(-K_X\) has codimension at least three.
+
+\textbf{Proof.} The group modulo common scalars acts freely on the stable locus and the geometric quotient is a principal bundle in the étale topology. The tangent exact sequence and the trivial determinant of the adjoint representation show that \(-K_X\) descends from
+\[
+\kappa(e)=\langle d,e\rangle-\langle e,d\rangle .
+\]
+Indeed each arrow \(i\to j\) contributes \(d_j e_i-d_i e_j\) in the semi-invariant convention. By King's criterion sections from positive multiples of this character have no common zero on the \(\kappa\)-semistable locus.
+
+If a stable \(W\) is \(\kappa\)-unstable, take a subrepresentation \(E\) of dimension \(e\) with \(\kappa(e)>0\), and write \(F=W/E\) of dimension \(f\). Set \(p=-\langle f,e\rangle\), \(r=-\langle e,f\rangle\), so \(r>p\). Consider the usual closed incidence of subrepresentations of dimension \(f\) over the product of Grassmannians. It is an irreducible vector bundle of dimension \(\dim R_d-p\), by counting the zero matrix blocks. Its image lies in the unstable locus since \(\theta(f)>0\). At \(F\subset F\oplus E\) the tangent space to the projection fibre is \(\operatorname{Hom}(F,E)=0\), as the graph equation shows. A nonzero such map would give a nonzero square-zero endomorphism of the stable object \(W\). Thus the projection is generically finite onto its image, and \(p\ge2\). The corresponding incidence for subdimension \(e\) has dimension \(\dim R_d-r\le\dim R_d-3\). There are finitely many possible dimensions, and passing to the geometric quotient preserves codimension of these invariant loci. This proves the assertion. \(\square\)
+
+\textbf{Corollary A.2.} Ordinary LR stretching has nonnegative monomial coefficients whenever its degree is at most three, without a rank or multiplicity bound.
+
+\textbf{Proof.} Use the three-flag realization and the Derksen--Weyman stable decomposition as in \S{}2 of the companion manuscript Groen~\cite{src5}, only in the weight direction. A real stable summand has function 1, an isotropic summand has a projective normal unirational curve as its quotient, hence a projective line and function \(at+1\) with \(a>0\). A multiplicity \(m\) for such a summand contributes \(\binom{at+m}{m}\). Nonisotropic imaginary factors are single, and the degree of the product is the sum of factor dimensions by Hilbert asymptotics. Degree at most two also follows directly for the original LR polynomial by rational Ehrhart theory after an integral dilation. For an individual stable factor of dimension at most three we argue as follows.
+
+The case of dimension one was handled above. In dimensions two and three \(q(d)=-1,-2\), respectively, so \(d\) is indivisible. Perturb the weight by a small generic rational amount in \(d^\perp\) and clear denominators. The original stable locus remains stable, and the new semistable locus is stable and contained in the old semistable locus, by finiteness of possible subdimensions. This gives a projective birational map to the original normal quotient, isomorphic over the original stable open. The original polarization pulls back to a nef big bundle \(L\) with the same spaces of sections by normality. Remove zero vertices. If the perturbed stable complement has a divisor, localize as below until the hypotheses of Lemma A.1 hold for this same smooth variety.
+
+For completeness, if an irreducible divisor lies in the unstable locus, its equation \(u\) is a semi-invariant since the group is connected. The principal open \(R_d[u^{-1}]\) has only constant invariants by restriction to the stable quotient, which is projective. Luna's zero-dimensional quotient corollary identifies that smooth affine open with the bundle induced from the normal slice at its unique closed orbit \(P\). Writing \(P=\bigoplus B_i^{n_i}\) into pairwise nonisomorphic indecomposables, reductivity of its stabilizer kills the radical of its endomorphism algebra. Thus the \(B_i\) are pairwise Hom-orthogonal bricks, the stabilizer is \(\prod GL(n_i)\), and the slice is the Ext-quiver representation space of dimension \((n_i)\), by the hereditary Hom--Ext sequence. Its quiver is acyclic since any cycle would give a nonconstant trace invariant. The graded ring on the open for the perturbed weight is the old graded ring. Indeed each regular semi-invariant there gives a section on the stable quotient, some sufficiently divisible power of which is a polynomial by the Proj theorem, so integral closedness makes the function polynomial. Restriction to the slice identifies this graded ring with that for the restricted character. Under the induced bundle isomorphism the two semistable loci correspond and stabilizers agree, so stable equals semistable on the slice as well. The dimension vectors of the bricks are independent by triangularity of their Euler matrix, and are annihilated by the nonzero weight of \(u\), since \(u(P)\ne0\). Thus the number of vertices strictly drops. This is just the fixed-dimension portion of Groen, Appendix B, ``An unstable divisor'', with no condition on the original multiplicity.
+
+In dimension at most three Lemma A.1 makes the anticanonical stable base locus finite or empty. No curve can be contained in it, hence \(-K_X\) is nef. Riemann--Roch on this smooth model computes the polynomial in question. In fact higher direct images of the structure sheaf vanish since the original quotient has rational singularities by Boutot's theorem applied to affine GIT charts. Alternatively Kawamata--Viehweg vanishing applies on the model to \(tL-K_X\), nef and big for \(t>0\). The constant is one by unirationality. The two highest terms come from \(L^D/D!\) and \((-K_X)L^{D-1}/(2(D-1)!)\). In dimension three the remaining linear coefficient is
+\[
+\frac{(K_X^2+c_2(T_X))L}{12}\ge0
+\]
+by Ou, Corollary 1.5~\cite{src7}. This proves the claim. \(\square\)
+
+\section{B. A rank-independent equivalence for finiteness}
+
+\textbf{Theorem B.1.} At fixed positive initial LR coefficient \(c\), the following assertions are equivalent over all ranks.
+
+\begin{enumerate}
+\item There are finitely many ordinary stretching polynomials.
+\item The degrees of those polynomials are bounded.
+\item The relative dimensions of the hive polytopes are bounded.
+\end{enumerate}
+
+More quantitatively, if \(d=\deg P>0\), put \(M_d=2^{d-1}(d-1)!\). Then
+\[
+ P(t)\le [1+2td M_d(c+d-1)]^d \qquad(t\in\mathbb Z_{\ge0}).
+\]
+In particular a degree bound alone would answer Garber--Pak--Slonim \S{}8.2 and imply full finiteness. This does not require bounded rank, vertex integrality or any coefficient sign.
+
+\textbf{Proof.} By Rassart's polynomiality theorem~\cite{src4} and the Knutson--Tao hive interpretation~\cite{src8}, \(P\) is the Ehrhart polynomial of a rational polytope \(H\) of relative dimension \(d\). The degree follows also by clearing all vertex denominators and applying the integral Ehrhart theorem. For \(d=0\) there is just the constant 1.
+
+Use integral edge throughputs for the hives as in Bürgisser--Ikenmeyer, \S{}\S{}2--3, Theorem 3.12~\cite{src9} and Ikenmeyer, Theorem 2.15~\cite{src10}. A rhombus slack is a signed sum of two throughputs. At fixed boundary, each edge of the connected graph on integer hives has throughput differences in \(\{-1,0,1\}\), since a cycle visits a white vertex at most once. Choose one integral hive \(h_0\) at the original scale. For a common denominator \(N\), the lattice points of \(NH\) span its affine hull, since they include every vertex. By graph connectedness at that scale, edge differences therefore span \(\operatorname{lin}(H-H)\). Pick \(d\) independent ones and make them the columns of \(B\), \textbf{without dividing by} \(N\). The resulting coordinates \(h=h_0+By\) identify \(H\) with a bounded polytope
+\[
+ S=\{y\in\mathbb R^d: Ay\le b\},\qquad |A_{ij}|\le2,\quad A,b\text{ integral},\quad b\ge0.
+\]
+Here the affine flow and boundary equalities are automatic. Integral \(y\) give integral hives. The converse is unnecessary.
+
+Fix \(y\in S\). Take a closed chamber of the central arrangement of all nonzero rows of \(A\) and all coordinate hyperplanes which contains \(y\). It is pointed, and each of its extreme rays has an integral generator of sup norm at most \(M_d\) by the signed maximal minors of \(d-1\) independent hyperplanes. By conic Carathéodory write \(y=\sum_{j=1}^s a_jv_j\) with \(s\le d\), \(a_j\ge0\), and independent such generators. Reducing any subset of the coefficients while keeping them nonnegative leaves the point in \(S\), because for each row the contributions have a common weak sign and the bound is nonnegative. From zero, successively add \(\lfloor a_j\rfloor\) copies of the corresponding generators. All partial sums are distinct integral points in \(S\), hence \(\sum_j\lfloor a_j\rfloor\le c-1\). This gives \(\|y\|_\infty\le M_d(c+d-1)\). Project the throughput vectors onto any \(d\) independent rows of \(B\). This is injective on the affine hull. At scale \(t\) the projected integral coordinates relative to \(th_0\) have absolute value at most \(tdM_d(c+d-1)\), giving the bound even if the chosen columns generate a proper sublattice. With bounded degree, finitely many possibilities at each of \(0,1,\ldots,d\) give finitely many polynomials by interpolation. The remaining implications are immediate. \(\square\)
+
+\section{C. A quantitative transfer between the two degrees}
+
+\subsection{C.1. Statement}
+
+Take a finite acyclic quiver and two nonnegative dimension vectors \(a,b\) with \(\langle a,b\rangle=0\). Put \(\theta_a=\langle a,-\rangle\), \(\sigma_b=-\langle-,b\rangle\), and use the standard reciprocity notation
+\[
+ a\circ b=\dim\mathrm{SI}(Q,b)_{\theta_a}
+ =\dim\mathrm{SI}(Q,a)_{\sigma_b}.
+\]
+Suppose \(c=a\circ b>0\). Write
+\[
+ A(t)=a\circ(tb),\qquad B(s)=(sa)\circ b.
+\]
+Write \(d_A,d_B\) for the growth degrees, i.e. dimensions of the two projective quotients. The letters \(A,B\) in this section denote functions. For LR take the three-flag pair as in Groen \S{}2~\cite{src5}. Then \(A\) is ordinary LR stretching and \(B\) ordinary stretching after simultaneous conjugation of the three partitions. Indeed repeating each row \(s\) times is conjugate to scaling the conjugate shape by \(s\), and inserting intermediate flag spaces of weight zero does not change the invariants, by contraction of successive linear maps. Neither output of a reduction below needs to be a flag quiver.
+
+\textbf{Theorem C.} Suppose \(D\ge \max(2,d_B)\) and \(M\ge B(D)\). There is an upper bound for \(d_A\) depending only on \(D,M\), uniform in the quiver. For example, put
+\[
+ m=2^{D+1}(D+1)!(D+1),\quad
+ R=2^D M,\quad
+ T=2+m^{D-2}R+(D m^{D-1}R)^2 .
+\]
+Then \(d_A\le cT\).
+
+\textbf{LR consequence.} At fixed positive \(c\), bounding \(\min(d_A,d_B)\) is equivalent to finiteness of the ordinary LR stretching polynomials. Indeed interchange the partitions with their conjugates if needed. Theorem B.1 bounds \(B(D)\) uniformly when \(d_B\le D\). Apply Theorem C, then B.1 again. Conversely finiteness bounds both degrees, since the collection of triples is invariant under simultaneous conjugation.
+
+Here and below we use the spanning theorem for Schofield determinants, reciprocity, the quiver saturation theorem, generalized Fulton, and the stable decomposition and scaling formulas of Derksen--Weyman, Theorems 2.3, 2.23, 3.20 and Propositions 3.16--3.18~\cite{src11} (see also the published article~\cite{src12}). The arguments will only use leading asymptotics, except where we explicitly identify a Hilbert function with a polynomial by vanishing.
+
+\subsection{C.2. Reduction preserving bounds}
+
+Suppose there is a counterexample for fixed \(D,M\), choosing one lexicographically minimal in the number of vertices, then \(|a|+|b|\), where \(|v|=\sum v_i\). When \(c=1\) generalized Fulton settles the assertion. The functions are nondecreasing by multiplication by a fixed nonzero semi-invariant in the respective domains, so \(c\le M\).
+
+First one may take both vectors sincere. Deleting vertices outside the support of \(b\) preserves the representation spaces for all \(tb\), with the weight restricted. On sincere support the restricted effective weight is \(\langle a',-\rangle\) for a nonnegative vector \(a'\) by determinant spanning and unimodularity of the Euler matrix. The same argument for \(a\) uses the opposite quiver and dual representations, interchanging the two functions.
+
+Both vectors are stable for their respective weights. To check this, write the \(\sigma_b\)-stable decomposition \(a=\sum_i n_i\cdot a_i\). For \(A_i(t)=a_i\circ(tb), B_i(s)=(sa_i)\circ b, c_i=a_i\circ b\), the formulas are
+\[
+ A(t)=\prod_i\binom{A_i(t)+n_i-1}{n_i},\qquad
+ B(s)=\prod_{q(a_i)\ge0}\binom{c_i+sn_i-1}{sn_i}
+       \prod_{q(a_i)<0}B_i(s).
+\]
+Here \(n_i=1\) for negative self-pairing, and \(B_i(s)=\binom{c_i+s-1}{s}\) for nonnegative self-pairing. In a proper decomposition each smaller pair has \(B_i\le B\) pointwise, hence satisfies both bounds on the second axis. The first degrees add with weights \(n_i\). Indices with \(c_i=1\) have degree zero. A repeated nontrivial factor is isotropic and \(d_{A_i}=1\), so its contribution \(n_i\) is at most \(\binom{c_i+n_i-1}{n_i}\). A single factor contributes at most \(c_i T\) by minimality. The sum of the nontrivial base factors is at most their product \(c\), since each is at least two (also valid with just one). This proves \(d_A\le cT\). If \(b\) decomposes instead, the same formulas with the roles interchanged give \(B_i\le B\) for the corresponding smaller pairs, and the contributions to \(d_A\) for a repeated isotropic factor are now \(c_i-1\), again bounded by its base factor. Therefore neither decomposition can be proper. For nonprimitive effective weights one applies the stable-decomposition formula to their primitive direction and the appropriate graded piece.
+
+Both self-pairings are negative. A real stable vector has point quotient, and if either is isotropic its one-dimensional quotient and the symmetric-power formula give first degree at most \(\max(1,c-1)\). Also \(b\) is indivisible. Indeed, if \(b=k b_0\), \(k>1\), saturation applied on \(a\) gives \(a\circ b_0>0\). For every \(s\), multiplication by a fixed nonzero section in weight \(\sigma_{b_0}\) on \(sa\) shows \((sa)\circ b_0\le (sa)\circ b\). Such a section exists by taking powers on the reciprocal side. The first function for \(b\) is the first function for \(b_0\) sampled at \(kt\), so its degree is unchanged. This again contradicts minimality.
+
+Let \(\theta=\theta_a\), \(n=d_B=1-q(b)\ge2\), and write \(\kappa(e)=\langle b,e\rangle-\langle e,b\rangle\). Take a generic rational weight \(\phi\in b^\perp\) arbitrarily close to \(\theta-\epsilon\kappa\) for sufficiently small \(\epsilon>0\). Choose it so nonzero signs on subdimensions first follow \(\theta\), then \(-\kappa\) in case of ties. Indivisibility permits avoiding every remaining proper subdimension hyperplane. After clearing denominators its semistable points are all stable. Write \(U=R_b^{\phi\text{-s}}\) and \(X=U/PG_b\), \(PG_b=G_b/\mathbb G_m\). It is smooth, projective and birational to \(Y=Y_\theta(b)\) via a morphism \(p\), since \(R_b^{\theta\text{-s}}\subset U\subset R_b^{\theta\text{-ss}}\). Set \(L=p^*L_\theta\), using the same notation for the line bundle and its divisor class. It is nef and big and has section counts \(B(s)\), by normality and descent as in A.2.
+
+\textbf{Divisor removal even after perturbation.} If the complement of \(U\) contains a prime divisor \(Z(u)\), the argument of A.2 applied to \(\phi\) gives the smaller acyclic slice quiver \(Q'\), multiplicity vector \(b'=(n_i)\), closed orbit representative \(P=\bigoplus_i B_i^{n_i}\), and stabilizer \(H=\prod_i GL(n_i)\). In fact
+\[
+ \mathbb C[R_b[u^{-1}]]_{s\theta}=\mathrm{SI}(Q,b)_{s\theta}
+ \quad(s\ge0).
+\]
+Restriction to \(U\) gives a section of \(sL\), hence a section downstairs on \(Y\), hence a polynomial, with the original function determined by density. The induced bundle description therefore identifies these pieces with the corresponding pieces of \(Q',b'\) in the restricted character \(\theta'=(\theta(\dim B_i))_i\). Use determinant spanning again to write \(\theta'=\langle a',-\rangle_{Q'}\) for \(a'\ge0\). Thus the second function is unchanged.
+
+For the other axis the dimension varies, not just the character. At every \(t\), consider \(P^{\oplus t}\) inside \(R_{tb}\). Choose a linear complement to its orbit tangent invariant under \(\prod_i GL(tn_i)\), which exists by reductivity. The complement identifies equivariantly with \(\operatorname{Ext}^1_Q(P^{\oplus t},P^{\oplus t})=R_{tb'}(Q')\). The translate by \(P^{\oplus t}\) has dense saturation under \(G_{tb}\), since the differential of the action map from the group times the translate is onto at the identity and the central point. Thus restriction to this translate is injective on the original semi-invariants of character \(\theta\), preserving the restricted character \(\theta'\). It follows that \(a\circ(tb)\le a'\circ(tb')\). We use only this inequality: the first growth degree cannot decrease, while the equality on the fixed-dimension axis preserves both the base count and the second growth degree. This contradicts vertex minimality. Consequently
+\[
+ \operatorname{codim}_{R_b}(R_b\setminus U)\ge2.
+ \tag{C1}
+\]
+This use of the perturbation makes no assumption about smoothness, factoriality or absence of strictly semistable divisors on the original model.
+
+
+\subsection{C.3. Cohomology on the perturbation}
+
+We detail the needed vanishing, since positive twists, negative twists and variation of stability have different roles. Because \(b\) is indivisible, twist all vertex bundles by a single character cancelling the action of the common scalar. They descend to a universal representation \(\mathcal U\) on \(X\). Write \(L_\psi\) for the descent of the character line with fibre action \(\prod_i\det(g_i)^{-\psi_i}\), for \(\psi(b)=0\).
+
+\textbf{Lemma C.3.} If \(L_\psi\) is nef on \(X\), then
+\[
+ H^{>0}(X,\mathcal U_i^\vee\otimes\mathcal U_j\otimes L_\psi)=0 .
+ \tag{C2}
+\]
+For \(\psi=0\) the section spaces have as bases the paths from \(i\) to \(j\), with composition given by concatenation.
+
+\textbf{Proof.} Perturb \(\psi\) to a generic rational \(\psi'\) for which \(L_{\psi'}\) is ample by first adding a small positive multiple of \(L_\phi\), then making a still smaller perturbation. Preserve all nonzero signs of \(\psi\) on subdimensions. The new stable locus is exactly \(U\). Indeed sections of high multiples of this ample bundle on \(X\) generate it and extend from \(U\) to semi-invariants on \(R_b\) by (C1). Thus \(U\) is contained in the new semistable locus, which equals its stable locus by genericity. The induced open immersion of geometric quotients is surjective by properness and irreducibility. All the orbits there are geometric, so the opens coincide.
+
+Apply Teleman quantization in the quiver formulation, Theorem 3.6 and \S{}\S{}3.2--3.4~\cite{src13} to this choice of stability. For completeness, on a nontrivial Harder--Narasimhan type with dimensions \(b_h\), take the integral weights \(w_1>\cdots>w_\ell\) proportional to their decreasing slopes, using total dimension as the denominator. The limit set is a product of nonempty semistable opens, hence connected. For each prefix \(p_i=\sum_{h\le i} b_h\), one has \(\psi'(p_i)>0\) and thus \(\psi(p_i)\ge0\). There is a pair of dimension \(p_i,b-p_i\) with zero Hom from the first to the second, namely the prefix and tail of this filtration by slope separation. The corresponding subobject incidence is generically finite over its image by the same tangent argument as in A.1. Its image is contained in the unstable locus. Hence \(-\langle p_i,b-p_i\rangle\ge2\). The conormal determinant weight is
+\[
+ \eta=\sum_{h<j}(w_h-w_j)(-\langle b_h,b_j\rangle)
+ =\sum_{i=1}^{\ell-1}(w_i-w_{i+1})(-\langle p_i,b-p_i\rangle)
+ \ge2(w_1-w_\ell).
+\]
+The endomorphism bundle has weights at most \(w_1-w_\ell\). The line contributes \(-\sum_{i<\ell}(w_i-w_{i+1})\psi(p_i)\le0\). All weights are strictly less than \(\eta\), as required. On the original affine space higher equivariant cohomology vanishes by reductivity. This proves (C2). The untwisted argument is also covered by Belmans--Petrella~\cite{src14}. For the section statement, pair the polynomial matrix with a new arrow \(j\to i\) under trace and use the trace generation theorem for quiver invariants in degree one in the extra arrow. The original quiver has no cycles. The paths are independent by specializing each arrow to an independent scalar times the first matrix unit, using sincerity. \(\square\)
+
+\textbf{Adjoint twists.} We have \(K_X=L_{-\kappa}\) by A.1. For some sufficiently large integer \(N\), \(K_X+NL\) is nef. Indeed our choice of \(\phi\) ensures \(U\subset R_b^{(N\theta-\kappa)\text{-ss}}\) by checking the signs of all subdimensions. A positive multiple of this character therefore gives a globally generated line on \(X\). In particular \(K_X\) is nonnegative on curves of \(L\)-degree zero. By the smooth cone theorem with its length bound, \(K_X+kL\) is nef for every integer \(k\ge2n\). On a \(K_X\)-negative extremal ray one can take a rational curve of anticanonical degree at most \(2n\), and its \(L\)-degree is a positive integer. From (C2) and Serre duality it follows that
+\[
+ H^i(X,\mathcal U_j^\vee\otimes\mathcal U_l(-kL))=0
+ \quad(i<n,\ k\ge2n).
+ \tag{C3}
+\]
+
+\textbf{The determinant cokernel.} Choose a general representation \(V\) of dimension \(a\). On \(X\) form the map
+\[
+ \bigoplus_i V_i^\vee\otimes\mathcal U_i
+ \xrightarrow{d^V_{\mathcal U}}
+ \bigoplus_{\alpha:i\to j} V_i^\vee\otimes\mathcal U_j,
+ \qquad f\longmapsto(\mathcal U_\alpha f_i-f_j V_\alpha)_\alpha.
+\]
+It is square, with nonzero determinant of line class \(L\), hence injective as a map of sheaves. Let \(F\) be its cokernel. It is pure of dimension \(n-1\), by the length-one resolution in the smooth ambient variety. It has rank zero and \(c_1(F)=L\). Moreover
+\[
+ \dim\operatorname{Hom}_X(F,F)=1,\qquad
+ \dim\operatorname{Ext}^1_X(F,F)=d_A,\qquad
+ \operatorname{Ext}^{>1}_X(F,F)=0.
+ \tag{C4}
+\]
+Indeed the derived contravariant functor \(R\mathcal Hom_Q(-,\mathcal U)\) sends each vertex projective to the corresponding universal bundle. The untwisted assertion of C.3 identifies the graded Hom spaces on these generators, in the opposite order, compatibly with composition. Thus the functor is fully faithful on bounded complexes of projectives, hence on the bounded derived category by heredity. It sends \(V\) to \(F\) up to shift, by the hereditary projective resolution. The result follows since \(V\) is stable, hence a brick, and \(d_A=1-q(a)\). Also
+\[
+ \operatorname{Ext}^i_X(F,F(-kL))=0\qquad(i<n-1,\ k\ge2n)
+ \tag{C5}
+\]
+by (C3) applied to the two-term resolution in both arguments, whose internal Hom complex is concentrated in degrees \(-1,0,1\).
+
+For \(n=2,3\) one already has an exact terminal formula, independent of \(c\):
+\[
+ d_A=
+ \begin{cases}
+ 1+L^2 & n=2,\\
+ 1+(-K_X)L^2/2 & n=3 .
+ \end{cases}
+ \tag{C6}
+\]
+Indeed the Chern character of \(F^\vee_{\rm der}\otimes^{\mathbf L}F\) starts with \(-L^2\) in codimension two and has no odd terms, so Riemann--Roch and (C4) give (C6). This calculation concerns the reduced pair. Localization need only give an upper bound going back.
+
+\subsection{C.4. Surface restriction}
+
+We use two standard results with their hypotheses made explicit. By Braun--Greb--Langlois--Moraga, Corollary 4~\cite{src15}, the projective moduli space \(X\) of the acyclic quiver is of Fano type. Sincere stability ensures that the underlying graph is connected. Thus some effective rational boundary \(\Delta\) makes \((X,\Delta)\) klt and \(-(K_X+\Delta)\) ample. Since \(L\) is nef Cartier, \(L-(K_X+\Delta)\) is ample. By Fujino, Theorem 1.1 and Remark 1.2~\cite{src16}, with \(a=1\) there, the bundle
+\[
+ H=m_n L,\qquad m_n=2^{n+1}(n+1)!(n+1)
+\]
+is globally generated. Here \(2n\le m_n\le m\). The same Fano type property and Kawamata--Viehweg vanishing give \(B(s)=\chi(X,sL)\) for \(s\ge0\). In particular, by finite differences and monotonicity,
+\[
+ v=L^n=\Delta_{\rm diff}^n B(0)\le 2^n B(n)\le R .
+ \tag{C7}
+\]
+
+We need a section of \(-K_X\) avoiding the associated components of a general \(F\). A positive multiple of \(-K_X\) has a section by bigness, and this section extends to a polynomial on \(R_b\) by (C1). Saturation for quiver semi-invariants gives a nonzero polynomial in weight \(\kappa\), hence a section \(s_0\) of \(-K_X\). Fix it. The general determinant avoids its prime components, by the following elementary codimension-one version of the base-locus argument of Groen \S{}3~\cite{src5}.
+
+\textbf{Base-locus detail.} For a semistable open of sources \(R_u^{ss}(\sigma_v)\) with \(u\circ v>0\), no divisor there consists of points \(J\) such that \(\operatorname{Hom}_Q(J,M)\ne0\) for every \(M\) of dimension \(v\). Otherwise the product of such a prime divisor with \(R_v\) is an irreducible component of the hypersurface \(c(J,M)=0\) on the open. Mark a morphism \(f\) of general vertex ranks at a general point of this component. The full incidence with those ranks is irreducible, parametrized by the kernel \(S\), injections of the graded quotient, and free compatible arrow blocks. Its open over semistable sources therefore dominates exactly this component. Upon framing \(S\), it also dominates \(R_{\dim S}\times R_v\). In fact a general \(M\) contains an image subobject \(I\) of the specified dimension, and for arbitrary \(S\) one may take \(J=S\oplus I\) in the full incidence. Passing to the nonempty semistable open preserves dominance.
+
+For general fixed \(J\) on the divisor, at a general such marking the projection with \(J\) fixed to \(M\) is submersive, by generic smoothness on dominating components. Equivalently one can work on the dense open of the product where Hom is a vector bundle and the chosen ranks form a nonempty open in its fibres. Differentiating the morphism equation in all target arrow directions shows that \(\operatorname{Ext}^1(M,M)\to\operatorname{Ext}^1(J,M)\) induced by \(f\) is zero. Its image equals that of \(\operatorname{Ext}^1(I,M)\to\operatorname{Ext}^1(J,M)\) by heredity. Hence restriction gives \(\operatorname{Ext}^1(J,M)\simeq\operatorname{Ext}^1(S,M)\). Each subobject \(T\subset S\) has \(\langle\dim T,v\rangle\ge0\) by semistability. Since \(S,M\) are independent general objects, Schofield's generic Ext criterion gives \(\operatorname{Ext}^1(S,M)=0\), contradicting \(\langle u,v\rangle=0\) and nonzero Hom. These generality requirements hold on intersecting dense opens in the same framed incidence. Apply this statement to the opposite quiver to handle targets. As \(U\) lies in the original semistable locus and the quotient there by \(PG_b\) is principal on \(U\), no component of \(Z(s_0)\) on \(X\) is fixed by all determinants. A general \(V\) thus works simultaneously for the finitely many components.
+
+Take \(S\subset X\) a general complete intersection of \(r=n-2\) members of \(|H|\), with \(S=X\) for \(r=0\). Basepoint freeness and bigness give a smooth surface by Bertini and expected dimension for intersections with each fixed closed subset, or emptiness. In particular the determinant on \(S\) is a nonzerodivisor, and its intersection with \(Z(s_0)\) on \(S\) is at most finite. The restriction \(G=F|_S\) equals the derived restriction by the two-term resolution. It is pure of dimension one with \(c_1(G)=L|_S\). The Koszul resolution gives
+\[
+ E_1^{-j,q}=\operatorname{Ext}^q_X(F,F(-jH))^{\binom rj}
+ \Longrightarrow \operatorname{Ext}^{q-j}_S(G,G),\qquad 0\le j\le r .
+\]
+All columns with \(j>0\) have total degree at least \(n-1-j\ge1\) by (C5), so (C4) gives
+\[
+ \dim\operatorname{Hom}_S(G,G)=1,\qquad
+ d_A\le\dim\operatorname{Ext}^1_S(G,G).
+\]
+In fact no differential can enter the term of total degree one at \(j=0\). Surface Riemann--Roch gives \(\chi_S(G,G)=-(L|_S)^2=-m_n^r v\). To bound the last Ext group, adjunction and multiplication by \(s_0|_S\) give, by purity and Serre duality,
+\[
+ \dim\operatorname{Ext}^2_S(G,G)
+ =\dim\operatorname{Hom}_S(G,G(K_S))
+ \le\dim\operatorname{Hom}_S(G,G(rH)).
+\]
+For \(r>0\) a general section of \(rH|_S\) gives \(0\to G\to G(rH)\to Z\to0\) with \(Z\) of length \(h=r m_n^{r+1} v\), by the first Chern class calculation. Every map \(G\to Z\) factors through \(G\) modulo that section, a zero-dimensional sheaf of the same length \(h\). Thus the right side is at most \(1+h^2\), using the bound on linear maps of their spaces of sections. For \(r=0\) this holds with \(h=0\). Consequently
+\[
+ d_A\le 2 +m_n^r v+(r m_n^{r+1}v)^2\le T ,
+\]
+contradicting the counterexample. No reducedness, irreducibility or generic rank-one property of the hypersurface was used. This proves Theorem C. \(\square\)
+
+
+\section{D. A bounded irregularity theorem for linear incidences}
+
+Here is a separate argument towards a rank-free bound. It works for all covering degrees. Its hypotheses on the covering will be kept explicit.
+
+\textbf{Theorem D.1.} Fix \(m\ge2\). Let \(A,B\) be smooth integral projective varieties over \(\mathbb C\), and \(P=A\times B\). Suppose a vector bundle \(T\to P\) admits a dominant morphism \(f:T\to E\) to a vector space of the same dimension as the total space, linear on every fibre, generically finite of degree \(m\). Suppose
+
+\begin{itemize}
+\item the geometric permutation group on the sheets over \(E\) is \(S_m\),
+\item at a general point of each irreducible component of the critical divisor which dominates \(P\), the map is an analytic fold, locally \((v,z)\mapsto(v^2,z)\).
+\end{itemize}
+
+Then
+\[
+ \min\{h^0(A,\Omega^1_A),h^0(B,\Omega^1_B)\}\le C(m)
+ \tag{D1}
+\]
+for a finite constant independent of all dimensions. The proof is non-effective. The map need only be generically finite. No condition on ramification above special subvarieties of \(P\) is imposed.
+
+The method combines trace identities, the order filtration on differential operators, and a linear algebra property of a fold in a linear family. All supports of modules below are ordinary supports over polynomial rings over fields. We give details of the limiting argument since unbounded dimension of \(P\) is allowed.
+
+\subsection{D.2. Trace and differential rank}
+
+Use the Galois closure \(Z\) of the function field extension and write \(p_i:Z\dashrightarrow P\) for the \(m\) sheet projections. For every global holomorphic \(k\)-form \(\omega\) of \(P\), \(k>0\),
+\[
+ \sum_i p_i^*\omega=0.
+ \tag{D2}
+\]
+Indeed the invariant rational form comes from the field of \(E\) by separability. On a smooth projective resolution of \(Z\) mapping to the projective completion of \(E\) and to every copy of \(P\), its pullback is regular. It has no pole on the completion. For a prime divisor there take a divisor above it dominating it. In uniformizers \(x=u v^e\) and separating residue parameters the expansion in \(dx/x\) and the other differentials pulls back with an invertible matrix modulo \(v\) in logarithmic bases, since \(e\ne0\) and the residue extension is separable. Regularity upstairs forces all coefficients downstairs to be regular and the coefficients involving \(dx/x\) to vanish modulo \(x\). Thus the descended form is regular on projective space and is zero.
+
+Write \(r,s\) for the ranks of the Albanese maps of the two factors, equivalently the dimensions of the spans over the function field of their global one-forms. We have
+\[
+ r+s\le m-1.
+ \tag{D3}
+\]
+To see this directly, work at the generic ordered point. Let \(D_i:H\to W\) denote the differentials of the maps to \(\operatorname{Alb}(P)\), with \(H\) the tangent space of the ordered cover and \(W\) the fixed translation space, all over its function field. Each rank is \(r+s\) by dominance. All exterior powers of positive order sum to zero by (D2) applied to invariant forms. Thus for any linear \(L:W\to H\), expanding in exterior powers gives \(\sum_i\det(1+LD_i)=m\). If the common rank were at least \(m\), choose successively independent \(D_i x_i\) and prescribe \(LD_i x_i=-x_i\) on their span. This would give zero. In particular the dimension of the joint Albanese image of the \(m\) projections is at most \(m(m-1)\).
+
+\subsection{D.3. A property of linear fibres}
+
+Put \(F=\mathbb C(P)\), \(L=\mathbb C(T)\), \(N=\mathbb C(Z)\), with the first sheet chosen to embed \(F\subset L\subset N\). For any \(\xi\in\Omega^1_{F/\mathbb C}\), suppose that
+\[
+ p_1^*\xi \ \in\ \bigcap_{j=2}^m p_j^*\Omega^1_{F/\mathbb C}\otimes_F N
+ \quad\text{inside }\Omega^1_{N/\mathbb C},
+ \tag{D4}
+\]
+where each tensor product uses its indicated embedding. Then \(\xi=0\).
+
+In fact, over general \(p\in P\), the fibre maps injectively to a linear subspace \(L_p\subset E\) since the map is generically étale. Use a frame for the bundle. Modulo the constant vertical columns the Jacobian on the fibre is a square matrix
+\[
+ J_p(z):T_pP\to E/L_p
+\]
+linear homogeneous in the fibre coordinates \(z\). Its determinant is nonzero and square-free over \(F\) by the fold assumption. There is nothing to show when \(\dim P=0\).
+
+Consider a general fold point on each horizontal critical component. Locally two inverse points are exchanged by the analytic involution \(\iota:(v,w)\mapsto(-v,w)\) on the source. On its étale part (D4) implies that \(\iota^*p^*\xi\) kills every vertical direction of \(T\to P\), where \(p\) now denotes the bundle projection. Indeed both orderings of the two local branches occur among ordered pairs by double transitivity. The identity extends across the fold since \(\xi\) is regular near a general base point. Some vertical direction is transverse to the critical divisor by generic smoothness of that divisor over \(P\). The differential of \(\iota\) subtracts from it a nonzero vector spanning \(\ker df\). Hence \(\xi\) annihilates the projection of \(\ker df\), namely \(\ker J_p(z)\). It follows that \(\xi\,\operatorname{adj} J_p\) vanishes generically on each prime of \(\det J_p\). Its entries have degree strictly smaller than the square-free determinant, hence vanish identically. Invertibility at general \(z\) proves the assertion.
+
+We record the exact linear-algebra content needed in a varying family. The common subspace on the right in (D4) is invariant under the subgroup fixing sheet 1, so it descends to an \(L\)-subspace of \(\Omega^1_{L/\mathbb C}\) by finite Galois descent. In particular, if \(\xi_1,\ldots,\xi_r\) is any \(F\)-independent collection of base forms, their pullbacks modulo this descended subspace are linearly independent \textbf{over \(F\)}. In an \(L\)-basis of the quotient the resulting \(r\) columns can be regarded as \(r\) elements of \(L^h\) for some \(h\) which need not be bounded.
+
+\subsection{D.4. Differential systems for a hypothetical sequence}
+
+Suppose (D1) fails, and choose a sequence with both irregularities tending to infinity. After passing to a subsequence take \(r,s\) and the dimension \(e\) of the joint Albanese image constant by (D3). In particular \(r,s>0\). Use a nonprincipal ultrafilter on the sequence indices \(\ell\). Only elementary properties of ultraproducts will be needed. Entries are sequences up to agreement on a set belonging to the ultrafilter. Over the resulting field, any fixed finite list of vectors is independent exactly when the corresponding lists are independent on a set in the ultrafilter, by choosing coefficients of a dependence coordinatewise and normalizing one of finitely many coefficients. This holds even in a product of vector spaces of growing dimension.
+
+Let \(K_\ell\subset N_\ell\) be the function field of the joint image in \(\operatorname{Alb}(P_\ell)^m\), and \(K=\prod_{\mathcal U}K_\ell\). Pick a transcendence basis \(x_1,\ldots,x_e\) at each index, suppressing the index on its entries. The \(e\) commuting partial derivatives extend uniquely through the separable algebraic field extension and act componentwise on \(K\). Use \(dx_j\) as formal basis for the \(e\)-dimensional space of one-forms in this system. This is the product of the original spaces of differentials, with no assertion about the absolute differentials of the ultraproduct field. All sheet pullbacks of global one-forms of \(A_\ell,B_\ell\) have coefficients in \(K_\ell\), since they come from invariant forms of the Albanese varieties. Identities (D2) hold there since pullback through field extensions in characteristic zero is injective on differential forms.
+
+For the first factor, choose a complex basis of its global one-forms at each index, of size \(g_\ell\). For each sheet \(i\) collect their pullbacks in a vector-valued one-form
+\[
+ a_i=\sum_{j=1}^e a_{ij}\,dx_j,\qquad
+ a_{ij}\in\prod_{\mathcal U} K_\ell^{g_\ell}.
+\]
+The ambient vector space carries componentwise differentiation. Define \(b_i\) in the same way using the other factor. Write \(U_i,V_i\subset K^e\) for the spans of the individual pulled-back global forms from the first and the second factors, respectively, allowing the choice of a form to vary with \(\ell\). These have dimensions \(r,s\) and intersect trivially at the same sheet by dominance and the product structure. Permuting indices of sheets by the Galois group acts semilinearly on the joint spaces, since it acts on each joint image. In particular intersections of \(k\) different \(U_i\) have dimension dependent only on \(k\), and likewise for the \(V_i\).
+
+Let \(R\) denote the ring of formal differential operators over \(K\) with commuting generators \(\partial_j\) and relations \(\partial_j u=u\partial_j+\partial_j(u)\), \(u\in K\). It has the order filtration with associated graded \(S=K[\zeta_1,\ldots,\zeta_e]\) by moving coefficients to the left (or by successive differential polynomial extensions). Let \(M_A\) be the \(R\)-module generated by all \(a_{ij}\) and \(M_{A,i}\) its submodule generated by a single sheet. Use the filtration generated in order zero by the indicated generators. Define \(M_B,M_{B,i}\) similarly.
+
+For such a module \(M\), let \(\Sigma(M)\subset\overline K^e\) be the support of the finitely generated \(S\)-module \(\operatorname{gr} M\) after scalar extension. The coordinate \(\zeta_j\) here evaluates a covector on \(\partial_j\). We need three facts.
+
+\begin{enumerate}
+\item For a finitely generated submodule \(M'\subset M\), \(\Sigma(M')\subset\Sigma(M)\). Indeed the induced filtration has associated graded a submodule of \(\operatorname{gr} M\), hence finitely generated by Noetherianity. For two bounded below exhaustive filtrations with finitely generated associated graded, lifting homogeneous generators shows that each is contained in the other with a fixed order shift. If a homogeneous polynomial \(p\) of degree \(k\) annihilates one associated graded, an operator lifting \(p\) sends filtration order \(n\) to order \(\le n+k-1\). Its \(l\)-th power therefore lowers the expected order on the other filtration too when \(l\) exceeds the sum of the two shifts. Thus the radicals of the homogeneous annihilators agree. This proves the claimed inclusion with the specified filtrations.
+\item Each \(M_{A,i}\) and \(M_{B,i}\) has infinite dimension over \(K\). At index \(\ell\), the span of coefficient vectors and their derivatives up to order \(k\) grows strictly until it fills the entire coefficient space. Indeed a step without growth gives a subspace stable by all partial derivatives. In a row-reduced basis its derivatives have zero pivot coordinates, so are zero. The common constants of the coordinate derivatives on \(K_\ell\) are exactly \(\mathbb C\) by separability. A proper stable subspace would therefore give a constant nonzero relation on the original one-forms, impossible by dominance. Thus the order-\(k\) dimension is at least \(\min(k+1,g_\ell)\) for \(A\), and analogously for \(B\). The same lower bounds with \(k+1\) hold in the limit. A finitely generated graded module over a polynomial ring supported only at the origin has finite dimension by the Nullstellensatz. Hence every single-sheet support contains a nonzero covector.
+\item For sheet 1, a nonzero covector of \(\Sigma(M_{A,1})\) can be chosen to come from the \(A\)-Albanese image with coefficients algebraic over the ultraproduct of its own function fields. Indeed choose adapted coordinates, beginning with a transcendence basis of this single image and extending it to one of the joint image. The invertible change of derivative basis over \(K\) preserves the order filtration by the chain rule, and the change of form coordinates preserves the order-zero spans. Thus supports transform as covectors. In adapted coordinates only \(r\) coefficients occur. They are defined over the single image fields, and all transverse derivatives kill them. For every fixed order the space of derivatives is obtained by scalar extension from those fields' ultraproduct, by the finite-list independence criterion. This holds compatibly with inclusions and symbols. The graded module and its support are therefore extended from that subfield, embedded in the \(r\)-plane with transverse coordinates zero. Existence of a nonzero point over the algebraic closure of that subfield follows by the Nullstellensatz. The same holds for \(B\).
+\end{enumerate}
+
+The same coordinate-change argument shows that the Galois permutations preserve each simultaneous support semilinearly and permute the corresponding generators, with the usual change of form coordinates. All assertions use only \(e\) derivations, which is essential for finite generation.
+
+\subsection{D.5. Symbols of the mixed trace}
+
+Take a nonzero \(\lambda\in\Sigma(M_A)\). At \(\lambda\) take a nonzero linear functional on the fibre of \(\operatorname{gr} M_A\) over \(\overline K\), which exists by Nakayama's lemma. Apply it to the degree-zero generators \(a_{ij}\), obtaining one covector \(w_i\) for each sheet. At least one is nonzero since the graded module is generated in degree zero. All order-zero relations persist, so \(w_i\in U_i\otimes\overline K\), by taking all the linear equations of \(U_i\). Also \(\sum_i w_i=0\). Closedness of holomorphic one-forms on smooth projective varieties gives
+\[
+ \partial_j a_{ik}=\partial_k a_{ij}.
+\]
+Taking symbols and evaluating shows \(\lambda\wedge w_i=0\). Write \(w_i=u_i\lambda\) with \(\sum_i u_i=0\). This nonzero tuple is supported on indices with \(\lambda\in U_i\otimes\overline K\).
+
+For every sequence of global one-forms of the other factor, denote its pullbacks by \(\beta_i\). The trace of its exterior product with the entire list of first-factor forms is the order-zero relation \(\sum_i a_i\wedge\beta_i=0\). Hence
+\[
+ \sum_i u_i\lambda\wedge\beta_i=0.
+\]
+It follows that \(\sum_i u_i\lambda\wedge b_i=0\) as a vector-valued relation after scalar extension to \(\overline K\). To check this when the coefficients are outside \(K\), expand the finite list of coefficients \(u_i\lambda_j\) on a \(K\)-basis of their span. Each resulting \(K\)-relation holds for every sequence of individual basis forms. It holds for the entire vector, since a nonzero vector would have a nonzero coordinate along a sequence of indices.
+
+Now take any nonzero \(\mu\in\Sigma(M_B)\) and a functional as above, giving \(v_i\mu\) with \(v\ne0\). Evaluating the last order-zero relation gives
+\[
+ \Big(\sum_i u_i v_i\Big)\lambda\wedge\mu=0.
+\]
+If the two supports overlap, a common sheet puts \(\lambda,\mu\) in disjoint subspaces \(U_i,V_i\), hence they are independent. If the supports are disjoint the scalar is already zero. Thus in every case \(\sum_i u_i v_i=0\).
+
+By the semilinear action, any permutation of the support of \(v\) also occurs, extending each field automorphism to an algebraic closure. We do not assume that the numerical entries stay fixed under permutation. If the two support sizes \(p,q\) satisfied \(p+q\le m+1\), they could be arranged to meet in exactly one index, contradicting the last equality. Consequently
+\[
+ p+q\ge m+2
+ \tag{D5}
+\]
+for every pair of such tuples. In particular every \(A\)-tuple has more than \(r\) nonzero entries, or every \(B\)-tuple has more than \(s\) nonzero entries, by (D3).
+
+For a symmetric family \(U_1,\ldots,U_m\), if the dimension of a \(k\)-fold intersection equals that of a \((k+1)\)-fold intersection, every other member contains that \(k\)-fold intersection. Thus the dimensions decrease strictly until the full common intersection is reached. Starting at \(r\), any nonzero covector in more than \(r\) members must belong to every member. The analogous assertion holds for \(V_i\). We conclude, exchanging factors if necessary, that
+\[
+ \Sigma(M_{A,1})\subset\Sigma(M_A)\subset\bigcap_{i=1}^{m}(U_i\otimes\overline K).
+ \tag{D6}
+\]
+
+\subsection{D.6. Returning to the linear fibres}
+
+Use fact 3 in D.4 to select a nonzero covector in the left-hand side of (D6), written \(\sum_{j=1}^r t_j\,dx_j\) in adapted coordinates. Put \(F_*=\prod_{\mathcal U}F_\ell\), \(L_*=\prod_{\mathcal U}L_\ell\), \(N_*=\prod_{\mathcal U}N_\ell\). Work in an algebraic closure of \(N_*\) containing a chosen algebraic closure of \(K\). The \(t_j\) are algebraic over \(F_*\), since the single-image field is contained in the first sheet base field. The differentials \(dx_j\) for \(j\le r\) are independent base forms in each member of the sequence.
+
+For each \(\ell\), project the \(r\) forms in D.3 to the quotient by the descended common subspace of the other \(m-1\) sheets. Denote the resulting columns by \(C_{j,\ell}\in L_\ell^{h_\ell}\). By D.3 these columns are independent over \(F_\ell\). They give independent vectors \(C_j\) over \(F_*\) in \(\prod_{\mathcal U}L_\ell^{h_\ell}\). On the other hand (D6) gives
+\[
+ \sum_{j\le r} t_j C_j=0
+\]
+after extending scalars to the algebraic closure of \(N_*\). Indeed pullback of the \(e\)-dimensional joint differential space into the ordered differential spaces is injective coordinatewise. Intersections of the finitely many subspaces of differentials commute with this ultraproduct and with scalar extension. For the latter assertion one can use the kernel of the direct sum of the quotient maps, or first take the common subspace of the other sheets over \(N_\ell\) and then the product. Products of the quotient coordinate spaces over \(L_\ell\) embed after extension to \(N_*\) by finite-list independence. Thus no bound on \(h_\ell\) is needed.
+
+This is impossible. The field \(F_*\) is relatively algebraically closed in \(L_*\) because \(L_\ell\) is purely transcendental over \(F_\ell\), and a polynomial witnessing algebraicity has fixed finite degree. In characteristic zero \(L_*\) is therefore linearly disjoint from \(\overline{F_*}\) over \(F_*\) (apply the Galois intersection criterion to each finite Galois extension). Expand the \(t_j\) in a basis of a finite extension of \(F_*\). This basis stays independent over \(L_*\), so the relation gives an \(F_*\)-dependence of the \(C_j\), a contradiction. This proves Theorem D.1. \(\square\)
+
+\textbf{Scope.} The non-effective constant is obtained by excluding any sequence on which both irregularities diverge. In particular no boundedness theorem for varieties with a prescribed degree of irrationality is assumed. The proof uses the product through mixed traces and the same-sheet independence of cotangent images. It uses symmetric monodromy for the ordered fold comparison, arbitrary support alignment and the dimensions of intersections. The fold condition enters only in D.3.
+
+
+\section{E. Transfer with no late-value hypothesis, for general acyclic quivers}
+
+\textbf{Theorem E.1.} There is a function \(G(c,D)\) such that, on \textbf{all} acyclic quiver pairs as in C.1, \(a\circ b\le c\) positive and \(d_B\le D\) imply \(d_A\le G(c,D)\).
+
+This matters for reductions that leave the class of LR pairs. For LR itself the explicit B--C bound is sufficient. The extra boundedness ingredients here are Birkar, \emph{Singularities of linear systems and boundedness of Fano varieties}, Theorem 1.1~\cite{src17} and Choi--Li--Zhou, \emph{Variation of cones of divisors in a family of varieties}, Theorems 1.2(i), 1.5(2), v7~\cite{src18}. We only use them on smooth weak Fano varieties.
+
+\textbf{Proof.} In C.2 take the same minimal counterexample, now to \(d_A\le (a\circ b)T_0(c,D)\), with \(T_0\ge1\) specified below. Each reduction preserved or decreased the second degree, and preserved or decreased the initial multiplicity on the smaller pairs. No value at a later scale was needed in C.2. We therefore reach exactly (C1) with \(X\) smooth and \(n=d_B\) between 2 and \(D\). It suffices to bound \(v=L^n\) on this model solely by \(c,D\), since the argument of C.3--C.4 after (C7) uses only this volume and \(n\).
+
+Perturb \(\kappa\) a little towards \(\phi\), taking \(\phi'=\kappa+\delta\phi\) with \(\delta>0\) sufficiently small. Clear denominators. This weight is generic on proper subdimensions. Its stable locus \(U'\) contains \(U\cap R_b^{\kappa\text{-ss}}\) by the sign test and lies in \(R_b^{\kappa\text{-ss}}\). By the proof of A.1, \(U\setminus R_b^{\kappa\text{-ss}}\) has codimension at least three in \(U\). Thus the complement of \(U'\) has codimension at least two in \(R_b\). It follows that \(X'=U'/PG_b\) and \(X\) are isomorphic in codimension one, by taking the common geometric quotient of \(U\cap U'\). Both are smooth. On \(X'\), \(-K_{X'}\) is semiample from the character \(\kappa\) and big by the Fano type property, so \(X'\) is smooth weak Fano. The transform \(L'\) on it is movable since \(L\) is semiample. Their section rings agree by extension across codimension two.
+
+Every line bundle on \(X'\) comes from an integral character of \(PG_b\). In fact a linearized bundle on \(U'\) is trivial as a bundle by factoriality and codimension two, and its linearization is a character by the unit calculation on \(G_b\times U'\). Conversely there are no nonconstant units on \(U'\), so the characters give the Picard lattice without kernel. A numerically trivial bundle is trivial since \(\operatorname{Pic}^0=0\) by vanishing and the Picard lattice is torsion-free. For every nonzero integral movable class \(J\) we claim
+\[
+ h^0(X',J)\ge2.
+ \tag{E1}
+\]
+Indeed on a smooth Fano type variety the movable cone is rational polyhedral and every rational class in it has a movable multiple, by finite generation of the Cox ring and the Mori chamber description (equivalently the Mori dream space theorem of BCHM and Hu--Keel). In particular a nonzero integral class in it has a multiple with at least two sections. Sections are precisely the corresponding polynomial semi-invariants by codimension two. Quiver saturation yields a section in the original weight. If it were unique, generalized Fulton would give a unique section in every multiple of the weight by determinant spanning and reciprocity. This proves (E1).
+
+By Birkar's theorem, with boundary zero and log discrepancy bound 1, all these \(X'\) in fixed dimension form a bounded family. Choose finitely many projective families with relatively very ample hyperplane class \(H'\) covering them. Work on the reduced closure of the parameter points of interest and take its irreducible components. On each component these points are dense away from intersections with the other components. Shrink to a smooth integral base with flat family and smooth geometrically integral fibres, using generic flatness and openness of these fibre properties. The resulting projective morphism is smooth and surjective. The total space is smooth and integral, and the pushforward of its structure sheaf is the structure sheaf of the base by Stein factorization. This gives a projective fibration with a dense set of smooth weak Fano fibres.
+
+Apply Choi--Li--Zhou, Theorem 1.5(2), using case (i) of their Theorem 1.2. After dominant generically finite base change on a dense open, the spaces of numerical divisor classes and movable cones are identified by restriction. The image of this new open contains a dense open of the original component by constructibility. Retain such an original open so that \textbf{every} point there lifts. Repeat on the closed remainder, taking the reduced closure of the remaining relevant points anew. Noetherian induction gives finitely many families.
+
+On each changed family there are finitely many integral line bundles \(J_i\) whose restrictions span every movable cone by nonnegative real combinations. Choose rational ray generators on one relevant fibre and lift by the numerical restriction isomorphism, which is defined over the rationals. Multiply by fixed positive integers to obtain line bundles. No identification of integral lattices is required. The intersection numbers \(J_i(H')^{n-1}\) on the fibres are bounded in this finite collection by flatness after stratification.
+
+Write \(L'\equiv\sum x_i J_i\) on the chosen fibre, \(x_i\ge0\). If any \(x_i\ge c\), the integral remainder \(L'-cJ_i\) is movable, hence has a nonzero section by (E1) or triviality. Two independent sections of \(J_i\) give \(c+1\) independent products in degree \(c\), since their ratio is a nonconstant rational function. Multiplying by the remainder section contradicts \(h^0(L')\le c\). Therefore \(L'(H')^{n-1}\) is uniformly bounded. On a common smooth resolution pull back \(L\) and \(H'\), two nef big bundles. The mixed intersection with one \(L\) equals \(L'(H')^{n-1}\) by the projection formula and isomorphism in codimension one. Khovanskii--Teissier yields
+\[
+ v\le \frac{(L'(H')^{n-1})^n}{((H')^n)^{n-1}} .
+\]
+This gives a finite bound \(R_0(c,D)\ge1\) for the finitely many relevant \(n\), since \((H')^n\ge1\). Choose \(T_0\) by the formula for \(T\) in C.1 with \(R=R_0\) and \(D\) enlarged to at least 2. This contradicts the counterexample exactly as in C.4. One may take \(G(c,D)=cT_0\). \(\square\)
+
+\textbf{Reduction E.2.} If the quiver degree bound at fixed positive multiplicity fails, let \(c\) be the smallest base value of failure. There are sincere, mutually stable pairs of base \(c\) with \(q(a),q(b)<0\), both semistable complements of codimension at least two, and \(\min(d_A,d_B)\) arbitrarily large.
+
+Indeed both degrees tend to infinity along an escaping sequence by Theorem E.1 and duality. Impose a lower bound \(N\) on both, and minimize first the vertex count and then the coordinate sum. For large \(N\) a proper stable decomposition into active factors of smaller multiplicity is impossible by minimality of \(c\) and the formulas of C.2. There are at most \(c\) nontrivial contributions and their multiplicities are bounded by \(c\). All base-one factors are inert on both axes. With a single active factor of base \(c\) appearing once, pass to it, contradicting minimality. Repeated isotropic factors and real or isotropic stable axes give bounded degrees directly. Missing support and a divisor in a semistable complement reduce the number of vertices as in C.2, here using the original character without perturbation. For the latter case the function on that side is unchanged by the same restriction argument on the principal open, since the divisor is disjoint from the entire semistable locus. The opposite degree can only go up by the slice injection. This proves the reduction.
+
+
+\section{F. Quiver application in all multiplicities with one intersection type}
+
+The incidence constructions in this section build on the four--five manuscript, \S{}\S{}3--5~\cite{src6}. We give the arguments used here because the special numerical assumptions and the order of the implications matter. In particular we will \textbf{deduce} the mixed-prime input from a single intersection type.
+
+\textbf{Theorem F.1.} Suppose \(a,b\) are sincere and stable for \(\sigma_b,\theta_a\), respectively, \(q(a),q(b)<0\), \(\langle a,b\rangle=0\), both semistable complements have codimension at least two, and \(c=a\circ b>1\). Suppose the subrepresentations of dimension \(a\) of a general representation of dimension \(a+b\) have a single vertexwise intersection dimension vector \(\gamma\) for distinct pairs. Then both \(1-q(a)\) and \(1-q(b)\) are bounded in terms of \(c\) alone.
+
+In particular any failure of fixed-multiplicity degree boundedness for acyclic quivers would, by E.2, have a sequence of mutually stable pairs with \textbf{at least two} general intersection types at fixed multiplicity. For LR, the bound in F.1 applies directly to triples whose three-flag pair satisfies its hypotheses, or to a reduction into such pairs and the elementary factors of C.2. The hypotheses here are genuinely additional conditions on that reduction.
+
+\subsection{F.2. Incidences and the universal equation}
+
+Write \(X_0=R_{a+b}\), \(N_0=\dim X_0\), \(N=\dim R_a+\dim R_b\). The incidence \(\pi:I\to X_0\) marking an \(a\)-subobject is proper and smooth on the source, which is an irreducible bundle over graded Grassmannians. By Derksen--Schofield--Weyman, Theorem 1 and Corollary 12~\cite{src19}, the general fibre has \(c\) reduced points. Its relative tangent at \(S\subset M\) is \(\operatorname{Hom}(S,M/S)\). The determinant of the square differential equation for a graph is the Schofield determinant \(C(V,W)\) for \(V=S,W=M/S\). Over Grassmannian charts the remaining variables are free upper blocks \(z\). Thus the critical divisor has equation \(C(V,W)=0\) with its scheme multiplicities.
+
+For a pair of different markings \(S,T\), put \(K=S\cap T\), \(D_0=M/(S+T)\), \(k=\dim K,\ r=a-k,\ d=b-r\), \(e_k=\langle k,d\rangle\). Denote the fixed-type ordered pair stratum by \(P_k\). It is smooth irreducible of dimension \(N_0-e_k\), being a bundle over a single orbit of graded pairs. Indeed the dimension correction from the zero blocks and orbit dimension is
+\[
+ 2\langle k,r\rangle+\langle k,d\rangle+
+ 2\langle r,r\rangle+2\langle r,d\rangle=-e_k.
+\]
+Write \(J_k\) for the incidence of \(V,W\) with a line of nonzero morphisms \(u:V\to W\) with kernel dimension \(k\). It is smooth irreducible of dimension \(N-1-e_k\). Choose graded kernels, quotient injections up to a common scalar, source arrows preserving the kernel and target arrows extending the induced maps. The dimension correction is \(\langle k,r\rangle+\langle r,b\rangle-1=-1-e_k\).
+
+If an orthogonal pair \(C(V_0,W_0)\ne0\) admits independently a \(k\)-subobject of \(V_0\) and an \(r\)-subobject of \(W_0\), then \(e_k\ge0\), and equality implies \(k=\gamma\). In fact in graded blocks \(K,R_1,R_2,D_0\) put \(S=K+R_1,T=K+R_2\). Use the two flagged objects on \(K,R_1\) and \(R_2,D_0\) independently, taking other arrow blocks zero. The first marking is étale. By exchange both étale conditions hold on a common dense open of \(P_k\). The pair projection is quasi-finite there, proving the assertion by dimension, including dominance in case of equality. Also on a dense open of \(J_k\),
+\[
+ \operatorname{Ext}^1(\ker u,W)=0,
+ \tag{F1}
+\]
+by heredity for \(K_0\subset V_0\), then taking the split source \(K_0\oplus J_0\to J_0\subset W_0\) and semicontinuity. In the other direction any dominant \(P_k\) has \(e_k=0\) and gives both independent generic flag conditions by dominance over the one-marking incidence. These arguments also prove that the distinct intersection types are precisely the orbits of monodromy on ordered distinct pairs. Indeed each dominant type is irreducible of full dimension and contains an open of its finite étale component. Thus in F.1 the group is doubly transitive.
+
+We use the codimension-three base-locus lemma of Groen, \S{}3.2, Lemma 3.2~\cite{src5} on each semistable open. Its hypotheses are exactly orthogonality and positive multiplicity. The lemma uses the two-test incidence and Sherman's flagged-kernel vanishing. In particular no divisor of the universal equation on \(R_a\times R_b\) can be pure on one side, by the assumed codimensions of the unstable loci. Thus every component projects dominantly to both sides. For a general point of any such component the kernel of a general nonzero morphism has a type \(k\) admitting both independent generic flags. The dimension of \(J_k\) forces the generic Hom dimension to be one and \(e_k=0\). Hence \(k=\gamma\). All components are dominated by the same irreducible \(J_\gamma\), so there is only one. At its general point (F1) and heredity give a surjection
+\[
+ \operatorname{Ext}^1(W,W)\longrightarrow
+ \operatorname{Ext}^1(\operatorname{im}u,W)\longrightarrow
+ \operatorname{Ext}^1(V,W)
+\]
+where the composite is onto. Indeed the cokernel of the second arrow is \(\operatorname{Ext}^1(\ker u,W)=0\). Varying target arrows induces this composite in the differential of the matrix on its kernel. Thus a variation maps the kernel generator nontrivially to the one-dimensional cokernel. By eliminating an invertible complementary minor the determinant has nonzero first derivative. Consequently the universal determinant is reduced and irreducible.
+
+\subsection{F.3. Single and residual branching}
+
+The critical divisor of \(\pi\) is therefore irreducible and reduced, by the Grassmannian charts. Its image is a divisor, since otherwise the complement of a codimension-two locus in affine space would carry a connected finite étale cover of degree \(c>1\), impossible by simple connectivity or purity. Over a general point of the branch divisor the morphism is finite, by properness and dimension. At a general critical point the ramification index is two by the Jacobian order formula in characteristic zero. The differential along the divisor has full rank there by generic smoothness, giving the analytic fold chart after taking a square root of the unit.
+
+Two simultaneous folds over a general branch value are impossible. If \(S,T\) were the two markings, the images of their tangent maps would be the same hyperplane. Their conormal intersection identifies with \(\operatorname{Ext}^1(K,D_0)^*\). Indeed the conormal at one marking consists of reverse arrow blocks \(\eta_h:M_j\to M_i\) for \(h:i\to j\) killing \(S_j\), landing in \(S_i\), and satisfying the dual graph equations
+\[
+ \sum_{h:i\to j}\eta_h M_h-\sum_{h:j\to i} M_h\eta_h=0
+\]
+at each vertex \(i\). Imposing both conditions factors the blocks from \(D_0\) to \(K\), giving exactly the claimed Ext dual. The family of such pairs has dimension \(N_0-1\). Its generic type satisfies \(0\le e_k\le1\) by the dimension of \(P_k\) and finiteness. If \(e_k=1\) the family is dense in \(P_k\). But the general critical marking has general marginals \(V,W\) since the equation is mixed. Independent generic flags give some \(K,D_0\) with vanishing Ext by heredity from an orthogonal pair. The two diagonal blocks \(K,D_0\) are independent and free on \(P_k\), contradicting the nonzero conormal intersection. If \(e_k=0\), then \(k=\gamma\). Locally the pair germ is the reduced crossing \(v^2=w^2\) times a smooth factor. Both branches dominate the base and generically have type \(\gamma\). By semicontinuity, at a crossing with this same type the entire germ has constant intersection dimensions. The corresponding minors vanish scheme-theoretically by reducedness. Thus this is a germ of the smooth stratum \(P_\gamma\), again impossible.
+
+There is consequently a single transposition in the doubly transitive group, so the group is \(S_c\). Now fix independent general \(V,W\), with \(C(V,W)\ne0\). In this subsection put \(k=\gamma\), and use
+\[
+ A=\operatorname{Gr}_{k}(V),\qquad B=\operatorname{Gr}_{r}(W),\qquad
+ E=\bigoplus_{h:i\to j}\operatorname{Hom}(W_i,V_j).
+\]
+The two Grassmannians of subobjects are smooth projective by generic smoothness of the universal flag bundles. Their dimensions are \(\langle k,r\rangle\) and \(\langle r,d\rangle\). The first is positive if \(k\ne0\), by stability of \(V\) and \(\langle k,d\rangle=0\). The second is positive if \(d\ne0\), by stability of \(W\) and \(\langle a,r\rangle=-\langle r,d\rangle\). The alternative \(k=d=0\) would give \(a=b=r\) isotropic, excluded here.
+
+For \(K\in A,J\in B\) the second marking modulo \(K\) is a graph \(\ell:J\to V/K\) of graded maps, with equations
+\[
+ z_h|_{J_i}\bmod K_j=\ell_j W_h|_{J_i}-(V/K)_h\ell_i .
+\]
+The restrictions on the left are onto, giving a vector bundle \(T\to A\times B\) in \((\ell,z)\). The map to \(E\) forgets everything but \(z\), with general degree \(m=c-1\).
+
+\textbf{F.3a. Specializing the two markings.} We isolate the part that also works before the number of intersection types is known. In this paragraph and F.3b take \emph{any one} dominant type \(k\) with \(e_k=0\), and assume the critical divisor is prime. Use the same graph construction for that type. Do not assign degree \(c-1\) to this individual stratum when there are several types. The dimension argument just given applies to each of them and yields
+\[
+ p_* = \langle k,r\rangle+\langle r,d\rangle>0.
+\]
+Write \(I^{\mathrm{et}}\) for the open locus where the marking map is étale. In \(I^{\mathrm{et}}\times_{X_0}I\), projection to the second factor is étale by base change. The fibre product is smooth of dimension \(N_0\). The locally closed irreducible stratum of the chosen type meets this open and has full dimension there. Its closure in that open is therefore a component. Smoothness makes the components disjoint, so the stratum restricted to this open is itself open.
+
+Fix in advance a dense open in the second critical divisor on which the required intrinsic properties hold. The discarded part has closure of codimension at least two in the one-marking space. Its pullback to our stratum has codimension at least two by the étale projection. In making this choice one may take finitely many conditions together. For conditions expressed using frames, use the invariant open on which the desired intrinsic property holds, taking the union of translates of a good open if necessary.
+
+Trivialize the first marking on a Grassmannian chart. Its chart coordinate gives an independent smooth factor, which can be dropped because the conditions are invariant. The first marked space now has coordinates \((V,W,z)\), with \(z\in E\). Restrict to general diagonal parameters \((V,W)\) with \(C(V,W)\ne0\). The first marking is then étale for every \(z\). The two flag varieties are smooth and equidimensional by generic smoothness and the incidence dimension formula. They need not be connected at this stage. The graph equations give a bundle over their product, each component of total dimension \(\dim E\). A discarded locus not dominant over the parameters misses the general fibre. For a dominant component of a discarded locus, the fibre dimension theorem preserves its lower codimension bound on a dense open of parameters. This applies both to the codimension-two exceptions just chosen and to the codimension-one complement of the generic étale locus of the map retaining the first marking. The latter map is dominant and generically étale before restriction, by dominance of the type and characteristic zero. In particular every component after restriction is generically étale over \(E\).
+
+\textbf{F.3b. A horizontal critical divisor.} The source is smooth over the general parameter space by the flag and bundle description. The differential of the projection retaining the first marking is the identity on the parameter quotient. It follows that its critical locus on a parameter fibre is the restriction of its total critical locus. The latter tests criticality of the \emph{second} marking, again by base change.
+
+Let \(D\) denote the open of first diagonal parameters retained in F.3a. First work over its \textbf{geometric generic point}. On each component of the flag product, over its function field, the vertical columns of the differential are constant along the linear fibre and independent by generic étaleness. Modulo these columns the remaining square matrix has entries homogeneous linear in the fibre variables. Its determinant is nonzero of degree \(p_*>0\). The fibre rank cannot be zero, since a zero bundle would map to the origin and the base has positive dimension. A prime factor gives a critical divisor dominating that component of the flag product. Take its image over \(\mathbb C(D)\) and then its closure in the total source over \(D\). This is a divisor: the geometric component is defined over a finite extension, and closure from the generic fibre adds the dimension of \(D\) to both the component and the ambient space. In particular this \textbf{total} critical divisor dominates \(D\).
+
+By F.3a the excluded locus has codimension at least two both in the total space and in general parameter fibres. Thus the general point of the total divisor, and separately the general point of \textbf{each} horizontal critical divisor in a general complex slice, has first marking étale and second marking satisfying the prescribed conditions. Neither double transitivity nor dominance from an individual closed slice to the entire second critical divisor is required.
+
+\textbf{F.3c. The geometric residual group under the single-type hypothesis.} Return to the single type and the unique fold over a general branch value proved above. In F.3a impose this fold profile and finiteness near the branch value. The map retaining the first marking is a fold there by étale base change. It is quasi-finite at the generic point of the total divisor of F.3b. Its image closure is therefore a branch divisor in \(D\times E\) dominating \(D\); it is this divisor, not a component in a closed slice, that defines the valuation below.
+
+The image of the differential at a fold is the branch tangent hyperplane. Projection of this image onto the parameters is surjective because the source is smooth over the parameters and they are unchanged by the map. The parameter slice is therefore transverse to the branch hypersurface. Equivalently, the unchanged coordinates of a local fold chart can include the parameters. Thus every horizontal critical component in a general slice has a fold at its general point, as required in D.1. Compute inertia on the finite marking cover with its first étale section removed, not by assuming that the locally closed stratum is proper. The unique fold exchanges exactly two residual sheets. This rules out residual degree one.
+
+Set \(K=\mathbb C(V,W)\). Over \(K(z)\) the arithmetic group of the residual cover is the stabilizer \(S_m\) of the first sheet in \(S_c\), since the discarded first Grassmannian chart only adjoins independent transcendental variables. Let \(L\) be the normal closure. The geometric group is the normal subgroup fixing the relative algebraic closure of \(K\) in \(L\). The branch divisor found above dominates the diagonal parameters, so its valuation is trivial on \(K\). The same holds for any extension of this valuation on nonzero elements algebraic over \(K\), by their minimal polynomials. Distinct algebraic constants thus have distinct residues. Inertia fixes all these constants and supplies a transposition \textbf{in the geometric group}. Its conjugates generate \(S_m\) for every \(m\ge2\).
+
+Every component meets the generic étale fibre. Transitivity now gives geometric irreducibility of the residual incidence, and surjectivity of the vector bundle projection gives it for the product base and each factor. To specialize full monodromy, use the finite étale cover of orderings over the open of unramified fibres. Over the geometric generic parameter it is irreducible by the full symmetric action. The ordering space is of finite type over the irreducible parameter base, so Stacks Project, Lemma 37.27.5~\cite{src20} gives geometrically irreducible fibres on a nonempty open. Shrink also for nonemptiness and for the two flag factors. Transitivity on all orderings implies the full symmetric group for general complex parameters. Thus D.1 applies.
+
+\subsection{F.4. Fixed members and the dimensions of the two quotients}
+
+Write \(U_b=R_b^{ss}\) for the original semistable open and \(F_b\subset U_b\) for the common determinant base locus. For general \(V\), the actual member \(Z_V=\{W\in U_b:C(V,W)=0\}\) is integral normal and birational to \(A\times\mathbb P^u\) for some \(u\). We give the codimension argument because normality of a general element of the full linear system would not in itself prove this for the determinant family.
+
+Any type \(k\) occurring over a general source \(V\) and reaching a target \(W_0\in U_b\setminus F_b\) satisfies the independent flag hypotheses in F.2. Indeed the projective subobject incidence gives the source flag for all general sources, and one can choose such a source with \(C(-,W_0)\ne0\). Consider a component of the singular locus of the total hypersurface on \(R_a\times U_b\) of dimension \(N-2\) dominant on \(R_a\). It meets the complement of the base densely by the codimension-three lemma. On its general open the Hom dimension is a constant \(h\) and the projectivized Hom bundle has a generic type \(k\). If \(h\ge2\) its dimension \(N-2+h-1\) forces equality with \(N-1\) and \(k=\gamma\). It would be dense in \(J_\gamma\) while mapping into a proper subset of the hypersurface, impossible. If \(h=1\) the projective kernel graph is scheme-theoretically the hypersurface locally, by eliminating an invertible complementary minor. The type \(\gamma\) is open on this corank-one graph, since the ranks are generically maximal on the integral hypersurface. That open is smooth by the description of \(J_\gamma\). Thus the singular component has \(k\ne\gamma\), whence dimension forces \(e_k=1\) and density of its lift in \(J_k\). Now (F1) and the same target derivative argument as in F.2 contradict singularity.
+
+By generic smoothness on the smooth part of the total equation and the dimension bounds on the singular part, the general fixed member is regular in codimension one. It meets \(U_b\) because the nonconstant semi-invariant equation has an affine zero divisor and the omitted locus has codimension at least two. The weight is nontrivial since otherwise \(c=1\) by acyclicity. All its components meet \(U_b\setminus F_b\), and their general points are reached by \(J_\gamma\), by the same dimension bounds for the finitely many fixed-source strata. With \(V\) fixed this stratum is constructed over \(A\) by graded quotient injections up to a common scalar and affine arrow extensions. It is integral by F.3 and has rational generic fibre. Thus the support is irreducible. The hypersurface is Cohen--Macaulay, so Serre's criterion gives normality, and the generically unique kernel line gives the required birational identification. By duality the fixed \(W\) member is integral normal and birational to \(B\times\mathbb P^v\), since the annihilator of the image is the kernel in the dual construction.
+
+Finally the coefficient map from the stable quotient of \(a\) to \(\mathbb P(\mathrm{SI}(Q,b)_{\theta_a})\) has image dimension at most \(c-1\). Take a general image value with member \(Z=Z_V\) as above, and a component of the stable fibre of dimension \(f\ge d_A-c+1\). Each point represented by \(V'\) gives on \(Z\) a \(G_b\)-equivariant rank-one reflexive sheaf, namely the determinant cokernel. Indeed its two-term resolution and the adjugate identity give a maximal Cohen--Macaulay sheaf on the hypersurface, generically of rank one. On a normal integral scheme this is reflexive. Its equivariant isomorphism class recovers \(V'\) by full faithfulness on the semistable stack. This is Groen, Lemma 5.1~\cite{src5}, or apply the proof of C.3 with the original weight, without descent to the geometric quotient. The Harder--Narasimhan prefix argument uses only the codimension of the unstable locus. Reductivity, the same strict weight inequalities and the path calculation give full faithfulness on the stack, including at strictly semistable targets.
+
+For clarity, the count of classes here is a dimension bound. Take a common smooth dense open of \(Z\) and \(M=A\times\mathbb P^u\). Descend this data, the chosen fibre component, the determinant equation and the moduli constructions to a countable algebraically closed subfield \(k_0\subset\mathbb C\). Take a complex point of the component of transcendence degree \(f\) over \(k_0\), using an affine chart and an embedding of its function field. Its reflexive class on the common open is a line bundle and extends to \(M\) by closing a Weil divisor. Its Picard point generates, after relative algebraic closure, a countable field \(k_1\) over \(k_0\) of transcendence degree at most \(q_{\rm irr}(A)=h^0(A,\Omega^1_A)\), by Hodge symmetry and the dimension of each Picard component. Under \(\operatorname{Aut}(\mathbb C/k_1)\) the restriction class is fixed. The kernel of restriction on the class group of \(Z\) is generated by finitely many boundary divisors, by subtracting a rational function trivializing the restricted class. Thus only countably many underlying reflexive classes occur. For each of them two linearizations differ by a unit on \(G_b\times Z\), since the endomorphism sheaf is the structure sheaf by rank one and normality, also after smooth pullback. Over \(\mathbb C(Z)\) every such unit is a scalar times integral powers of determinants by localization of polynomial rings. Evaluation at the identity gives scalar one, so only countably many possibilities occur.
+
+Recovery gives a countable orbit of the chosen point. A transcendental affine coordinate over \(k_1\) would have uncountably many conjugates by extension of transcendence bases and algebraic closures. Hence \(f\le q_{\rm irr}(A)\). The opposite quiver gives the other inequality,
+\[
+ d_A\le c-1+q_{\rm irr}(A),\qquad d_B\le c-1+q_{\rm irr}(B).
+\]
+The two generality requirements can be imposed simultaneously on the independent diagonal parameters by generic smoothness and local constancy of the Hodge numbers on the smooth projective flag families. Theorem D.1 bounds the smaller degree by \(c-1+C(c-1)\) and Theorem E.1 bounds the larger one. This proves F.1. \(\square\)
+
+\textbf{A finite numerical test for the hypothesis.} The relevant vectors are exactly
+\[
+ 0\le k<a,\quad r=a-k\le b,\quad
+ k\hookrightarrow a,\quad r\hookrightarrow b,\quad \langle k,b-r\rangle=0 ,
+ \tag{F2}
+\]
+where \(\hookrightarrow\) denotes existence as a subobject of a general representation, and \(k<a\) means componentwise \(\le\) with at least one strict inequality. Necessity and sufficiency follow from F.2. The generic inclusions can be checked recursively by Schofield's criterion. The theorem requires just one solution of (F2), a condition on integers, without assuming any geometric monodromy or generic normality result.
+
+
+\section{G. Removing the intersection hypothesis for a prime universal determinant}
+
+\textbf{Reading guide.} For the shorter proof, read the statement and reduction below, then apply the lemma in Section L to each dominant type in F.2. Return directly to the last paragraph of G.4. The intervening argument gives an alternative proof via the classes on the two flag varieties. Both routes require F.3c and F.4 to conclude the degree bound.
+
+\textbf{Theorem G.1.} Keep the assumptions of F.1 before its intersection hypothesis. Suppose \(a,b\) are indivisible and the universal determinant is irreducible. Then there is a single intersection type. Consequently the degree bound of F.1 applies.
+
+In particular, if a fixed-multiplicity degree bound fails for acyclic pairs, there is a smallest such multiplicity \(c\) with arbitrarily large degrees on both axes at \textbf{indivisible}, mutually stable, sincere pairs with no unstable divisors and \textbf{at least two distinct mixed determinant factors}. Indeed in E.2 a divisible \(b=t b_0\) gives \(a\circ b_0>0\) by saturation. If it is one, Fulton gives \(c=1\). Otherwise \(a\circ b_0<c\) since two independent sections give strictly increasing dimensions under powers (or use the elementary product-space dimension inequality). But the first degree for \(b_0\) is the same as for \(b\), contradicting minimality of \(c\) when the lower bound is sufficiently large. The other vector is handled by duality. Without any one-type hypothesis, each universal prime is mixed by the base-locus lemma and is reduced by the dimension, derivative and independent-flag arguments of F.2 applied to that component alone. Only the identification of all dominant types with one another required the one-type hypothesis there.
+
+\subsection{G.2. The classes available on the flag varieties}
+
+Fix any solution \(k\) of (F2), put \(r=a-k,d=b-r\), and take independent general \(V,W\). For all flags \(K\subset V,J\subset W\) with dimensions \(k,r\) let \(D=W/J\). Heredity gives
+\[
+  \operatorname{Ext}^1(K,D)=0,\qquad
+  \operatorname{Hom}(K,D)=0
+  \tag{G1}
+\]
+by orthogonality of \(V,W\) and \(\langle k,d\rangle=0\). In particular \(k\circ d>0\).
+
+For general \(V\), every subobject has nonpositive \(\sigma_d\) since \(\operatorname{Ext}^1(V,D)=0\) for independent general \(D\) of dimension \(d\). Such \(D\) are general by the universal quotient incidence, a bundle with free diagonal blocks. The sum of any two zero-weight subobjects again has weight zero by modularity, since the intersection and sum both have nonpositive weight. Denote the maximal such subobject by \(X(V)\). It is semistable for \(\sigma_d\). Dually let \(Y(W)\) be the maximal \(\theta_k\)-semistable zero-weight quotient of \(W\). Here every quotient of \(W\) has nonnegative \(\theta_k\) by the same hereditary argument. Then every \(K\) is a subobject of \(X(V)\) in the abelian category of \(\sigma_d\)-semistable objects of weight zero, and every \(D\) is a quotient of \(Y(W)\) in the corresponding category for \(\theta_k\).
+
+The two extremal objects have fixed dimension vectors on dense opens. With frames they have general arrow blocks of those dimensions. Indeed their dimension vectors occur over general representations and the universal subobject or quotient incidence is irreducible. Any flag of the extremal dimension over the dense open is the unique extremal object by maximality. Thus this incidence is generically one-to-one there, and its framed diagonal blocks are independent general objects. In particular its stable factors have the usual general stable decomposition. For clarity, general stable factors of a given decomposition have independent general isomorphism classes. This follows by marking a Jordan--Hölder flag of an order occurring on a dense set, using the irreducible bundle of upper block arrays with stable diagonals. The projection is dominant and the diagonal blocks range independently. Equal repetitions of real roots have only one isomorphism class. A nonisotropic imaginary stable dimension occurs only once by the stable decomposition theorem. An isotropic stable dimension may occur repeatedly, with independent general points of its projective-line quotient.
+
+For fixed general \(V\), the possible S-equivalence classes of its \(K\)'s form a finite set, since their stable multisets are submultisets of that of \(X(V)\). Every connected component of the smooth projective quiver Grassmannian has a single class by the moduli morphism. The multiplicities of each \textbf{dimension vector} in these submultisets are the same on every component. To justify the generality here, the full flag incidence over all \(V\) is irreducible and the general \(K\) in it has the generic stable decomposition of \(k\). The complement of its generic open has smaller dimension and therefore contains no component of a general fibre, whose components are equidimensional by generic smoothness and the flag dimension formula. Thus the generic class description applies on every component and then on every point by constancy. The same holds for all the \(D\)'s.
+
+\subsection{G.3. Repeated isotropic factors would force a divisible weight}
+
+Suppose a stable isotropic dimension \(x\) occurs among the \(K\)'s, and that at least two distinct classes of dimension \(x\) are available, counting the \textbf{union} of the stable multisets over all \(K\)'s above the same general \(V\). Let \(n\ge2\) be the number of distinct such classes. The unordered tuple gives a dominant rational invariant map
+\[
+ V\longmapsto P_V\in\operatorname{Sym}^n\mathbb P^1=\mathbb P^n.
+\]
+Indeed all the available classes are drawn from the independent general classes of dimension \(x\) in \(X(V)\) by G.2. Any subset of a tuple of independent general points is itself general in the corresponding power, so the image is dense in the symmetric power. The projective line is the \(\sigma_d\)-quotient of \(x\), a projective normal unirational curve since its stable locus has dimension \(1-q(x)=1\) on the quotient. To justify the rational map explicitly, work over an algebraic closure of the generic field of \(R_a\). The finite set of available classes is invariant under the absolute Galois group, so its reduced unordered divisor is defined over the generic field. The description holds on a dense open by constructibility. One can mark all Jordan--Hölder flags of the finitely many possible dimension patterns with stable blocks and use their maps to the stable moduli. The assertions that every available class is a root and every root occurs are constructible by projection and complement. This also justifies the use of generic finite sets below. No connectedness of a flag fibre or transitivity on its components is needed.
+
+Regard \(P_V\) as a binary form up to scalar, with the indicated \(n\) zeros. For a general \(W\) form a second binary form \(Q_W\), with \textbf{simple} roots the union, over all admissible \(D\), of the zeros on this same projective line of the sections \(C(-,D)\) for dimension \(x\). These sections are well defined on the line since their weight is exactly \(\sigma_d\). They depend up to scalar only on the \(\theta_k\)-polystable factors of \(D\). In fact if \(k=\sum x_i\) is the stable decomposition with multiplicities and \(d=\sum y_j\) is the dual stable decomposition, every \(\langle x_i,y_j\rangle=0\) and \(x_i\circ y_j>0\). To see this take a general orthogonal \(K,D\) and pass first to the polystable representative of \(K\), then to that of \(D\). The nonvanishing of the semi-invariants of the specified weights is preserved by S-equivalence. Vanishing of both Hom and Ext for the resulting direct sums gives the assertion for each pair. Consequently all these sections are computed by products over the indicated factors using block triangularity, also for the other representatives of the classes. This justifies that the union defining \(Q_W\) is finite. The same argument applies to every admissible \(D\) over a general \(W\) by the multiset description.
+
+The degree \(m\) of \(Q_W\) is positive and generically fixed. Indeed the descended line bundle is ample on the projective line and the sections in question are nonzero for general \(W\) by (G1), availability and generality. The unordered reduced union is Galois invariant, giving a rational invariant map \(W\mapsto Q_W\in\mathbb P^m\). There is no common root. For a fixed point of the line, the sections from all \(D\) of dimension \(d\) span the complete space by I.1, I.4 and descent, and this space generates the line bundle. Hence a general \(D\) avoids that point. On every component over a general \(W\) the general flag has this property by the dimension argument of G.2. Constancy of the classes extends it over that component.
+
+Choose coprime polynomial coordinates for the two rational maps in the factorial arrow spaces. These coordinates have a common character on each side by invariance of the projective maps and uniqueness of coprime coordinates up to scalar. The binary resultant
+\[
+ \operatorname{Res}(P_V,Q_W)
+\]
+has no pure divisor, since away from codimension two a specialized first polynomial has finitely many roots and there is no common root on the other side, and conversely. Every mixed divisor of this resultant lies in the universal equation. Indeed at a generic such pair the two marginals are general, and a common root is represented in some \(K\) and satisfies \(C(x(\text{root}),D)=0\). The determinant of the corresponding \(K,D\) vanishes by the factor formula. This forces \(C(V,W)=0\) by heredity.
+
+The resultant is nonconstant and reduced. On the product of the binary-form space \(\mathbb P^n\) and the general \(W\)-open the resultant has, over a geometric general \(W\), distinct linear hyperplanes corresponding to the distinct roots of \(Q_W\). Its components dominate the first factor as well, since the roots vary and no root is constant. Pulling back by the dominant first map preserves generic reducedness by generic smoothness on the open of the \textbf{source} where its differential is surjective. A mixed component has general first coordinate and so meets this open. Existence also follows since each moving root sweeps a dense subset of the line and the hyperplane incidence meets the dense open in the image of the first map. Thus if \(C\) is prime the resultant is \(C\) up to scalar. Its character on \(W\) is \(n\) times the character of the coordinates of \(Q_W\), since a resultant has degree \(n\) in the second form. The Euler matrix is unimodular, so \(\theta_a\) divisible by \(n\ge2\) contradicts indivisibility of \(a\).
+
+The same proof in the opposite quiver excludes two distinct available isotropic classes of the same dimension among the \(D\)'s. Consequently all the \(K\)'s over general \(V\) have a single S-equivalence class for \(\sigma_d\), and all the \(D\)'s over general \(W\) have a single one for \(\theta_k\), whether or not the flag varieties are connected.
+
+
+\subsection{G.4. No simultaneous ramification}
+
+For each type \(k\), on an open where both marginals are general, either all flag pairs at \(V,W\) have \(C(K,D)=0\), or none do. This is immediate from G.3 and the factorization over stable multisets. If \(k\circ d>1\), the first alternative holds over the general point of \(C(V,W)=0\). Indeed \(C(K,D)\) then has a mixed prime since its tensor rank is \(k\circ d\) by I.4, which allows nonsincere dimensions. Pull it back to the product of the two flag incidences in framed charts. The diagonal blocks are independent, so this gives a divisor projecting dominantly to each single flag incidence. Its image in \(R_a\times R_b\) lies in \(C=0\) by heredity and has codimension at most one by the dimension of the flag fibres over general marginals. Thus it dominates \(C=0\) by irreducibility. The assertion follows by constancy of the classes. If \(k\circ d=1\), all flags over general marginals have \(C(K,D)\ne0\), since a rank-one tensor is a product of pure factors, which must each be nonzero on all such flags by (G1).
+
+\textbf{Application of the two-marking argument.} Fix a dominant type \(k\) and suppose \(k\circ d>1\). The preceding dominance and constructibility supply a dense open of the prime determinant divisor over which a vanishing flag pair exists. Shrink to the separately general marginals of G.2--G.3. On this open the vanishing holds for \textbf{every} flag pair of the given dimensions. This is precisely where constancy on all components and the use of the reduced union of roots in G.3 are needed.
+
+Require this specific open for the diagonal pair of the \textbf{second} marking in F.3a. On its critical divisor these diagonal blocks have the determinant equation with the remaining coordinates free, so its excluded locus has codimension at least two in the marked space. F.3a--F.3b apply to this type without the single-type hypothesis. They give a first marking \(S\) that is étale and a critical second marking \(T\) lying in the prescribed open. The intersection type is unchanged by interchanging the markings. For the second marking take the actual subobject \(K=S\cap T\subset T\) and the actual quotient \(D_0=M/(S+T)\) of \(M/T\). The all-flags conclusion gives \(C(K,D_0)=0\).
+
+On the other hand, heredity gives surjections
+\[
+ 0=\operatorname{Ext}^1(S,M/S)\longrightarrow
+ \operatorname{Ext}^1(K,M/S)\longrightarrow
+ \operatorname{Ext}^1(K,D_0).
+\]
+The first vanishing is étaleness at \(S\) with Euler pairing zero. Since \(\langle k,d\rangle=0\), the final vanishing forces \(C(K,D_0)\ne0\), a contradiction. Positivity from (G1) now gives \(k\circ d=1\) separately for each dominant type. No uniqueness of a fold in a branch fibre, geometric irreducibility of a flag product or symmetric monodromy was used in this deduction.
+
+It remains to pass from this fact to symmetric monodromy. Over a general branch value all critical markings are folds by the prime Jacobian argument of F.3. If two folds were simultaneous, their pair would have \(0\le e_k\le1\) and nonzero \(\operatorname{Ext}^1(K,D_0)\) as in F.3. The case \(e_k=1\) is excluded there without using the one-type condition. For \(e_k=0\) the type is dominant by finiteness and dimension, so \(k\circ d=1\) and the preceding pure-factor argument excludes this case too. Thus each general branch meridian acts by a single transposition. The group is normally generated by these meridians, since the quotient of the Galois closure by their normal closure is unramified in codimension one, hence étale by purity over affine space and trivial. A transitive group generated by transpositions is symmetric, by connectivity of the graph of generating edges. Double transitivity now gives the one-type assertion by F.2. This proves G.1. \(\square\)
+
+
+\section{H. Several determinant factors and conclusion}
+
+\textbf{Lemma H.1 (one flag tests the entire semistable locus).} Suppose \(\langle a,b\rangle=0\) and \(a\circ b>0\). Let \(C(V,W)=\prod F_i(V,W)\) be a factorization into semi-invariants, with weights \(\chi_i\) on \(R_a\). Then
+\[
+ R_a^{ss}(\sigma_b)\subseteq R_a^{ss}(\chi_i)
+ \qquad\text{for every }i .
+ \tag{H1}
+\]
+The dual assertion on \(R_b\) holds as well.
+
+\textbf{Proof.} Each \(\chi_i(a)=0\), since common scalars act trivially on the arrow space. If (H1) fails, there is a subdimension \(p\) occurring in some \(\sigma_b\)-semistable \(V\) with \(\chi_i(p)>0\). The incidence of a marked \(p\)-subobject is irreducible, being a vector bundle over a product of Grassmannians. Thus its general marked object \((V,P)\) is \(\sigma_b\)-semistable. By Sherman, Proposition 8.1~\cite{src21}, for an independent general \(W\) of dimension \(b\),
+\[
+ \operatorname{Ext}^1(V,W)=0.
+\]
+Indeed the required inequalities for \textbf{all} subobjects \(T\subset V\) are exactly \(\langle\dim T,b\rangle\ge0\), which is semistability. The equality of Euler pairing then gives \(C(V,W)\ne0\). In particular \(F_i(-,W)\) is a semi-invariant of weight \(\chi_i\) nonvanishing at \(V\), so \(\chi_i(p)\le0\) by King's criterion. This is a contradiction. Duality gives the second assertion. The argument does not assert saturation of the orbit semigroup of an arbitrary semistable representation. The freedom to choose a general point of the single-flag incidence is essential. \(\square\)
+
+For self-containment the needed flagged vanishing has a short proof, following Sherman. More generally let \((V,P)\) be general in an incidence of a single subobject, with every subobject \(T\subset V\) satisfying \(\langle\dim T,b\rangle\ge0\), without imposing equality on \(V\). Choose an independent general \(W\) and a general morphism \(u:V\to W\). If the Hom space is zero the Euler inequality proves the claim. Otherwise put \(S=\ker u\), \(T_0=S\cap P\). With a frame on \(S\), the triple \((S,T_0,W)\) is general in its own one-flag incidence times the test space. In fact the full incidence with these fixed dimensions and ranks is irreducible by the graded pair orbit for \(S,P\), free compatible source arrows, quotient injections, and free target extensions. It dominates the original flagged source and independent target by the choice of generic ranks. It also dominates the smaller flagged source and independent target. A general \(W\) has a flag \(I'\subset I\) of dimensions \(\dim P-\dim T_0,\dim V-\dim S\) from some such morphism. For arbitrary \((S,T_0)\), take \(V=S\oplus I,\ P=T_0\oplus I'\) and the projection into \(W\). This proves the second dominance. These two genericity conditions are simultaneous on dense opens. For fixed general \(V,P\), the morphism equation lifts arbitrary infinitesimal variations of general \(W\) since the Hom spaces are a vector bundle on a dense open in \(W\). Thus the image of \(\operatorname{Ext}^1(W,W)\to\operatorname{Ext}^1(V,W)\) induced by \(u\) is zero by differentiating the arrow equations. By heredity this image equals the image of \(\operatorname{Ext}^1(I,W)\) for \(I=\operatorname{im}u\). Restriction therefore identifies \(\operatorname{Ext}^1(V,W)\) with \(\operatorname{Ext}^1(S,W)\). Each subobject of \(S\) satisfies the same inequalities. Induction on total dimension proves vanishing.
+
+\textbf{Proposition H.2.} Suppose \(a,b\) are sincere and \(C=F_1F_2\), with both factors mixed semi-invariants having coefficient spaces of dimension at least two on each side. Then there are \(b_1,b_2\ge0\) with \(b=b_1+b_2\),
+\[
+ 2\le c_i=a\circ b_i<c,\qquad
+ d_A(a,b)\le d_A(a,b_1)+d_A(a,b_2).
+ \tag{H2}
+\]
+There is a dual inequality for \(d_B\) using \(a_1+a_2=a\).
+
+\textbf{Proof.} By determinant spanning on sincere support the weights on \(R_a\) equal \(\sigma_{b_i}\) for nonnegative dimension vectors \(b_i\). Their sum gives \(b\) by unimodularity. The coefficient-space dimensions give \(c_i\ge2\). Multiplication of nonzero semi-invariants in a polynomial domain gives \(c\ge c_1+c_2-1\). For example take bases with distinct leading monomials in a monomial order. The products along a monotone path from the smallest pair to the largest have strictly increasing leading monomials.
+
+Let \(Y=R_a^{ss}(\sigma_b)//G_a\), and similarly \(Y_i\) for the two factors. By H.1 the quotient maps to \(Y_i\) are defined on the whole semistable open of \(Y\), hence descend to morphisms \(g_i:Y\to Y_i\) by the categorical quotient property. The descended ample line bundle of \(Y\) is
+\[
+ L=g_1^*L_1\otimes g_2^*L_2,
+\]
+by uniqueness of descent of the equivariant character lines. Equivalently this identity can be checked after a common positive tensor power using the semi-invariant charts. Therefore the projective morphism \(g=(g_1,g_2)\) has no positive-dimensional fibre, since \(L\) would be trivial on a complete curve in that fibre. Thus \(g\) is finite onto its image, proving the degree inequality. Apply duality for the second axis. \(\square\)
+
+\textbf{Theorem H.3 (fixed-multiplicity finiteness).} For every positive integer \(c\) the two growth degrees of acyclic quiver pairs with \(a\circ b=c\), \(\langle a,b\rangle=0\), are bounded by a function of \(c\) only. Consequently in all ranks the ordinary Littlewood--Richardson stretching polynomials \(P(t)=c^{t\nu}_{t\lambda,t\mu}\) with \(P(1)=c\) form a finite set.
+
+\textbf{Proof.} Otherwise choose the least quiver base of failure. Reductions E.2 and G.1 give arbitrarily high degrees on both sides for sincere mutually stable indivisible pairs with negative self-pairings, no unstable divisors and at least two distinct mixed determinant factors. Write \(F_1\) for one prime and \(F_2\) for the remaining product. The coefficients of each span at least a two-dimensional space on either side, since a tensor of rank one is a product of pure polynomials, whereas all the primes are mixed. Both smaller multiplicities of H.2 lie between \(2\) and \(c-1\). Their degrees are bounded by minimality, contradicting (H2). The three-flag realization gives the LR degree bound, and Theorem B.1 gives finiteness of the polynomials, including boundedness of \(P(2)\). \(\square\)
+
+The proof of H.3 is non-effective. The two main non-effective inputs are the sequence argument of D and boundedness in E. It gives no general sign statement for the power-basis coefficients beyond A.
+
+
+\section{I. Details of the foundational inputs}
+
+These paragraphs make explicit the general-purpose arguments used from the two companion manuscripts. They do not use the classification at any fixed coefficient.
+
+\subsection{I.1. Quotients and invariant sections}
+
+For an effective weight \(\theta\) at dimension \(d\), use the affine base change group \(G_d=\prod_i GL(d_i)\). Its semi-invariants of weight \(j\theta\) are the polynomial functions \(s\) such that \(s(g^{-1}W)=\prod_i\det(g_i)^{j\theta_i}s(W)\), writing \(g^{-1}W\) for the action on arrows. The projective quotient of the nonempty semistable open is
+\[
+ Y_\theta(d)=\operatorname{Proj}\bigoplus_{j\ge0}\mathrm{SI}(Q,d)_{j\theta}.
+\]
+Acyclicity gives constant invariants. Standard GIT gives normality and projectivity, and the dominant rational map from affine space gives unirationality. On any closed semistable orbit the polystable representative is a sum of stable factors of weight zero. Thus their multiplicity groups act trivially on the character line and descent gives an actual line bundle, ample since a sufficiently high power gives the GIT polarization. A semi-invariant regular on the semistable open gives a section. A sufficiently large power is a polynomial by the high-degree Proj section theorem applied to a Veronese ring generated in degree one. The original rational function is then integral over a polynomial ring and belongs to it. This proves equality with the polynomial semi-invariants in all degrees, including degree zero by projectivity. See Sherman, Proposition 3.1~\cite{src21}. The dimension formula in the stable case follows by subtracting the group dimension less one. For the affine localization in A and C the precise global slice result is Luna, III \S{}1, Corollaire 2, pp. 98--99~\cite{src22}, for smooth affine varieties with quotient a point.
+
+\subsection{I.2. The two flag realizations}
+
+Assume positive LR multiplicity, choose \(n\) \textbf{strictly larger} than all three lengths and pad with zeroes. Take three inward arms \(1,\ldots,n-1\) ending at a common centre \(0\). Set \(a_i=i\) on each arm and \(a_0=n\). Put \(b_0=\nu_1\) and on the three arms set
+\[
+ b_i^{(1)}=\nu_1-\lambda_i,\qquad
+ b_i^{(2)}=\nu_1-\mu_i,\qquad
+ b_i^{(3)}=\nu_{n+1-i}.
+\]
+The three sequences are nonnegative by containment of the inputs in the output. The weight \(\sigma_b\) is given by the successive differences of the \(b\)'s towards the centre and by \(-\nu_1\) at the centre. Telescoping gives \(\sigma_b(a)=|\lambda|+|\mu|-|\nu|=0\). By the three-flag construction of Derksen--Weyman, \S{}7.1~\cite{src11} the space of semi-invariants in weight \(t\sigma_b\) on dimension \(a\) has dimension \(c_{t\lambda,t\mu}^{t\nu}\). Equivalently, the arm characters select the three Schur representations of highest weights \(t\lambda,t\mu\) and \(t(\nu_1-\nu_n,\ldots,\nu_1-\nu_1)\), with the determinant twist at the centre pairing the third with the output. This is the ordinary tensor multiplicity.
+
+Repeating every row \(s\) times at rank \(sn\) inserts weight-zero vertices between the positions \(si\). Their full general linear groups take invariants generated by matrix entries of the successive composites by the first fundamental theorem. These entries are algebraically independent, since along \(U\to T\to Z\) every composite is attainable when \(\dim T\ge\dim U\). Leading zero-weight vertices contribute only constants by scalar invariance. This leaves dimension \(sa\) and weight \(\sigma_b\). Simultaneous conjugation preserves LR coefficients and converts row repetition into horizontal dilation, giving the second axis of C.1.
+
+\subsection{I.3. Why the base has codimension at least three}
+
+Here we give the two-test proof used in F.2, from Groen, \S{}3.2~\cite{src5}. Use \(U=R_a^{ss}(\sigma_b)\), \(n=\dim R_a,\ m=\dim R_b\). Let \(B\subset U\) be the locus on which \(C(V,-)\) is identically zero. Suppose a largest component \(Z\) has codimension \(h\le2\). It has positive codimension by positive multiplicity. Consider
+\[
+ \{(V,W_1,W_2)\in U\times R_b^2:
+         C(V,W_1)=C(V,W_2)=0\}.
+\]
+Off \(B\) the fibre dimension is at most \(2m-2\). Over \(B\) it is \(2m\). Thus \(Z\times R_b^2\) is an irreducible component, of dimension \(n+2m-h\).
+
+At a general point of this component choose two general nonzero maps \(u_i:V\to W_i\). Their kernels \(S_1,S_2\) have a common dimension vector \(k\) by symmetry. Write \(j=\dim(S_1\cap S_2)\). The incidence of arbitrary sources and tests with two maps of the specified ranks and specified kernel intersection is irreducible. Choose the graded pair of kernels in one orbit, source arrows preserving both, graded quotient injections into the two targets, and independent free target extensions. Its nonempty open over \(U\) therefore dominates exactly the indicated component, since its image lies in the displayed locus and is dense on that component. A general point gives general maps in their Hom spaces, using openness of generic ranks and minimal intersection dimension on the Hom bundles over a dense open.
+
+After framing \(S_1\), this same incidence also dominates the incidence of a general single flag \(S_1\cap S_2\subset S_1\) and an independent \(W_1\). Indeed a general \(W_1\) has a flag \(I'\subset I\) of dimensions \(k-j,a-k\) given by \(u_1(S_2)\subset u_1(V)\). For arbitrary \(T\subset S\) of dimensions \(j,k\) take \(V=S\oplus I\), use projection to \(I\) for the first map, and prescribe \(T\oplus I'\) as the second kernel. The second graded quotient embeds into a new target of dimension \(b\) and its arrows extend freely. This gives dominance for the full incidence, hence also for the nonempty open. The auxiliary split source need not be semistable.
+
+For fixed general \(V\) on \(Z\) and general \(W_1,u_1\), differentiating the morphism equation as in H.1 gives
+\[
+ \operatorname{Ext}^1(V,W_1)=\operatorname{Ext}^1(S_1,W_1)
+\]
+via restriction. Here the variation of \(W_1\) is unrestricted because the marked component is a product and the Hom spaces are a vector bundle over its general open. The second dominance allows the flagged vanishing in H.1 for \((S_1,S_1\cap S_2,W_1)\), since every subobject of \(S_1\) inherits the Euler inequalities from \(V\). The two generality assertions hold simultaneously by irreducibility of the framed incidence. This gives zero Ext and hence zero Hom, a contradiction. Duality handles the target base.
+
+\subsection{I.4. Fixed determinant rank}
+
+For any orthogonal dimension pair with positive multiplicity \(c\), the determinant tensor has rank \(c\), including if the dimensions have zero entries. Indeed in a general \((a+b)\)-representation take the \(c\) reduced subobjects \(V_i\) and their quotients \(W_i\) by Derksen--Schofield--Weyman. The diagonal \(C(V_i,W_i)\) is nonzero by the tangent-space computation. For \(i\ne j\), the map \(V_i\to W_j\) is nonzero since inclusion of distinct equal-dimensional subobjects is impossible. The evaluation matrix is therefore invertible diagonal. Reciprocity bounds the rank from above by \(c\). In G.4 this applies equally to \((k,d)\).
+
+
+\section{J. Proof of D.1 using finite differential orders}
+
+This section replaces D.4--D.6 in their entirety. It uses D.2 and only the implication (D4) \(\Rightarrow\xi=0\) of D.3. It works on one cover at a time. In particular it avoids passage to a limit of function fields. We detail the uniformity of the algebraic bounds.
+
+\subsection{J.1. Order-zero relations and first-order symbols}
+
+Let \(K\subset N\) be the field of the joint Albanese image of the ordered cover. Put \(e=\operatorname{trdeg}_{\mathbb C}K\le m(m-1)\) by D.2. If either factor has no forms we are done. Choose separating coordinates \(x_1,\ldots,x_e\) and the associated commuting partial derivatives on \(K\). Put \(g=h^0(A,\Omega^1_A)\) and choose a complex basis of those \(g\) forms. For each sheet collect the pullbacks of this entire list into the single vector-valued one-form \(a_i=\sum_j a_{ij} dx_j\) with \(a_{ij}\in K^g\). Use \(b_i\) for the corresponding lists for \(B\). As in D.2, all these coefficients belong to \(K\), and all trace identities hold there. Let \(U_i,V_i\subset K^e\) be the spans of the individual pulled-back forms. Then \(\dim U_i=r,\ \dim V_i=s,\ U_i\cap V_i=0\).
+
+For factor \(A\), form a matrix of equations for unknown scalars \(w_{ij}\), indexed by the \(h=me\) positions. Its rows consist of a basis of \textbf{all} \(K\)-linear relations of the vectors \(a_{ij}\), followed by
+\[
+  \zeta_l w_{ij}-\zeta_j w_{il}=0
+ \quad(1\le i\le m,\ 1\le j<l\le e).
+\]
+Here \(\zeta\) is a variable covector. For a nonzero \(\lambda\in\overline K^e\) call a nonzero solution at \(\zeta=\lambda\) an amplitude. Its rows satisfy \(w_i=u_i\lambda\), \(\sum u_i=0\), and \(w_i\in U_i\otimes\overline K\) by trace, closedness symbols and order-zero relations. Do the same for \(B\).
+
+The mixed trace gives \((\sum_i u_i v_i)\lambda\wedge\mu=0\) for any two amplitudes \(u_i\lambda\), \(v_i\mu\) of the respective factors. Indeed apply the order-zero substitution \(a_{ij}\mapsto w_{ij}\) to the trace identity with each basis form of \(B\). The resulting identities are order-zero relations among the \(b_{ij}\) after scalar extension, so can in turn be evaluated at the second amplitude. Where the supports overlap, \(\lambda,\mu\) are independent. Thus the scalar sum vanishes in every case. The equations and solution covectors are intrinsic under coordinate changes, since the order-zero relations describe a linear span and the other equations simply say \(\lambda\wedge w_i=0\). The Galois action on \(K\) consequently acts semilinearly on the solutions and permits arbitrary permutation of their support sets.
+
+If either system has no amplitudes at any nonzero covector, use that system in the sequel. Otherwise any two support sizes add to at least \(m+2\), since a permutation making the intersection a singleton would contradict the scalar sum. Hence every amplitude of one factor has support larger than the rank of that factor by \(r+s\le m-1\). As in D.5, symmetric intersection dimensions drop strictly until reaching the full common intersection. After exchanging factors if necessary, every covector admitting an \(A\)-amplitude therefore belongs to
+\[
+ U=\bigcap_i U_i .
+ \tag{J1}
+\]
+The conclusion includes the case of no nonzero amplitudes.
+
+\subsection{J.2. Two bounded-order algebra facts}
+
+We shall use the following uniform bounds. All numbers may depend on \(m\).
+
+\textbf{(i) Homogeneous powers.} For the matrix of \(h\) columns in J.1 let \(I\) be the ideal of its maximal minors in \(K[\zeta]\). For each \(v\in K^e\) annihilating \(U\), there is an integer \(p=p(m)\ge1\) such that
+\[
+ (v\cdot\zeta)^p\in I.
+ \tag{J2}
+\]
+Indeed (J1) gives vanishing on the zero set. The minors are homogeneous of degree at most \(h\) because each row is homogeneous of degree zero or one. There is a bounded number of rows and columns. For a proof of uniformity, parameterize ordered collections of this bounded number of homogeneous polynomials and a linear form over \(\mathbb Q\), separately for the finitely many degree patterns. The locus of vanishing of the form on their common zero set over an algebraic closure of the residue field is constructible by Chevalley's theorem applied to its failure. The locus of membership of a fixed power in the ideal is also constructible by the linear equations on homogeneous coefficients. At each generic point of a locally closed irreducible stratum of the first locus, some power belongs to the ideal by the Nullstellensatz and descent for a finite linear system. That power works on a dense open by constructibility. Noetherian induction and taking a maximum give a bound for every characteristic-zero field and all the indicated degree patterns. This proves (J2).
+
+\textbf{(ii) Eliminating other positions.} Write \(R\) for the ring of formal differential operators over \(K\) in the \(e\) commuting derivatives, with \(\partial_j u=u\partial_j+\partial_j(u)\). In a free left \(R\)-module on \(h\) positions let \(D\) be a submodule generated by operators of order at most one. Let \(M=R^h/D\) with its order filtration and \(M_1\) the submodule generated by the first \(e\) positions with its own order filtration. There is a constant \(b=b(e,h)\) such that
+\[
+ M_1\cap M_{\le t}\subseteq (M_1)_{\le t+b}
+ \quad(t\ge0).
+ \tag{J3}
+\]
+Here is a direct proof. Normal forms over \(K\) have monomials \(\partial^\alpha\) in a single position. Use an elimination order with the positions outside the first \(e\) greater than all the first \(e\) positions. Within each of these two blocks order first by total degree, then lexicographically on the exponent, then by position. Multiplication on the left by a derivative monomial shifts leading exponents additively, since differentiations of the coefficients only yield lower terms.
+
+Complete an order-one generating list to a left Gröbner basis by the usual pair reductions. For generators with leading terms in the same position use the componentwise maximum of the two exponents, normalize to leading coefficient one and subtract the shifted generators. Divide by the current list and add a nonzero remainder if one occurs. For this operator ring the pair criterion follows from the same cancellation argument as for polynomials. To spell it out, in an expression for a module element as a sum of scalar times monomial multiples of monic generators, minimize the largest shifted leading monomial, then its number of occurrences. If it cancels, combine two occurrences by subtracting a scalar multiple of a shifted pair. The pair reduces to zero at completion, hence is a combination of strictly smaller shifted terms. After the further shift these remain smaller, including the terms produced by differentiating scalar coefficients. This decreases the chosen minimum, a contradiction. Thus every nonzero module element in \(D\) has a leading term divisible by a leading term on the completed list.
+
+If the current list has orders at most \(B\ge1\), the next pair has order at most \(2B\). During division an input of order \(t\) never grows above \(t+B\). Reductions within the higher block cannot increase its degree, but may introduce terms of order up to \(t+B\) in the lower block. Once in the lower block reductions cannot increase its degree or return to the higher one. Thus after \(j\) added remainders the orders are at most \(3^j\). Their leading position-exponents form a sequence in which no earlier term divides a later one in the same position. Its length is uniformly bounded in terms of \(e,h\). Indeed the tree of such sequences with the indicated degree bound at each depth is finitely branching. Unbounded length would give an infinite path by König's lemma, contrary to Dickson's lemma in one of the finitely many positions. This proves a uniform order bound \(b\) for the completed list. A basis of the initial order-one relations suffices, so one starts with a finite list.
+
+If an element of \(M_1\) is represented in all positions by a vector of order \(t\), its remainder on division by this list has only first-block positions. Indeed subtract a representative in the first block alone. Any surviving higher term would be the leading term of a vector in \(D\) with no divisible leading term. The order of the remainder is at most \(t+b\), as required.
+
+\subsection{J.3. A single sheet has boundedly many jets}
+
+Use J.2(ii) with \(D\) generated by the order-zero relations in J.1 and the closedness operators \(\partial_l e_{ij}-\partial_j e_{il}\), where \(e_{ij}\) denotes a free generator. These are genuine differential relations of the \(a_{ij}\). For the order filtration the associated graded of \(R\) is the polynomial ring in the symbols \(\zeta_j\), by the normal forms. The associated graded of \(M\) is a quotient of the module with exactly the displayed symbol rows as relations. Each maximal minor annihilates this last module, by the adjugate formula. Hence (J2) gives
+\[
+ \partial_v^p M_{\le t}\subset M_{\le t+p-1},
+ \qquad \partial_v=\sum_j v_j\partial_j .
+\]
+This holds also with variable coefficients because the principal symbol of a product is the product of symbols. Iterate \(b+1\) times on a first-sheet generator. The result belongs to \(M_1\) and has ambient order at most \(p(b+1)-(b+1)\). By (J3), for \(H=p(b+1)\) it has intrinsic order at most \(H-1\). The actual vector functions are an image of this presented system since holomorphic one-forms are closed. Therefore
+\[
+ \partial_v^H a_{1j}\in
+ \operatorname{span}_K\{\partial^\alpha a_{1l}:|\alpha|<H,\ 1\le l\le e\}
+ \quad(v\in U^\perp).
+ \tag{J4}
+\]
+
+Choose the separating coordinates from the outset to begin with a transcendence basis \(x_1,\ldots,x_r\) of the first \(A\)-image. This choice is legitimate after the choice of factor, since (J1) is intrinsic. All \(a_{1j}\) have coefficients in that single-image field, are zero for \(j>r\), and are killed by the transverse derivatives. For \(j\le r\), take the order-\(H\) derivatives modulo the lower derivatives as vectors over \(F=\mathbb C(P)\) for the first sheet. Equation (J4) means their homogeneous contraction with the \(H\)-th power of \((v_1,\ldots,v_r)\) vanishes after extending to \(N\). Terms in which a derivative hits a coefficient of \(v\) have lower order. Scalar extension preserves the lower-derivative subspace.
+
+Take a \(K\)-basis of \(U^\perp\). The first \(r\) coordinates of its vectors, considered as a finite list of vectors over \(N\), have \textbf{no common nonzero annihilator over \(F\)}. Indeed if \(t\in F^r\) killed all these vectors then \(\sum t_j dx_j\) would pull back to a covector in \(U\otimes_K N\) and thus in every other sheet's full cotangent span, contradicting D.3. Here \(dx_1,\ldots,dx_r\) are independent forms over \(F\) since the first-sheet map to its Albanese image is dominant and separable.
+
+Consequently among the specializations of this finite list over \(\overline F\) there are \(r\) independent vectors. More precisely let \(A_0\subset N\) be the finitely generated \(F\)-algebra of their entries. It is geometrically reduced in characteristic zero. All evaluations of the list at geometric points of \(\operatorname{Spec}A_0\) span \(\overline F^r\). Otherwise a nonzero annihilator over \(\overline F\) gives a relation in \(A_0\otimes_F\overline F\) by reducedness and the Nullstellensatz. Expanding its coordinates on an \(F\)-basis gives an annihilator over \(F\). The \(r\) chosen vectors need not arise from the same evaluation.
+
+The homogeneous contraction identities (J4) modulo lower derivatives are polynomial in these entries, with coefficients in the first-sheet field \(F\). Thus they hold on all those specializations. On the first-sheet derivative spans over \(F\) with the order filtration, the associated graded module over the \(r\) derivative symbols therefore has the \(H\)-th powers of \(r\) independent linear forms killing each of its \(r\) generators after extension to \(\overline F\). To see the module structure, extend the first \(r\) partial derivatives to \(F\) by completing the separating basis. Their effect on the first-sheet vectors is the same as before. The contraction identities express precisely annihilation on order-zero generators in the associated graded, so they imply annihilation in every degree by commutativity of the symbols. Its total dimension is at most \(rH^r\) by reducing powers of the \(r\) coordinate variables in a new linear basis.
+
+Finally the derivatives span dimension \(g\) over \(F\). Already over the first-image field their eventual span is stable under every coordinate derivative. In a row-reduced basis its derivatives lie in the same subspace and have zero pivot coordinates, hence vanish. Its basis therefore has constant complex entries, since the joint constant field of the coordinate derivatives of a finitely generated complex function field is \(\mathbb C\). A proper span would give a nonzero constant relation among the original global forms, which is impossible by dominance. Extending to \(F\) preserves the rank. Thus \(g\le rH^r\), a uniform bound since \(e,h,r\) range over finite sets depending only on \(m\). This proves D.1 again. \(\square\)
+
+\section{K. A criterion using sections of integral hive fibres}
+
+This section gives a separate, combinatorial test for the finiteness
+assertion. It is independent of the proposed geometric bound in H.3.
+We give a proof guide to the formal statements in the companion module
+\texttt{StrictSections}. The criterion does not supply the uniform
+constant that it asks for.
+
+Fix integral boundary data \(b=(\lambda,\mu,\nu)\), with \(c=P_b(1)\ge2\).
+Let \(F_t\) be the set of integral hives with boundary \(tb\). Denote the
+slack of a rhombus \(e\) on a height function \(Y\) by \(\rho_e(Y)\), with
+the sign chosen so that all slacks of a hive are nonnegative. At any
+positive scale \(t\) for which \(F_t\) contains a point in the relative
+interior, take an integral height function \(A\) with nonnegative slacks.
+For each scale \(s\) put
+\[
+ F'_s=\{Y\in F_s:\ \rho_e(Y)\ge s\rho_e(A)\text{ for every }e\}.
+\]
+Require \(1\le |F'_1|<c\). Write \(E_t\) for the rhombi on which equality
+holds for every member of \(F'_t\). Define \(R_t\) to be the dimension
+over \(\mathbb Q\) of the span of the vectors
+\[
+             \big(\rho_e(Y)-\rho_e(Z)\big)_{e\in E_t},
+                      \qquad Y,Z\in F_t.
+\]
+It matters that \(Y,Z\) range over the original fibre.
+
+\textbf{Criterion.}
+Fixed-multiplicity finiteness in all ranks is equivalent to the following
+assertion. For each \(c\ge2\) there exists \(H(c)\) such that for every
+boundary of that multiplicity one can choose \(t,A\) as above with
+\[
+         R_t\le H(c) \qquad\text{or}\qquad
+                    |F_t|-|F'_t|\le 2H(c).
+\]
+In the reverse implication it suffices to test only the class
+\texttt{StrictSections.Remaining} described below.
+
+\textbf{Proof.}
+For necessity let \(H(c)\) bound the degrees, using B.1. Pick a base
+hive \(A\in F_1\). If \(Y\in F'_1\), then \(Y-A\) is a feasible hive
+with zero boundary, and hence is zero. Thus exactly one base hive
+survives. A relative interior integral hive exists at some positive
+scale by rationality. The rank of any projection of the difference
+space at that scale is at most the dimension of the polytope, which
+is the degree.
+
+Conversely, choose the least failing multiplicity \(c\), using the
+multiplicity-one theorem to exclude \(c=1\). One exponent \(D\) bounds
+all degrees at the finitely many smaller positive multiplicities.
+Subtracting \(sA\) from a retained hive and adjusting by a common
+integral affine function at unit scale identifies the section with
+another ordinary LR fibre. Its positive multiplicity is strictly
+smaller, so its degree \(j\) is at most \(D\). Put \(d=\deg P_b\).
+The two comparison lemmas in the companion development give
+\[
+        d-j\le R_t,\qquad
+        2(d-j)\le |F_t|-|F'_t|.
+\]
+For the first inequality the newly forced equalities are among the
+tight rows, and the original fibre spans the full displacement space
+at a relatively interior scale. For the second, take a linear functional
+separating the points of the fibre. On each side of an interior hive
+\(S\), differences from \(S\) span dimension \(d\) by the reversible
+cycle argument of the formal companion. If \(S\) survives, retained
+differences span at most \(j\) dimensions. At least \(d-j\) points
+on each side must be lost. If \(S\) is excluded, refine the ordering by
+putting a violated row first, with \(S\) below every survivor. All
+\(d\) required points below \(S\) are lost. Above it the survivors span
+at most \(j+1\) dimensions relative to \(S\), so at least \(d-j-1\)
+more points are lost. Counting \(S\) gives at least \(2d-j\) losses.
+The exact statements are \texttt{InteriorLR.Shift.tight\_loss} and
+\texttt{InteriorLR.Shift.gap}. Either test now gives \(d\le D+H(c)\),
+a contradiction. \(\square\)
+
+\textbf{Reduction of the test class.}
+The stronger formal statement restricts the test to boundaries of
+rank \(n\ge3\) that have no proper dilation or decomposition in the
+sense of \texttt{Realize.Irreducible} and no realization of the same
+law with smaller \(|\nu|\). They satisfy
+\[
+ \lambda_n=\mu_n=0<\nu_n<\min(\lambda_1,\mu_1),\qquad
+ \max(\lambda_1,\mu_1)<\nu_1<\lambda_1+\mu_1.
+\]
+These strict inequalities follow from the six outer-strip reductions.
+One may also discard a boundary if some relatively interior integral
+hive has each of its preserving cycles preserving at some base hive,
+if a scale-two hive has every slack strictly positive, or if a hive
+at scale \(d-2\) has slack at most one on every varying rhombus.
+Each discarded class has bounded degree at fixed multiplicity.
+The theorem \texttt{StrictSections.unbounded\_sections} shows that
+at the least failing multiplicity, for every proposed bound \(H\),
+one remaining boundary defeats both tests at every positive scale
+admitting a relatively interior hive. That boundary may depend on \(H\).
+
+\section{L. An alternative determinant argument for G.4}
+
+Here is a second way to obtain \(k\circ d=1\) for each dominant type in
+G.4. It does not use a description of the isotropic classes on the flag
+fibres. It leaves the fold and inertia arguments of F.3 to be checked
+separately.
+
+\textbf{Lemma.} Suppose that \(C_{a,b}\) is nonconstant and irreducible,
+\(\langle a,b\rangle=0\), and \(\sigma_b\) is a primitive nontrivial
+character on \(G_a\). Suppose
+\[
+ a=k+r,\quad b=r+d,\quad r\ne0,\quad\langle k,d\rangle=0 ,
+\]
+where a general representation of dimension \(a\) has a subrepresentation
+of dimension \(k\) and a general representation of dimension \(b\) has one
+of dimension \(r\). Then \(C_{k,d}\) is nonzero and has tensor rank one.
+
+\textbf{Proof.}
+Put \(X=R_a\) and \(Y=R_b\). First \(C_{a,b}\), considered as a polynomial
+in the entries of \(V\in X\), is geometrically irreducible over
+\(\mathbb C(Y)\). Indeed the nontrivial character gives positive degree
+in these variables, so Gauss's lemma gives irreducibility over this
+field. After scalar extension to an algebraic closure, normalize each
+irreducible factor to have leading coefficient one. Galois conjugation
+must act transitively on the factors since a product over an orbit
+descends. The connected group \(G_a\) stabilizes each projective factor
+line. Its characters are products of determinant powers, defined over
+\(\mathbb C\), so the characters of the factors coincide. Counting
+multiplicities, their number therefore divides \(\sigma_b\) in the
+character lattice. Primitivity forces that number to be one. For G.1,
+sincerity of \(a\) and indivisibility of \(b\) suffice, since in a
+topological ordering the Euler matrix is unimodular.
+
+Write \(E_{u,v}=\bigoplus_{\alpha:i\to j}
+\operatorname{Hom}(\mathbb C^{u_i},\mathbb C^{v_j})\).
+Use the dominant parameterizations
+\[
+ \begin{aligned}
+ X^\sharp&=G_a\times R_k\times R_r\times E_{r,k},
+ &V&=g\cdot\begin{pmatrix}K&v\\0&R\end{pmatrix},\\
+ Y^\sharp&=G_b\times R_r\times R_d\times E_{d,r},
+ &W&=h\cdot\begin{pmatrix}J&w\\0&D\end{pmatrix}.
+ \end{aligned}
+\]
+The two flags move independently. Heredity gives surjections
+\[
+ \operatorname{Ext}^1(V,W)\longrightarrow
+ \operatorname{Ext}^1(K,W)\longrightarrow\operatorname{Ext}^1(K,D).
+\]
+Thus \(C_{k,d}\) is nonzero generically and its vanishing forces the
+vanishing of \(C_{a,b}\) on these parameters.
+
+Suppose that \(C_{k,d}\) has a mixed irreducible factor \(F(K,D)\).
+Its zero set in \(X^\sharp\times R_d\) is an irreducible divisor dominant
+over each factor. Let \(B\) be the closure of its image in \(X\times R_d\).
+The general point of the divisor maps to a general \(V\). For fixed
+\(V,D\) over that open, the fibre dimension is at most
+\(\dim X^\sharp-\dim X\), by the generic fibre dimension of the source
+parameterization. Thus \(B\) has codimension at most one.
+On \(X\times Y^\sharp\) the pulled-back determinant vanishes whenever
+\((V,D)\in B\), since \(h,J,w\) were free, and vanishing extends to
+the closure. It does not vanish identically, by dominance. Hence \(B\)
+is an irreducible divisor with equation \(P(V,D)\) of positive
+\(V\)-degree, as \(B\) dominates \(R_d\).
+
+Now \(\mathbb C(Y^\sharp)\) extends \(\mathbb C(Y)\). Geometric
+irreducibility in the \(V\) variables and divisibility by \(P\) imply
+\[
+ C_{a,b}(V,W(h,J,D,w))=P(V,D)\,H(h,J,D,w)
+\]
+for a nonzero rational function \(H\). Compare polynomial coefficients
+in \(V\). After removing one proper closed subset of \(Y^\sharp\), this
+identity holds for every \(V\) and \(H\) is defined and nonzero.
+
+Choose independent general \(g,K,R,v,h,D,w\) and set \(J=R\). The
+target parameters still vary dominantly, and \((V,D)\) also varies
+dominantly. The two required open conditions therefore hold simultaneously.
+The displayed identity yields a nonzero determinant. But projection
+onto \(R\), identification with \(J\), and inclusion into \(W\) give
+a nonzero morphism \(V\to W\), a contradiction. Only pure factors
+remain, so the nonzero determinant is a tensor of rank one. \(\square\)
+
+By I.4 the lemma gives \(k\circ d=1\). For a general \(V\), choose
+one \(W\) admitting the required flag with \(C_{a,b}(V,W)\ne0\).
+The Ext surjections rule out vanishing of the pure source factor on
+any admissible source flag over \(V\). The dual argument works for a
+general \(W\). Thus the nonvanishing needed for the case \(e_k=0\)
+in the last paragraph of G.4 holds on all flag pairs over separately
+general marginals. This deduction uses neither simultaneous branching
+nor double transitivity as an input.
+
+\section{Consequences and scope}
+
+Write \(D_c\) for any uniform upper bound on the degrees at multiplicity
+\(c\), as would follow from H.3. We spell out two consequences to
+distinguish the role of this bound from that of the geometric proof.
+For \(d\ge1\) set
+\[
+  U(c,d,t)=\bigl(1+2td\,2^{d-1}(d-1)!\,(c+d-1)\bigr)^d ,
+  \qquad U(c,0,t)=1.
+\]
+At a fixed \(c\ge1\) and integer \(t\ge0\), this expression is
+nondecreasing in \(d\). By B.1 one has
+\[
+  P(2)\le U(c,D_c,2), \qquad
+  |\mathcal F_c|\le
+  \prod_{t=2}^{D_c} U(c,D_c,t)
+\]
+when \(\mathcal F_c\) denotes the set of laws that actually occur.
+Indeed \(P(0)=1\) and \(P(1)=c\) are prescribed, and adding copies
+of any one integral hive gives \(P(t)\ge1\). Each remaining sample
+is therefore an integer in the indicated range. Interpolation gives
+the claim, including the empty product for \(D_c\le1\). Even a very
+large bound would suffice for finiteness. Since the argument here does
+not compute \(D_c\), the displayed estimates do not give a numerical
+list for a new value of \(c\).
+
+The two proofs of reduction have different inputs. In Sections C--H
+the use of both axes is essential to the proposed degree bound. In
+Section K only ordinary stretching occurs, and a uniform bound for the
+section test would give another route to finiteness. The formal proof
+of that equivalence does not supply such a bound. In particular,
+restricting an individual hive polytope to a smaller fibre does not
+by itself control how many independent directions were lost.
+
+The proposed conclusion concerns ordinary dilation along a ray. It
+does not classify the laws on a two-parameter grid obtained by varying
+both quiver dimensions independently. Nor does interpolation imply the
+power-basis sign conjecture. These are separate questions even when
+the univariate degree is known.
+
+\clearpage\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{src1} R. C. King, C. Tollu and F. Toumazet. Stretched Littlewood--Richardson and Kostka coefficients. CRM Proceedings and Lecture Notes 34 (2004), 99--112. \url{https://doi.org/10.1090/crmp/034/10}.
+\bibitem{src2} A. Garber, I. Pak and Z. Slonim. On stretched Kostka polynomials. \href{https://arxiv.org/html/2611.18973v1\#S8.SS2}{arXiv:2611.18973v1}.
+\bibitem{src3} A. Ferudun. Positivity of stretched Littlewood--Richardson coefficients for partitions of length at most five. \href{https://arxiv.org/abs/2607.22301}{arXiv:2607.22301}.
+\bibitem{src4} E. Rassart. A polynomiality property for Littlewood--Richardson coefficients. \href{https://arxiv.org/abs/math/0308101}{arXiv:math/0308101}.
+\bibitem{src5} J.~Groen, \emph{Stretching Littlewood--Richardson coefficients of value three}, companion manuscript, version 0.2 (2026).
+\bibitem{src6} \emph{Axis degrees of Littlewood--Richardson coefficients at multiplicities four and five}, unpublished working notes (2026).
+\bibitem{src7} W. Ou. On generic nefness of tangent sheaves. \href{https://arxiv.org/pdf/1703.03175}{arXiv:1703.03175}.
+\bibitem{src8} A. Knutson and T. Tao. The honeycomb model of GL(n) tensor products I, proof of the saturation conjecture. \href{https://arxiv.org/abs/math/9807160}{arXiv:math/9807160}.
+\bibitem{src9} P. Bürgisser and C. Ikenmeyer. Deciding positivity of Littlewood--Richardson coefficients. \href{https://arxiv.org/pdf/1204.2484}{arXiv:1204.2484}.
+\bibitem{src10} C. Ikenmeyer. Small Littlewood--Richardson coefficients. \href{https://arxiv.org/pdf/1209.1521}{arXiv:1209.1521}.
+\bibitem{src11} H. Derksen and J. Weyman. The combinatorics of quiver representations, preprint numbering. \href{https://arxiv.org/pdf/math/0608288}{arXiv:math/0608288}.
+\bibitem{src12} H. Derksen and J. Weyman. The combinatorics of quiver representations. Ann. Inst. Fourier 61 (2011), 1061--1131. \url{https://numdam.org/item/AIF_2011__61_3_1061_0/}.
+\bibitem{src13} P. Belmans, A.-M. Brecan, H. Franzen, G. Petrella and M. Reineke. Rigidity and Schofield's partial tilting conjecture for quiver moduli. \href{https://arxiv.org/pdf/2311.17003}{arXiv:2311.17003}.
+\bibitem{src14} P. Belmans and G. Petrella. Ample stability implies rigidity for quiver moduli. \href{https://arxiv.org/abs/2610.03302}{arXiv:2610.03302}.
+\bibitem{src15} L. Braun, D. Greb, K. Langlois and J. Moraga. Reductive quotients of klt singularities. \href{https://arxiv.org/pdf/2111.02812}{arXiv:2111.02812}.
+\bibitem{src16} O. Fujino. Effective base point free theorem for log canonical pairs, Kollár type theorem. \href{https://arxiv.org/pdf/0709.0332}{arXiv:0709.0332}.
+\bibitem{src17} C. Birkar. Singularities of linear systems and boundedness of Fano varieties. \url{https://api.repository.cam.ac.uk/server/api/core/bitstreams/d9a01fe9-f588-4ed8-974c-a93ed02f56d2/content}.
+\bibitem{src18} S. R. Choi, Z. Li and C. Zhou. Variation of cones of divisors in a family of varieties -- Fano type case. \href{https://arxiv.org/pdf/2504.04109}{arXiv:2504.04109}.
+\bibitem{src19} H. Derksen, A. Schofield and J. Weyman. On the number of subrepresentations of a general quiver representation. \href{https://arxiv.org/abs/math/0507393}{arXiv:math/0507393}.
+\bibitem{src20} The Stacks Project. Tag 0559, Lemma 37.27.5. \url{https://stacks.math.columbia.edu/tag/0559}.
+\bibitem{src21} C. Sherman. Quiver generalization of a conjecture of King, Tollu, and Toumazet. \href{https://arxiv.org/pdf/1603.05626}{arXiv:1603.05626}.
+\bibitem{src22} D. Luna. Slices étales. Bull. Soc. Math. France, Mém. 33 (1973), 81--105. \url{https://www.numdam.org/item/MSMF_1973__33__81_0/}.
+\end{thebibliography}
+\end{document}

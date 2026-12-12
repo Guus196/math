@@ -1,0 +1,840 @@
+Verified overnight/allc-lean/allrank/SHA256SUMS
+Verified overnight/allc-lean/MANIFEST.sha256
+Verified overnight/lean-cycles/MANIFEST.sha256
+Verified overnight/lean-plane/MANIFEST.sha256
+Verified overnight/line/SHA256SUMS
+Verified overnight/lean-uniform/MANIFEST.sha256
+Verified overnight/lean-sharp/MANIFEST.sha256
+Verified overnight/day12/sign/MANIFEST.sha256
+Verified overnight/day12/even/MANIFEST.sha256
+Verified overnight/day12/arrays/MANIFEST.sha256
+Verified overnight/day12/poly/MANIFEST.sha256
+Verified overnight/day12/three/MANIFEST.sha256
+Verified overnight/day12/four/MANIFEST.sha256
+Verified overnight/day12/growth/MANIFEST.sha256
+Verified overnight/day12/pair/MANIFEST.sha256
+Verified overnight/day12/flats/MANIFEST.sha256
+Verified overnight/day12/effective-lean/MANIFEST.sha256
+Verified overnight/day12/sharp/MANIFEST.sha256
+Verified overnight/day12/six/MANIFEST.sha256
+Verified overnight/day12/four/TWO.sha256
+Verified overnight/day12/pair/CODEGREE.sha256
+Verified overnight/day12/interior/IMPORTS.sha256
+Verified overnight/day12/interior/MANIFEST.sha256
+Verified overnight/day12/terminal/MANIFEST.sha256
+Verified overnight/day12/realize/MANIFEST.sha256
+Day sources 133 total modules 260
+045bef398e2e914e2650061b8df8bd3b451105e5d3deefce046f122075f63acc KTT-day12-lean-02.zip
+Start 2026-12-12T20:05:34.826923+00:00
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Verified manifest and module set
+[ok] HiveLocal 196
+[ok] Shortening 2
+[ok] HiveRigidity 30
+[ok] HiveFlowTransport 75
+[ok] HiveFlowConnected 56
+[ok] HiveAlgorithm3 42
+[ok] HiveThree 5
+[ok] LatticeTriangle 4
+[ok] HiveTriangle 6
+[ok] Triangle 5
+[ok] HiveEhrhart 16
+[ok] EhrhartCells 7
+[ok] EhrhartResidues 6
+[ok] HiveRationalTriangle 11
+[ok] HiveDichotomy 18
+[ok] LRAxes 7
+[ok] EhrhartPartitions 6
+[ok] PolynomialGrowth 2
+[ok] LRPolynomialDegree 1
+[ok] EhrhartResiduesAll 7
+[ok] HiveCells 8
+[ok] HivePerturbation 5
+[ok] HiveTriangulation 9
+[ok] HiveLRArrays 21
+[ok] KTT 5
+[ok] IntrinsicLR 18
+[ok] HiveLRCells 20
+[ok] PieriCells 4
+[ok] PieriDeterminant 5
+[ok] PieriSeries 4
+[ok] PieriAlternants 2
+[ok] PieriPartitions 6
+[ok] SchurPieri 7
+[ok] JacobiDeterminant 4
+[ok] JacobiSeries 4
+[ok] JacobiTrudi 6
+[ok] SignedJacobi 0
+[ok] HorizontalChains 0
+[ok] ChainCells 0
+[ok] LRCounting 0
+[ok] CrystalCells 0
+[ok] CrystalReading 0
+[ok] CrystalMoves 0
+[ok] CrystalReflection 0
+[ok] CrystalAlgorithm 0
+[ok] ShiftedOrders 0
+[ok] LRInvolution 0
+[ok] TypeAIncidence 1
+[ok] TypeAChambers 5
+[ok] TypeALaurent 0
+[ok] TypeADenominator 0
+[ok] TypeAKostant 0
+[ok] LRProduct 0
+[ok] TypeAAlternant 0
+[ok] TypeASteinberg 0
+[ok] KostantOperators 0
+[ok] KostantCycles 0
+[ok] KostantCounting 0
+[ok] KostantWeakCompositions 0
+[ok] KostantForest 0
+[ok] KostantAffine 0
+[ok] KostantRootCount 0
+[ok] KostantReduction 0
+[ok] KostantPivot 0
+[ok] KostantGraph 0
+[ok] KostantChamberConstruction 0
+[ok] HiveDimension 3
+[ok] HiveReference 3
+[ok] HivePlanarGeometry 8
+[ok] PlanarTriangulation 7
+[ok] HomogeneousTriangles 3
+[ok] HalfPlaneClipping 3
+[ok] HalfPlaneMesh 2
+[ok] PlanarNormalization 3
+[ok] LRReciprocity 1
+[ok] HivePlanarExistence 14
+[ok] K12Triangle 12
+[ok] Certificates 13
+[ok] LRIntegration 13
+[ok] GeneralLR 6
+[ok] Runs 4
+[ok] LowerBound 5
+[ok] Hive 2
+[ok] ExactLaw 6
+[ok] TwoLetter 3
+[ok] AnyContent 3
+[ok] TwoLetterStretch 4
+[ok] AnyContentStretch 4
+[ok] SchurBridge 3
+[ok] LatticeLaws 14
+[ok] UniformModel 4
+[ok] UniformLaws 3
+[ok] UniformCompress 3
+[ok] UniformBridge 2
+[ok] UniformTwoRow 2
+[ok] ArraysWindow 6
+[ok] ArraysBridge 6
+[ok] ArraysCut 4
+[ok] ArraysCutBridge 2
+[ok] UniformRank 2
+[ok] UniformGrowth 3
+[ok] SharpTwoRow 3
+[ok] ArraysBlocks 4
+[ok] CyclePattern 12
+[ok] GrowthSteps 3
+[ok] KTTJoin 3
+[ok] RankSelect 7
+[ok] KTTEquivalence 3
+[ok] ArraysReduce 4
+[ok] PlaneCentroid 37
+[ok] PlaneSum 4
+[ok] PlaneThree 5
+[ok] BaryChain 4
+[ok] BaryCore 4
+[ok] ArraysFulton 4
+[ok] ArraysRows 4
+[ok] ArraysRowsBridge 1
+[ok] ArraysReduceRows 4
+[ok] ArraysEndpoints 5
+[ok] ArraysCore 2
+[ok] BarySteps 9
+[ok] BaryFlat 21
+[ok] BaryExists 9
+[ok] BaryEndpoints 46
+[ok] CodegreeBridge 2
+[ok] FlatsCode 7
+[ok] EffLeanArith 0
+[ok] EffLeanJet 0
+[ok] EffLeanInduction 0
+[ok] EffLeanClosed 0
+[ok] AllCPositivity 15
+[ok] AllCCollinear 10
+[ok] SimplicialCounting 0
+[ok] SimplicialCone 0
+[ok] SimplicialResidues 4
+[ok] HiveSimplicialGeometry 2
+[ok] HiveSimplicialExact 3
+[ok] PolyShift 3
+[ok] PolyCone 5
+[ok] PolyPulling 5
+[ok] PolyExact 6
+[ok] PolyAllC 3
+[ok] PolyDegree 5
+[ok] PolyBound 9
+[ok] PolyKTT 5
+[ok] PolyRows 9
+[ok] PolyTwoRow 4
+[ok] PolyDiff 7
+[ok] PolyNewton 8
+[ok] EffLeanLR 0
+[ok] EffLeanFulton 0
+[ok] EffLeanSharp 0
+[ok] EffLeanMain 0
+[ok] CoreVisibility 1
+[ok] EffLeanSumset 0
+[ok] EffLeanEndpoints 76
+[ok] FourResidues 1
+[ok] ThreeStack 9
+[ok] ThreeShortest 12
+[ok] FourThree 3
+[ok] FourTwo 1
+[ok] AllCAllScales 10
+[ok] AllCBounded 4
+[ok] AllCSumset 11
+[ok] AllCLine 4
+[ok] BaseLine 2
+[ok] PairLaw 3
+[ok] FlatsPair 5
+[ok] FlatsMid 5
+[ok] InteriorLayers 2
+[ok] InteriorBoxes 2
+[ok] HiveSimplicialTriangulation 4
+[ok] InteriorGeneric 2
+[ok] InteriorPerturb 2
+[ok] InteriorRank 3
+[ok] InteriorTotals 4
+[ok] InteriorReciprocity 5
+[ok] InteriorDegree 6
+[ok] InteriorReversible 2
+[ok] InteriorShell 3
+[ok] InteriorResidues 3
+[ok] InteriorBasis 2
+[ok] InteriorApprox 1
+[ok] InteriorRound 1
+[ok] InteriorDilation 2
+[ok] InteriorHalf 3
+[ok] InteriorRing 2
+[ok] InteriorToggle 2
+[ok] InteriorPacking 2
+[ok] InteriorRadix 2
+[ok] InteriorCoset 1
+[ok] InteriorStrict 5
+[ok] InteriorCover 4
+[ok] InteriorSites 3
+[ok] InteriorShift 5
+[ok] InteriorMotion 6
+[ok] InteriorLoss 4
+[ok] InteriorCodim 3
+[ok] InteriorCorner 3
+[ok] InteriorVolume 4
+[ok] InteriorLate 4
+[ok] InteriorSamples 4
+[ok] InteriorReduce 7
+[ok] InteriorImage 4
+[ok] InteriorRim 3
+[ok] InteriorTerminal 5
+[ok] InteriorSide 4
+[ok] InteriorSectionGap 4
+[ok] InteriorThin 4
+[ok] InteriorThree 6
+[ok] InteriorThinDegree 4
+[ok] InteriorComplement 3
+[ok] InteriorObstruction 3
+[ok] InteriorHidden 3
+[ok] InteriorAlternative 1
+[ok] InteriorLocal 4
+[ok] InteriorResolve 3
+[ok] InteriorLossTest 2
+[ok] InteriorRankTest 2
+[ok] InteriorEndpoints 142
+[ok] PolyEndpoints 53
+[ok] RankSharp 5
+[ok] RealizeCore 0
+[ok] RealizeFlat 0
+[ok] RealizeHorn 0
+[ok] RealizeRow 0
+[ok] RealizeCol 0
+[ok] RealizeDiag 0
+[ok] RealizeRow2 0
+[ok] RealizeCol2 0
+[ok] RealizeLR 0
+[ok] RealizeHyp 0
+[ok] RealizeEndpoints 140
+[ok] SixSamples 4
+[ok] StrictSections 5
+[ok] TermLinAlg 0
+[ok] TermAlgebra 0
+[ok] TermRank 0
+[ok] TermJet 0
+[ok] TermTrace 0
+[ok] TermGeneric 0
+[ok] TermMain 0
+[ok] TermWitness 0
+[ok] TermEndpoints 50
+[ok] SignsRising 4
+[ok] SignsStrip 5
+[ok] SignsHook 7
+[ok] SignsPadded 6
+[ok] SignsTwoRow 7
+[ok] SignsGeneral 8
+[ok] SignsWide 7
+[ok] TriContentAlg 1
+[ok] TriContentPairs 1
+[ok] TriContentBridge 3
+[ok] TriContentLaw 4
+[ok] TriContentFixture 5
+[ok] TriContentScope 5
+[ok] TriContentEndpoints 11
+[ok] TriContentEven 2
+def EffLean.KTT33 : Prop :=
+∀ (c : Nat),
+  1 ≤ c →
+    ∃ laws,
+      ∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+        EhrhartCells.signedStretch b 1 = c → ∃ F, F ∈ laws ∧ ∀ (t : Nat), EhrhartCells.signedStretch b t = F t
+def CoreVisibility.Residual : {rank : Nat} → HiveFlowTransport.PartitionBoundary rank → Prop :=
+fun {rank} boundary => (∃ letters, ArraysWindow.CoreBoundary boundary letters) ∧ ¬FlatsCode.BaseVisible boundary
+def ArraysWindow.CoreBoundary : {n : Nat} → HiveFlowTransport.PartitionBoundary n → Nat → Prop :=
+fun {n} b m =>
+  ArraysWindow.CutRowIrreducible b m ∧
+    (∀ (j : Nat), ¬ArraysWindow.ContentWindow b j) ∧ 2 ≤ EhrhartCells.signedStretch b 1
+def FlatsCode.BaseVisible : {n : Nat} → HiveFlowTransport.PartitionBoundary n → Prop :=
+fun {n} b =>
+  Nonempty (HiveRigidity.Fiber n (HiveLRArrays.boundaryHeight b) 1) ∧
+    ∃ t R,
+      GrowthBary.RelInterior b R ∧
+        ∀ (c : HiveRigidity.Cycle n), HiveRigidity.Preserving R.val c → ∃ x, HiveRigidity.Preserving x.val c
+def StrictSections.Remaining : {n : Nat} → HiveFlowTransport.PartitionBoundary n → Prop :=
+fun {n} b =>
+  Realize.RowReduced b ∧
+    3 ≤ n ∧
+      b.lambda.atIndex (n - 1) = 0 ∧
+        b.mu.atIndex (n - 1) = 0 ∧
+          0 < b.nu.atIndex (n - 1) ∧
+            b.nu.atIndex (n - 1) < b.lambda.atIndex 0 ∧
+              b.nu.atIndex (n - 1) < b.mu.atIndex 0 ∧
+                b.lambda.atIndex 0 < b.nu.atIndex 0 ∧
+                  b.mu.atIndex 0 < b.nu.atIndex 0 ∧
+                    b.nu.atIndex 0 < b.lambda.atIndex 0 + b.mu.atIndex 0 ∧
+                      ¬FlatsCode.BaseVisible b ∧
+                        (¬∃ S, InteriorLR.Half.Strict n S.val) ∧
+                          ∀ (k : Nat), InteriorLR.ExactDegree b k → ¬∃ X, InteriorLR.Shift.Thin b X
+def StrictSections.SectionBound : {n : Nat} → HiveFlowTransport.PartitionBoundary n → Nat → Nat → Prop :=
+fun {n} b t H =>
+  ∃ A m,
+    HiveRigidity.Feasible n A ∧
+      HiveEhrhart.HasCount (InteriorLR.Shift.Section b A 1) m ∧
+        1 ≤ m ∧
+          m < EhrhartCells.signedStretch b 1 ∧
+            ((∃ ws, InteriorLR.Shift.SpansTight b A t ws ∧ ws.length ≤ H) ∨
+              ∃ M, HiveEhrhart.HasCount (InteriorLR.Shift.Section b A t) M ∧ EhrhartCells.signedStretch b t ≤ M + 2 * H)
+def InteriorLR.ExactDegree : {n : Nat} → HiveFlowTransport.PartitionBoundary n → Nat → Prop :=
+fun {n} b k =>
+  LeanCycles.GrowthDegree (EhrhartCells.signedStretch b) k ∧
+    ∀ (j : Nat), LeanCycles.GrowthDegree (EhrhartCells.signedStretch b) j → k ≤ j
+def InteriorLR.Shift.SpansTight : {n : Nat} →
+  HiveFlowTransport.PartitionBoundary n → HiveRigidity.Height → Nat → List (HiveLocal.Segment → Int) → Prop :=
+fun {n} b A t ws =>
+  ∀ (X Y : HiveRigidity.Fiber n (HiveLRArrays.boundaryHeight b) t),
+    GrowthBary.InSpan ws
+      (InteriorLR.Shift.mask (InteriorLR.Shift.Tight b A t) (GrowthBary.rhVec fun p => X.val p - Y.val p))
+def EffLean.JetData : Nat → Nat → Prop :=
+fun m g => ∃ r, r ≤ m - 2 ∧ (r = 0 → g = 0) ∧ (1 ≤ r → EffLean.JetLengths m r g)
+@EhrhartCells.Poly.signed_lr_polynomial_all_scales : ∀ {n : Nat} (b : HiveFlowTransport.PartitionBoundary n),
+  0 < GeneralLR.signedMultiplicity b →
+    ∃ D,
+      0 < D ∧
+        ∃ coefficients,
+          (∀ (t : Nat), PolynomialGrowth.evaluate coefficients ↑t = D * ↑(EhrhartCells.signedStretch b t)) ∧
+            PolynomialGrowth.evaluate coefficients 0 = D
+'EhrhartCells.Poly.signed_lr_polynomial_all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EhrhartCells.Poly.signed_lr_law_iff : ∀ {n : Nat} (b : HiveFlowTransport.PartitionBoundary n),
+  HiveDichotomy.LR.RationalPolynomialLaw (EhrhartCells.signedStretch b) ↔
+    ∃ t, 0 < t ∧ 0 < EhrhartCells.signedStretch b t
+'EhrhartCells.Poly.signed_lr_law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EhrhartCells.Poly.signed_lr_degree_bound_length : ∀ {n N : Nat} (b : HiveFlowTransport.PartitionBoundary n),
+  0 < GeneralLR.signedMultiplicity b →
+    (∀ (r : Nat), N ≤ r → b.nu.atIndex r = 0) →
+      ∃ D,
+        0 < D ∧
+          ∃ coefficients,
+            coefficients.length ≤ EhrhartCells.Poly.tri (N - 1) + 1 ∧
+              (∀ (t : Nat), PolynomialGrowth.evaluate coefficients ↑t = D * ↑(EhrhartCells.signedStretch b t)) ∧
+                PolynomialGrowth.evaluate coefficients 0 = D
+'EhrhartCells.Poly.signed_lr_degree_bound_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+EhrhartCells.Poly.ktt33_iff_exact_degree_bound : (∀ (c : Nat),
+    1 ≤ c →
+      ∃ laws,
+        ∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+          EhrhartCells.signedStretch b 1 = c → ∃ F, F ∈ laws ∧ ∀ (t : Nat), EhrhartCells.signedStretch b t = F t) ↔
+  ∃ g,
+    ∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+      1 ≤ EhrhartCells.signedStretch b 1 →
+        ∃ D,
+          0 < D ∧
+            ∃ coefficients,
+              coefficients.length ≤ g (EhrhartCells.signedStretch b 1) + 1 ∧
+                (∀ (t : Nat), PolynomialGrowth.evaluate coefficients ↑t = D * ↑(EhrhartCells.signedStretch b t)) ∧
+                  PolynomialGrowth.evaluate coefficients 0 = D
+'EhrhartCells.Poly.ktt33_iff_exact_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EhrhartCells.Poly.lr_finite_laws_bounded_length : ∀ (N c : Nat),
+  1 ≤ c →
+    ∃ laws,
+      ∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+        (∀ (r : Nat), N ≤ r → b.nu.atIndex r = 0) →
+          EhrhartCells.signedStretch b 1 = c → ∃ F, F ∈ laws ∧ ∀ (t : Nat), EhrhartCells.signedStretch b t = F t
+'EhrhartCells.Poly.lr_finite_laws_bounded_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EhrhartCells.Poly.two_letter_exact_degree : ∀ {n : Nat} (b : HiveFlowTransport.PartitionBoundary n),
+  (∀ (i : Nat), 2 ≤ i → SchurBridge.partD b.mu i = 0) →
+    0 < GeneralLR.signedMultiplicity b →
+      ∃ D,
+        0 < D ∧
+          ∃ coefficients,
+            coefficients.length ≤ GeneralLR.signedMultiplicity b ∧
+              (∀ (t : Nat), PolynomialGrowth.evaluate coefficients ↑t = D * ↑(EhrhartCells.signedStretch b t)) ∧
+                PolynomialGrowth.evaluate coefficients 0 = D
+'EhrhartCells.Poly.two_letter_exact_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EhrhartCells.Poly.stretch_newton : ∀ {n d : Nat} (b : HiveFlowTransport.PartitionBoundary n),
+  0 < GeneralLR.signedMultiplicity b →
+    LeanCycles.GrowthDegree (EhrhartCells.signedStretch b) d →
+      ∀ (t : Nat),
+        ↑(EhrhartCells.signedStretch b t) =
+          EhrhartCells.Poly.nsum (d + 1) fun k =>
+            ↑(EhrhartCells.Poly.binom t k) * EhrhartCells.Poly.diffIter k (fun s => ↑(EhrhartCells.signedStretch b s)) 0
+'EhrhartCells.Poly.stretch_newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+RankSharp.sharp_polynomial : ∀ (rank degree : Nat),
+  (∃ denominator,
+      0 < denominator ∧
+        ∃ coefficients,
+          coefficients.length ≤ degree + 1 ∧
+            (∀ (scale : Nat),
+                PolynomialGrowth.evaluate coefficients ↑scale =
+                  denominator * ↑(EhrhartCells.signedStretch (RankSharp.exampleBoundary rank) scale)) ∧
+              PolynomialGrowth.evaluate coefficients 0 = denominator) ↔
+    EhrhartCells.Poly.tri (rank - 1) ≤ degree
+'RankSharp.sharp_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+RankSharp.grid_lower : ∀ (rank scale : Nat),
+  (scale + 1) ^ EhrhartCells.Poly.tri (rank - 1) ≤ EhrhartCells.signedStretch (RankSharp.exampleBoundary rank) scale
+'RankSharp.grid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SixSamples.six_law : ∀ {rank : Nat} (boundary : HiveFlowTransport.PartitionBoundary rank),
+  0 < GeneralLR.signedMultiplicity boundary →
+    LeanCycles.GrowthDegree (EhrhartCells.signedStretch boundary) 6 →
+      ∀ (scale : Nat),
+        PolynomialGrowth.evaluate (SixSamples.coefficients fun index => ↑(EhrhartCells.signedStretch boundary index))
+            ↑scale =
+          720 * ↑(EhrhartCells.signedStretch boundary scale)
+'SixSamples.six_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SixSamples.five_rows : ∀ {rank : Nat} (boundary : HiveFlowTransport.PartitionBoundary rank),
+  (∀ (index : Nat), 5 ≤ index → boundary.nu.atIndex index = 0) →
+    0 < GeneralLR.signedMultiplicity boundary →
+      ∀ (scale : Nat),
+        PolynomialGrowth.evaluate (SixSamples.coefficients fun index => ↑(EhrhartCells.signedStretch boundary index))
+            ↑scale =
+          720 * ↑(EhrhartCells.signedStretch boundary scale)
+'SixSamples.five_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Day12Sign.tri_content_strict : ∀ {rank steps first second : Nat} (boundary : HiveFlowTransport.PartitionBoundary rank),
+  Day12Sign.WideTriContent first second boundary →
+    LeanSigns.nonemptyRows boundary = steps + 3 →
+      0 < second →
+        1 ≤ GeneralLR.signedMultiplicity boundary ∧
+          0 < LeanSigns.fact (steps + 1) * LeanSigns.fact steps ∧
+            ∃ coeffs,
+              Day12Sign.StrictCoeffs coeffs ∧
+                (coeffs.length = 2 * steps + 1 + if first = second then 0 else 1) ∧
+                  ∀ (scale : Nat),
+                    LeanSigns.fact (steps + 1) * LeanSigns.fact steps * EhrhartCells.signedStretch boundary scale =
+                      LeanSigns.evalNat coeffs scale
+'Day12Sign.tri_content_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Day12Sign.every_degree_from_two : ∀ (degree : Nat),
+  2 ≤ degree →
+    ∃ boundary,
+      (1 ≤ SchurBridge.partD boundary.lambda 2 ∧
+          1 ≤ SchurBridge.partD boundary.mu 2 ∧ 1 ≤ SchurBridge.partD boundary.nu 2) ∧
+        1 ≤ GeneralLR.signedMultiplicity boundary ∧
+          0 < LeanSigns.fact (degree / 2 + 1) * LeanSigns.fact (degree / 2) ∧
+            ∃ coeffs,
+              Day12Sign.StrictCoeffs coeffs ∧
+                coeffs.length = degree + 1 ∧
+                  ∀ (scale : Nat),
+                    LeanSigns.fact (degree / 2 + 1) * LeanSigns.fact (degree / 2) *
+                        EhrhartCells.signedStretch boundary scale =
+                      LeanSigns.evalNat coeffs scale
+'Day12Sign.every_degree_from_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GrowthBary.fulton_all_ranks : ∀ {n : Nat} (b : HiveFlowTransport.PartitionBoundary n),
+  GeneralLR.signedMultiplicity b = 1 → ∀ (t : Nat), EhrhartCells.signedStretch b t = 1
+'GrowthBary.fulton_all_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GrowthBary.flatFixing_iff_fiber : ∀ {n : Nat} {b : HiveFlowTransport.PartitionBoundary n} {t : Nat},
+  1 ≤ t →
+    HiveRigidity.Fiber n (HiveLRArrays.boundaryHeight b) 1 →
+      (GrowthBary.FlatFixing b t ↔
+        ∃ S, ∀ (y : HiveRigidity.Fiber n (HiveLRArrays.boundaryHeight b) t), GrowthBary.FlatOn n S.val y.val)
+'GrowthBary.flatFixing_iff_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+CodegreeBridge.ktt33_iff_codegree : (∀ (count : Nat),
+    1 ≤ count →
+      ∃ laws,
+        ∀ (rank : Nat) (boundary : HiveFlowTransport.PartitionBoundary rank),
+          EhrhartCells.signedStretch boundary 1 = count →
+            ∃ law, law ∈ laws ∧ ∀ (scale : Nat), EhrhartCells.signedStretch boundary scale = law scale) ↔
+  ∃ limit,
+    ∀ (rank : Nat) (boundary : HiveFlowTransport.PartitionBoundary rank) (least : Nat),
+      1 ≤ EhrhartCells.signedStretch boundary 1 →
+        1 ≤ least →
+          GrowthBary.FlatFixing boundary least →
+            (∀ (index : Nat), 1 ≤ index → GrowthBary.FlatFixing boundary index → least ≤ index) →
+              EhrhartCells.signedStretch boundary least ≤ limit (EhrhartCells.signedStretch boundary 1)
+'CodegreeBridge.ktt33_iff_codegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ThreeStack.c3_gap : ∀ {n : Nat} (b : HiveFlowTransport.PartitionBoundary n),
+  GeneralLR.signedMultiplicity b = 3 →
+    (∀ (t : Nat), EhrhartCells.signedStretch b t = HiveDichotomy.lineCount t) ∨
+      (∀ (t : Nat), EhrhartCells.signedStretch b t = HiveEhrhart.triangleCount t) ∨
+        ∀ (t : Nat), ThreeStack.stackCount t ≤ EhrhartCells.signedStretch b t
+'ThreeStack.c3_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ThreeStack.c3_shortest_obstruction : ∀ {n : Nat} (b : HiveFlowTransport.PartitionBoundary n),
+  GeneralLR.signedMultiplicity b = 3 →
+    ¬((∀ (t : Nat), EhrhartCells.signedStretch b t = HiveDichotomy.lineCount t) ∨
+          ∀ (t : Nat), EhrhartCells.signedStretch b t = HiveEhrhart.triangleCount t) →
+      ∃ x y z p q c,
+        (∀ (w : HiveRigidity.Fiber n (HiveLRArrays.boundaryHeight b) 1), w = x ∨ w = y ∨ w = z) ∧
+          HiveTriangle.determinant (HiveTriangle.difference y.val x.val) (HiveTriangle.difference z.val x.val) p q ≠ 0 ∧
+            ThreeStack.ShortestObstruction x.val y.val z.val c ∧
+              HiveRigidity.Secure (LeanPlane.centroidHeight x.val y.val z.val) c ∧
+                ¬HiveRigidity.Preserving x.val c ∧
+                  ¬HiveRigidity.Preserving y.val c ∧
+                    ¬HiveRigidity.Preserving z.val c ∧
+                      ∀ (s : Nat) (u : HiveRigidity.Fiber n (HiveLRArrays.boundaryHeight b) s),
+                        LeanPlane.RatPlane x.val y.val z.val s u.val →
+                          HiveRigidity.Preserving u.val c → HiveEhrhart.triangleCount s < EhrhartCells.signedStretch b s
+'ThreeStack.c3_shortest_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourSplit.split_two : ∀ {rim : HiveRigidity.Height} (target : HiveRigidity.Fiber 4 rim 2),
+  ∃ first second, ∀ (site : HiveLocal.Pt), target.val site = first.val site + second.val site
+'FourSplit.split_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourSplit.split_three : ∀ {rim : HiveRigidity.Height} (target : HiveRigidity.Fiber 4 rim 3),
+  ∃ first second third, ∀ (site : HiveLocal.Pt), target.val site = first.val site + second.val site + third.val site
+'FourSplit.split_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLaw.rank_four_small : ∀ (boundary : HiveFlowTransport.PartitionBoundary 4),
+  1 ≤ GeneralLR.signedMultiplicity boundary →
+    GeneralLR.signedMultiplicity boundary ≤ 3 →
+      (∀ (scale : Nat), EhrhartCells.signedStretch boundary scale = 1) ∨
+        (∀ (scale : Nat), EhrhartCells.signedStretch boundary scale = scale + 1) ∨
+          (∀ (scale : Nat), EhrhartCells.signedStretch boundary scale = HiveDichotomy.lineCount scale) ∨
+            ∀ (scale : Nat), EhrhartCells.signedStretch boundary scale = HiveEhrhart.triangleCount scale
+'PairLaw.rank_four_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FlatsPair.c2_gap_quadratic : ∀ {rank : Nat} (boundary : HiveFlowTransport.PartitionBoundary rank),
+  GeneralLR.signedMultiplicity boundary = 2 →
+    (∀ (scale : Nat), EhrhartCells.signedStretch boundary scale = scale + 1) ∨
+      ∀ (scale : Nat), (scale + 2) * (scale + 2) ≤ 4 * EhrhartCells.signedStretch boundary scale + 1
+'FlatsPair.c2_gap_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlatsCode.lr_finite_laws_baseVisible : ∀ (c : Nat),
+  1 ≤ c →
+    ∃ laws,
+      ∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+        EhrhartCells.signedStretch b 1 = c →
+          FlatsCode.BaseVisible b → ∃ F, F ∈ laws ∧ ∀ (t : Nat), EhrhartCells.signedStretch b t = F t
+'FlatsCode.lr_finite_laws_baseVisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArraysWindow.cut_factorization : ∀ {n : Nat} (b : HiveFlowTransport.PartitionBoundary n) {K : Nat},
+  ArraysWindow.ContentCut b K →
+    1 ≤ EhrhartCells.signedStretch b 1 →
+      ∃ b₁ b₂,
+        (∀ (i : Nat), SchurBridge.partD b₁.lambda i = SchurBridge.partD b.lambda i) ∧
+          (∀ (i : Nat), SchurBridge.partD b₁.nu i = ArraysWindow.depthEnd b i K) ∧
+            (∀ (i : Nat), SchurBridge.partD b₁.mu i = if i < K then SchurBridge.partD b.mu i else 0) ∧
+              (∀ (i : Nat), SchurBridge.partD b₂.lambda i = ArraysWindow.depthEnd b i K) ∧
+                (∀ (i : Nat), SchurBridge.partD b₂.nu i = SchurBridge.partD b.nu i) ∧
+                  (∀ (i : Nat), SchurBridge.partD b₂.mu i = SchurBridge.partD b.mu (i + K)) ∧
+                    ∀ (t : Nat),
+                      EhrhartCells.signedStretch b t = EhrhartCells.signedStretch b₁ t * EhrhartCells.signedStretch b₂ t
+'ArraysWindow.cut_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArraysWindow.rowcut_factorization : ∀ {n : Nat} (b : HiveFlowTransport.PartitionBoundary n) {K : Nat},
+  ArraysWindow.ContentRowCut b K →
+    1 ≤ EhrhartCells.signedStretch b 1 →
+      ∃ b₁ b₂,
+        (∀ (i : Nat), SchurBridge.partD b₁.lambda i = if i < K then SchurBridge.partD b.lambda i else 0) ∧
+          (∀ (i : Nat), SchurBridge.partD b₁.nu i = if i < K then SchurBridge.partD b.nu i else 0) ∧
+            (∀ (i : Nat), SchurBridge.partD b₁.mu i = if i < K then SchurBridge.partD b.mu i else 0) ∧
+              (∀ (i : Nat), SchurBridge.partD b₂.lambda i = SchurBridge.partD b.lambda (i + K)) ∧
+                (∀ (i : Nat), SchurBridge.partD b₂.nu i = SchurBridge.partD b.nu (i + K)) ∧
+                  (∀ (i : Nat), SchurBridge.partD b₂.mu i = SchurBridge.partD b.mu (i + K)) ∧
+                    ∀ (t : Nat),
+                      EhrhartCells.signedStretch b t = EhrhartCells.signedStretch b₁ t * EhrhartCells.signedStretch b₂ t
+'ArraysWindow.rowcut_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArraysWindow.twoBlocks_finite_laws : ∀ (c : Nat),
+  1 ≤ c →
+    ∃ laws,
+      ∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n) (m : Nat),
+        ArraysWindow.TwoBlocks b m →
+          EhrhartCells.signedStretch b 1 = c → ∃ F, F ∈ laws ∧ ∀ (t : Nat), EhrhartCells.signedStretch b t = F t
+'ArraysWindow.twoBlocks_finite_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArraysWindow.ktt33_at_of_core : ∀ (c₀ : Nat),
+  1 ≤ c₀ →
+    ∀ (D : Nat),
+      (∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n) (m : Nat),
+          ArraysWindow.CoreBoundary b m →
+            EhrhartCells.signedStretch b 1 ∣ c₀ →
+              ∃ C, ∀ (t : Nat), 1 ≤ t → EhrhartCells.signedStretch b t ≤ C * t ^ D) →
+        ∃ laws,
+          ∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+            EhrhartCells.signedStretch b 1 = c₀ → ∃ F, F ∈ laws ∧ ∀ (t : Nat), EhrhartCells.signedStretch b t = F t
+'ArraysWindow.ktt33_at_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EffLean.stretch_linear_lower : ∀ {n : Nat} (b : HiveFlowTransport.PartitionBoundary n),
+  1 ≤ EhrhartCells.signedStretch b 1 →
+    ∀ (t : Nat), 1 ≤ t → 1 + t * (EhrhartCells.signedStretch b 1 - 1) ≤ EhrhartCells.signedStretch b t
+'EffLean.stretch_linear_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EffLean.ktt33_effective_refined : ∀ {X : Type} (I : EffLean.PairData X) (F : EffLean.AxisFunctions I),
+  EffLean.ThreeFlagAbove I F →
+    (∀ (x : X), 1 ≤ I.base x → EffLean.Reduction I EffLean.JetData x) →
+      EffLean.KTT33 ∧
+        (∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+            1 ≤ EhrhartCells.signedStretch b 1 →
+              LeanCycles.GrowthDegree (EhrhartCells.signedStretch b) (EffLean.Dq (EhrhartCells.signedStretch b 1))) ∧
+          (∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+              1 ≤ EhrhartCells.signedStretch b 1 →
+                ∃ coefficients,
+                  coefficients.length ≤ EffLean.Dq (EhrhartCells.signedStretch b 1) + 1 ∧
+                    (∀ (t : Nat),
+                        PolynomialGrowth.evaluate coefficients ↑t =
+                          ↑(EhrhartCells.Poly.fact (EffLean.Dq (EhrhartCells.signedStretch b 1))) *
+                            ↑(EhrhartCells.signedStretch b t)) ∧
+                      PolynomialGrowth.evaluate coefficients 0 =
+                        ↑(EhrhartCells.Poly.fact (EffLean.Dq (EhrhartCells.signedStretch b 1)))) ∧
+            ∀ (n n' : Nat) (b : HiveFlowTransport.PartitionBoundary n) (b' : HiveFlowTransport.PartitionBoundary n'),
+              1 ≤ EhrhartCells.signedStretch b 1 →
+                EhrhartCells.signedStretch b' 1 = EhrhartCells.signedStretch b 1 →
+                  (∀ (t : Nat),
+                      1 ≤ t →
+                        t ≤ EffLean.Dq (EhrhartCells.signedStretch b 1) →
+                          EhrhartCells.signedStretch b t = EhrhartCells.signedStretch b' t) →
+                    ∀ (t : Nat), EhrhartCells.signedStretch b t = EhrhartCells.signedStretch b' t
+'EffLean.ktt33_effective_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoreVisibility.ktt33_iff_residual_growth : EffLean.KTT33 ↔
+  ∃ exponent,
+    ∀ (rank : Nat) (boundary : HiveFlowTransport.PartitionBoundary rank),
+      CoreVisibility.Residual boundary →
+        LeanCycles.GrowthDegree (EhrhartCells.signedStretch boundary) (exponent (EhrhartCells.signedStretch boundary 1))
+'CoreVisibility.ktt33_iff_residual_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LeanPlane.c3_two_laws_iff_three : ∀ {n : Nat} (b : HiveFlowTransport.PartitionBoundary n),
+  GeneralLR.signedMultiplicity b = 3 →
+    (((∀ (t : Nat), EhrhartCells.signedStretch b t = HiveDichotomy.lineCount t) ∨
+        ∀ (t : Nat), EhrhartCells.signedStretch b t = HiveEhrhart.triangleCount t) ↔
+      EhrhartCells.signedStretch b 3 ≤ 10)
+'LeanPlane.c3_two_laws_iff_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InteriorLR.codegree_le : ∀ {n d : Nat} {b : HiveFlowTransport.PartitionBoundary n},
+  1 ≤ EhrhartCells.signedStretch b 1 →
+    LeanCycles.GrowthDegree (EhrhartCells.signedStretch b) d →
+      ∀ {least : Nat}, (∀ (index : Nat), 1 ≤ index → GrowthBary.FlatFixing b index → least ≤ index) → least ≤ d + 1
+'InteriorLR.codegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InteriorLR.signed_reciprocity : ∀ {n k : Nat} {b : HiveFlowTransport.PartitionBoundary n},
+  1 ≤ EhrhartCells.signedStretch b 1 →
+    InteriorLR.ExactDegree b k →
+      ∀ {D : Int} {coeffs : List Int},
+        (∀ (t : Nat), PolynomialGrowth.evaluate coeffs ↑t = D * ↑(EhrhartCells.signedStretch b t)) →
+          ∀ {t : Nat}, 0 < t → PolynomialGrowth.evaluate coeffs (-↑t) = (-1) ^ k * (D * ↑(InteriorLR.interiorCount b t))
+'InteriorLR.signed_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InteriorLR.improved_sandwich : ∀ {n : Nat} {b : HiveFlowTransport.PartitionBoundary n},
+  1 ≤ EhrhartCells.signedStretch b 1 →
+    ∃ r d,
+      1 ≤ r ∧
+        GrowthBary.FlatFixing b r ∧
+          (∀ (j : Nat), 1 ≤ j → GrowthBary.FlatFixing b j → r ≤ j) ∧
+            InteriorLR.ExactDegree b d ∧
+              r ≤ d + 1 ∧ 2 * d + InteriorLR.interiorCount b r ≤ EhrhartCells.signedStretch b r
+'InteriorLR.improved_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InteriorLR.three_degree_le_three : ∀ {n : Nat} (b : HiveFlowTransport.PartitionBoundary n),
+  GeneralLR.signedMultiplicity b = 3 →
+    LeanCycles.GrowthDegree (EhrhartCells.signedStretch b) 3 →
+      (∀ (t : Nat), EhrhartCells.signedStretch b t = HiveDichotomy.lineCount t) ∨
+        ∀ (t : Nat), EhrhartCells.signedStretch b t = HiveEhrhart.triangleCount t
+'InteriorLR.three_degree_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InteriorLR.three_length_four : ∀ {n : Nat} (b : HiveFlowTransport.PartitionBoundary n),
+  (∀ (i : Nat), 4 ≤ i → b.nu.atIndex i = 0) →
+    GeneralLR.signedMultiplicity b = 3 →
+      (∀ (t : Nat), EhrhartCells.signedStretch b t = HiveDichotomy.lineCount t) ∨
+        ∀ (t : Nat), EhrhartCells.signedStretch b t = HiveEhrhart.triangleCount t
+'InteriorLR.three_length_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+InteriorLR.Half.strict_two_laws : ∀ (c : Nat),
+  1 ≤ c →
+    ∃ laws,
+      ∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+        EhrhartCells.signedStretch b 1 = c →
+          (∃ S, InteriorLR.Half.Strict n S.val) → ∃ F, F ∈ laws ∧ ∀ (t : Nat), EhrhartCells.signedStretch b t = F t
+'InteriorLR.Half.strict_two_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InteriorLR.linear_cover : ∀ {n d : Nat} {b : HiveFlowTransport.PartitionBoundary n},
+  1 ≤ EhrhartCells.signedStretch b 1 →
+    LeanCycles.GrowthDegree (EhrhartCells.signedStretch b) d →
+      ∀ {t : Nat}, 1 ≤ t → EhrhartCells.signedStretch b t ≤ ((2 * d + 1) ^ d * t) ^ d * EhrhartCells.signedStretch b 1
+'InteriorLR.linear_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InteriorLR.canonical_cover : ∀ {n d : Nat} {b : HiveFlowTransport.PartitionBoundary n},
+  1 ≤ EhrhartCells.signedStretch b 1 →
+    LeanCycles.GrowthDegree (EhrhartCells.signedStretch b) d →
+      ∀ {r : Nat},
+        1 ≤ r →
+          (∀ (t : Nat), 1 ≤ t → GrowthBary.FlatFixing b t → r ≤ t) →
+            EhrhartCells.signedStretch b r ≤ ((2 * d + 1) ^ d * (d + 1)) ^ d * EhrhartCells.signedStretch b 1
+'InteriorLR.canonical_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InteriorLR.Shift.terminal_exists : ∀ {n d : Nat} {b : HiveFlowTransport.PartitionBoundary n},
+  1 ≤ EhrhartCells.signedStretch b 1 →
+    InteriorLR.ExactDegree b d →
+      ∃ a,
+        InteriorLR.Shift.Terminal a d ∧
+          InteriorLR.ExactDegree a d ∧
+            1 ≤ EhrhartCells.signedStretch a 1 ∧
+              (∀ (t : Nat), EhrhartCells.signedStretch a t ≤ EhrhartCells.signedStretch b t) ∧
+                ∀ (t : Nat), 1 ≤ t → InteriorLR.interiorCount a t ≤ InteriorLR.interiorCount b t
+'InteriorLR.Shift.terminal_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InteriorLR.Shift.thin_laws : ∀ {n d : Nat} {b : HiveFlowTransport.PartitionBoundary n} (c : Nat),
+  1 ≤ c →
+    EhrhartCells.signedStretch b 1 = c →
+      InteriorLR.ExactDegree b d →
+        (3 ≤ d → ∃ X, InteriorLR.Shift.Thin b X) →
+          ∃ F, F ∈ InteriorLR.Samples.candidates c (2 * c - 1) 1 ∧ ∀ (t : Nat), EhrhartCells.signedStretch b t = F t
+'InteriorLR.Shift.thin_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InteriorLR.Shift.tight_loss : ∀ {n d j : Nat} {b : HiveFlowTransport.PartitionBoundary n} {A : HiveRigidity.Height}
+  {t : Nat} {b' : HiveFlowTransport.PartitionBoundary n},
+  HiveRigidity.Feasible n A →
+    HiveFlowTransport.HasPartitionBoundary (InteriorLR.Shift.rimMinus b A) b' →
+      1 ≤ EhrhartCells.signedStretch b' 1 →
+        InteriorLR.ExactDegree b d →
+          InteriorLR.ExactDegree b' j →
+            GrowthBary.FlatFixing b t →
+              ∀ {ws : List (HiveLocal.Segment → Int)}, InteriorLR.Shift.SpansTight b A t ws → d ≤ j + ws.length
+'InteriorLR.Shift.tight_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InteriorLR.Shift.tight_descend : ∀ {n d : Nat} {b : HiveFlowTransport.PartitionBoundary n} (g : Nat → Nat),
+  (∀ (a z : Nat), a ≤ z → g a ≤ g z) →
+    1 ≤ EhrhartCells.signedStretch b 1 →
+      InteriorLR.ExactDegree b d →
+        g (EhrhartCells.signedStretch b 1) ≤ d →
+          ∃ a j r,
+            1 ≤ EhrhartCells.signedStretch a 1 ∧
+              (∀ (s : Nat), EhrhartCells.signedStretch a s ≤ EhrhartCells.signedStretch b s) ∧
+                InteriorLR.ExactDegree a j ∧
+                  g (EhrhartCells.signedStretch a 1) ≤ j ∧
+                    InteriorLR.Shift.Terminal a j ∧
+                      1 ≤ r ∧
+                        InteriorLR.Late a r ∧
+                          GrowthBary.FlatFixing a r ∧
+                            InteriorLR.Shift.Obstruction a g r ∧ InteriorLR.Shift.RankObstruction a g r
+'InteriorLR.Shift.tight_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TermLin.jetData_of_terminal_irr : ∀ {m g : Nat}, TermLin.TerminalJetIrr m g → EffLean.JetData m g
+'TermLin.jetData_of_terminal_irr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TermMain.ktt33_terminal_irreducible : ∀ {X : Type} (I : EffLean.PairData X) (F : EffLean.AxisFunctions I),
+  EffLean.ThreeFlagAbove I F →
+    (∀ (x : X), 1 ≤ I.base x → EffLean.Reduction I TermLin.TerminalJetIrr x) →
+      EffLean.KTT33 ∧
+        (∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+            1 ≤ EhrhartCells.signedStretch b 1 →
+              LeanCycles.GrowthDegree (EhrhartCells.signedStretch b) (EffLean.Dq (EhrhartCells.signedStretch b 1))) ∧
+          (∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+              1 ≤ EhrhartCells.signedStretch b 1 →
+                ∃ coefficients,
+                  coefficients.length ≤ EffLean.Dq (EhrhartCells.signedStretch b 1) + 1 ∧
+                    (∀ (t : Nat),
+                        PolynomialGrowth.evaluate coefficients ↑t =
+                          ↑(EhrhartCells.Poly.fact (EffLean.Dq (EhrhartCells.signedStretch b 1))) *
+                            ↑(EhrhartCells.signedStretch b t)) ∧
+                      PolynomialGrowth.evaluate coefficients 0 =
+                        ↑(EhrhartCells.Poly.fact (EffLean.Dq (EhrhartCells.signedStretch b 1)))) ∧
+            ∀ (n n' : Nat) (b : HiveFlowTransport.PartitionBoundary n) (b' : HiveFlowTransport.PartitionBoundary n'),
+              1 ≤ EhrhartCells.signedStretch b 1 →
+                EhrhartCells.signedStretch b' 1 = EhrhartCells.signedStretch b 1 →
+                  (∀ (t : Nat),
+                      1 ≤ t →
+                        t ≤ EffLean.Dq (EhrhartCells.signedStretch b 1) →
+                          EhrhartCells.signedStretch b t = EhrhartCells.signedStretch b' t) →
+                    ∀ (t : Nat), EhrhartCells.signedStretch b t = EhrhartCells.signedStretch b' t
+'TermMain.ktt33_terminal_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+TermWitness.terminalJetIrr_witness : TermLin.TerminalJetIrr 3 1
+'TermWitness.terminalJetIrr_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Realize.lrFlag : EffLean.ThreeFlagAbove Realize.lrPair Realize.lrAxis
+'Realize.lrFlag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Realize.stretch_dropRow2 : ∀ {m : Nat} (b : HiveFlowTransport.PartitionBoundary (m + 2))
+  (tight : b.nu.atIndex 0 = b.lambda.atIndex (m + 1) + b.mu.atIndex 0) (t : Nat),
+  EhrhartCells.signedStretch b t = EhrhartCells.signedStretch (Realize.dropRow2 b tight) t
+'Realize.stretch_dropRow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Realize.stretch_dropCol2 : ∀ {m : Nat} (b : HiveFlowTransport.PartitionBoundary (m + 2))
+  (tight : b.nu.atIndex (m + 1) = b.lambda.atIndex 0 + b.mu.atIndex (m + 1)) (t : Nat),
+  EhrhartCells.signedStretch b t = EhrhartCells.signedStretch (Realize.dropCol2 b tight) t
+'Realize.stretch_dropCol2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Realize.stretch_dropHyp : ∀ {m : Nat} (b : HiveFlowTransport.PartitionBoundary (m + 2))
+  (tight : b.nu.atIndex (m + 1) = b.lambda.atIndex (m + 1) + b.mu.atIndex 0) (t : Nat),
+  EhrhartCells.signedStretch b t = EhrhartCells.signedStretch (Realize.dropHyp b tight) t
+'Realize.stretch_dropHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Realize.minimal_counterexample_strict : ¬EffLean.KTT33 →
+  ∃ c,
+    2 ≤ c ∧
+      (∀ (c' : Nat), 1 ≤ c' → c' < c → Realize.Bounded c') ∧
+        ¬Realize.Bounded c ∧
+          ∀ (d : Nat),
+            ∃ n b,
+              Realize.RowReduced b ∧
+                EhrhartCells.signedStretch b 1 = c ∧
+                  ¬LeanCycles.GrowthDegree (EhrhartCells.signedStretch b) d ∧
+                    (∀ (N : Nat), (∀ (r : Nat), N ≤ r → b.nu.atIndex r = 0) → d < EhrhartCells.Poly.tri (N - 1)) ∧
+                      3 ≤ n ∧
+                        b.lambda.atIndex (n - 1) = 0 ∧
+                          b.mu.atIndex (n - 1) = 0 ∧
+                            0 < b.nu.atIndex (n - 1) ∧
+                              b.nu.atIndex (n - 1) < b.lambda.atIndex 0 ∧
+                                b.nu.atIndex (n - 1) < b.mu.atIndex 0 ∧
+                                  b.lambda.atIndex 0 < b.nu.atIndex 0 ∧
+                                    b.mu.atIndex 0 < b.nu.atIndex 0 ∧
+                                      b.nu.atIndex 0 < b.lambda.atIndex 0 + b.mu.atIndex 0
+'Realize.minimal_counterexample_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Realize.ktt33_strict : (∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+    Realize.LongRowReduced EffLean.Dq b →
+      3 ≤ n →
+        b.lambda.atIndex (n - 1) = 0 →
+          b.mu.atIndex (n - 1) = 0 →
+            0 < b.nu.atIndex (n - 1) →
+              b.nu.atIndex (n - 1) < b.lambda.atIndex 0 →
+                b.nu.atIndex (n - 1) < b.mu.atIndex 0 →
+                  b.lambda.atIndex 0 < b.nu.atIndex 0 →
+                    b.mu.atIndex 0 < b.nu.atIndex 0 →
+                      b.nu.atIndex 0 < b.lambda.atIndex 0 + b.mu.atIndex 0 →
+                        LeanCycles.GrowthDegree (EhrhartCells.signedStretch b)
+                          (EffLean.Dq (EhrhartCells.signedStretch b 1))) →
+  EffLean.KTT33 ∧
+    ∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+      1 ≤ EhrhartCells.signedStretch b 1 →
+        LeanCycles.GrowthDegree (EhrhartCells.signedStretch b) (EffLean.Dq (EhrhartCells.signedStretch b 1))
+'Realize.ktt33_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StrictSections.base_section : ∀ {n : Nat} {b : HiveFlowTransport.PartitionBoundary n}
+  (X : HiveRigidity.Fiber n (HiveLRArrays.boundaryHeight b) 1),
+  HiveEhrhart.HasCount (InteriorLR.Shift.Section b X.val 1) 1
+'StrictSections.base_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StrictSections.section_of_growth : ∀ {n d : Nat} {b : HiveFlowTransport.PartitionBoundary n},
+  2 ≤ EhrhartCells.signedStretch b 1 →
+    LeanCycles.GrowthDegree (EhrhartCells.signedStretch b) d → ∀ (t : Nat), StrictSections.SectionBound b t d
+'StrictSections.section_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StrictSections.degree_of_section : ∀ {n d t : Nat} {b : HiveFlowTransport.PartitionBoundary n} {H E : Nat},
+  InteriorLR.ExactDegree b d →
+    GrowthBary.FlatFixing b t →
+      (∀ (a : HiveFlowTransport.PartitionBoundary n),
+          1 ≤ EhrhartCells.signedStretch a 1 →
+            EhrhartCells.signedStretch a 1 < EhrhartCells.signedStretch b 1 →
+              LeanCycles.GrowthDegree (EhrhartCells.signedStretch a) E) →
+        StrictSections.SectionBound b t H → d ≤ E + H
+'StrictSections.degree_of_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrictSections.unbounded_sections : ¬EffLean.KTT33 →
+  ∃ c,
+    2 ≤ c ∧
+      (∀ (m : Nat), 1 ≤ m → m < c → Realize.Bounded m) ∧
+        ∀ (H : Nat),
+          ∃ n b d,
+            EhrhartCells.signedStretch b 1 = c ∧
+              StrictSections.Remaining b ∧
+                InteriorLR.ExactDegree b d ∧
+                  H < d ∧ ∀ (t : Nat), GrowthBary.FlatFixing b t → ¬StrictSections.SectionBound b t H
+'StrictSections.unbounded_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrictSections.ktt33_iff_sections : EffLean.KTT33 ↔
+  ∀ (c : Nat),
+    2 ≤ c →
+      ∃ H,
+        ∀ (n : Nat) (b : HiveFlowTransport.PartitionBoundary n),
+          EhrhartCells.signedStretch b 1 = c →
+            StrictSections.Remaining b → ∃ t, 1 ≤ t ∧ GrowthBary.FlatFixing b t ∧ StrictSections.SectionBound b t H
+'StrictSections.ktt33_iff_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ok] ReviewDay12 57
+Modules 260 distinct reported names 1651 review endpoints 57
+Finish 2026-12-12T20:14:08.743136+00:00
+[all ok]

@@ -1,0 +1,1804 @@
+% Standalone source. Compile twice with pdflatex ktt-three.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,mathtools,tikz}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black,
+  pdftitle={Stretching Littlewood--Richardson coefficients of value three},
+  pdfauthor={Jasper Groen},bookmarksnumbered=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\SI}{SI}
+\DeclareMathOperator{\Rep}{Rep}
+\newcommand{\ee}[2]{\langle #1,#2\rangle}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Stretching Littlewood--Richardson\\[3pt]
+coefficients of value three\par}
+\vspace{.7em}
+{\normalsize Jasper Groen\par}
+{\small Research manuscript\par}
+{\small Version 0.2, 12 December 2026\par}
+\end{center}
+\begin{abstract}
+We propose a proof that a Littlewood--Richardson coefficient of value
+three stretches as $2t+1$ or $\binom{t+2}{2}$ in every rank.
+A minimal counterexample to a paired degree bound gives a quadratic
+extension of a rational function field. One description forces a factor
+of a product of quiver Grassmannians to have no holomorphic one-forms.
+Recovery from a determinantal cokernel forces both factors to have such
+forms. A hive argument and transfer of semi-invariants then give the
+two laws. Independently, we prove that one of these laws holds for a
+given triple if and only if its multiplicity at scale three is at most ten.
+\end{abstract}
+
+\section{Statement and strategy}\label{sec:intro}
+Let $\lambda,\mu,\nu$ be partitions, and write $c^\nu_{\lambda,\mu}$ for
+the coefficient of the Schur function $s_\nu$ in $s_\lambda s_\mu$.
+For a positive integer $t$, multiplication by $t$ multiplies every part,
+and a prime on a partition denotes conjugation of its diagram.
+
+\begin{theorem}\label{thm:main}
+If $c^\nu_{\lambda,\mu}=3$, there is a single polynomial $F$ for this triple,
+belonging to
+\[
+ \left\{2t+1,\quad \frac{(t+1)(t+2)}2\right\},
+ \qquad c^{\,t\nu}_{t\lambda,t\mu}=F(t)\quad(t=1,2,\ldots).
+\]
+\end{theorem}
+The size condition $|\lambda|+|\mu|=|\nu|$ follows from the hypothesis.
+Zero padding is harmless. There is no genericity requirement on the partitions.
+This is the LR assertion in \cite[Conjecture~3.3, (3.1)]{KTT}. The quiver
+estimate in Section~\ref{sec:min} is an intermediate assertion about degrees.
+The exact quadratic function enters through an LR hive. The Kostka
+classification of Garber, Pak and Slonim \cite[Theorem~1.2 and \S1.3]{GPS}
+is a related result for weight multiplicities.
+
+Both laws occur. Their values at scales two and three are $(5,7)$ and
+$(6,10)$, respectively. Proposition~\ref{prop:scale-three} explains
+why the second of these scales gives a test for any one triple.
+The companion paper \cite{Fin} treats finiteness for arbitrary fixed
+positive multiplicity. Such finiteness alone gives no classification
+at three. The proof here is independent of the general finiteness theorem.
+
+Sections~\ref{sec:reduction}--\ref{sec:cover} bound the smaller of the two
+degrees for a triple and its conjugate. Section~\ref{sec:conclude}
+combines this with the hive classification in Appendix~\ref{sec:hives}
+and the transfer argument in Appendix~\ref{sec:transfer}.
+
+\smallskip
+\noindent\textit{Contributions and verification.}
+Jasper Groen directed the research and takes responsibility for the
+arguments. GPT-6.2 Astra, GPT-6.3 Astra and Claude Opus assisted with
+proof development, drafting, checks and formalization. AI reviews informed
+the flag-rank and double-cover arguments. Lean verifies the scale-three
+criterion and the two laws for output partitions of length at most four.
+The geometric degree bound awaits independent review.
+The \href{https://github.com/JasperG134/math/tree/ktt-v0.2/formal}{Lean sources and verification guide} are available on GitHub.
+
+\clearpage
+% ---- reduction ----
+\section{Two stretching functions and stable reduction}\label{sec:reduction}
+We work over $\C$. A general point means a point of a specified nonempty
+Zariski open, which may be shrunk a finite number of times. For a finite
+acyclic quiver $Q$ and a dimension vector $d$, put
+\[
+ \begin{aligned}
+ X_d&=\prod_{a:i\to j}\Hom(\C^{d_i},\C^{d_j}), & G_d&=\prod_i GL(d_i),\\
+ \ee{d}{e}&=\sum_i d_i e_i-\sum_{a:i\to j}d_i e_j, & q(d)&=\ee{d}{d}.
+ \end{aligned}
+\]
+The action is change of bases. A weight $\theta$ is an integer linear form on
+dimension vectors. We write $\SI(Q,d)_\theta$ for polynomial functions on
+which the induced action $(g f)(W)=f(g^{-1}W)$ is by
+$\prod_i\det(g_i)^{\theta_i}$. Semistability means $\theta(d)=0$ and
+$\theta(\dim J)\le0$ for every subrepresentation $J$; stability makes this
+strict for nonzero proper $J$. A stable dimension vector admits a stable
+representation, which is then general. A vector is sincere if it is positive
+at every vertex.
+
+For $\dim V=a,\dim W=b$, the hereditary Hom--Ext sequence has middle map
+\[
+ d^V_W:\bigoplus_i\Hom(V_i,W_i)\longrightarrow
+           \bigoplus_{h:i\to j}\Hom(V_i,W_j),\qquad
+ (f_i)\longmapsto(W_h f_i-f_j V_h)_h .
+\]
+Its kernel and cokernel are $\Hom_Q(V,W)$ and $\Ext^1_Q(V,W)$.
+When $\ee{a}{b}=0$ it is square. Its determinant $c(V,W)$ has weights
+$\sigma_b=-\ee{-}{b}$ in $V$ and $\theta_a=\ee{a}{-}$ in $W$.
+We use the spanning theorem for Schofield determinants and reciprocity
+\cite[Theorem~2.3 and Definition~2.5]{DW} to write
+\[
+ a\circ b=\dim\SI(Q,a)_{\sigma_b}=\dim\SI(Q,b)_{\theta_a},
+ \qquad P(t)=a\circ tb,\quad P^T(s)=sa\circ b .
+\]
+Specifically $P(t)=\dim\SI(Q,a)_{t\sigma_b}$ and
+$P^T(s)=\dim\SI(Q,b)_{s\theta_a}$. The determinant in the tensor product of
+the two spaces identifies one with the dual of the other when $a\circ b=3$.
+Indeed a general $(a+b)$-representation has three distinct reduced
+$a$-subrepresentations $V_i$ with quotients $W_i$, by \cite[Theorem~1 and
+Corollary~12]{DSW}. For $i\ne j$ the composite $V_i\to V_i+V_j\to W_j$
+is nonzero, while $\Hom(V_i,W_i)=0$ by the tangent-space formula for the
+reduced fibre. Evaluation of the determinant gives an invertible diagonal
+matrix. We will use the two complete three-dimensional spaces of sections
+in this pairing.
+
+\begin{lemma}[The LR pair and its transpose]\label{lem:flags}
+Both stretching functions of the partitions are obtained on one acyclic
+quiver with $\ee{a}{b}=0$:
+\[
+ c^{t\nu}_{t\lambda,t\mu}=P(t),\qquad
+ c^{s\nu'}_{s\lambda',s\mu'}=P^T(s)\qquad(s,t\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Choose $n>\max\{\ell(\lambda),\ell(\mu),\ell(\nu)\}$ and pad all three
+partitions with zeros to length $n$. Three arms, indexed $1,\ldots,n-1$,
+point in order towards the common centre $0$. Give $a$ the dimensions
+$i$ at position $i$ and $n$ at the centre. Set $b_0=\nu_1$ and on the
+three arms at $i$ set, respectively,
+\[
+ \nu_1-\lambda_i,\qquad \nu_1-\mu_i,\qquad \nu_{n+1-i}.
+\]
+Positivity of $c$ implies $\lambda,\mu\subseteq\nu$, so $b$ is a dimension
+vector. The weight $\sigma_b$ at an arm vertex is the next $b$-entry minus
+the current one, taking the centre at the last step. Its three rows are
+$\lambda_i-\lambda_{i+1},\ \mu_i-\mu_{i+1},\
+\nu_{n-i}-\nu_{n+1-i}$, and the centre contributes $-\nu_1$.
+These are the LR weights of \cite[\S7.1]{DW}, \cite[\S3]{DW00}.
+Telescoping gives $\sigma_b(a)=|\lambda|+|\mu|-|\nu|=0$.
+Stretching horizontally multiplies each weight by $t$. This proves the
+first identity. The strict rank choice matters. For the example in
+Section~\ref{sec:conclude}, the same unadjusted formula at $n=3$ gives
+$b_0=8$, arms $(3,5),(3,5),(4,6)$, and $\ee{a}{b}=2$.
+
+Let $\rho^{[s]}$ repeat each part of $\rho$ exactly $s$ times, so
+$(s\rho')'=\rho^{[s]}$. Simultaneous conjugation preserves LR coefficients.
+Apply the flag formula to the three repeated diagrams at rank $sn$. Along
+each arm the weight is zero except at multiples of $s$. Keep the vertices at all positions $si$, including those whose original
+weight was zero. At each inserted vertex take invariants under its full
+general linear group.
+For a pair of successive maps $U\to T\to Z$, these invariants are generated
+by the entries of the composite. Every $U\to Z$ factors through $T$ since
+$\dim T\ge\dim U$, so there are no relations among these entries. At an
+initial zero-weight vertex the outgoing map contributes only constants.
+The composition maps are equivariant under the remaining changes of bases.
+Contracting the inserted vertices therefore leaves dimensions
+$s,2s,\ldots,(n-1)s$ on each arm and $sn$ at the centre, with precisely
+the original weights. This gives $\dim\SI(Q,sa)_{\sigma_b}=sa\circ b$.
+Applying horizontal scaling as well multiplies the remaining weights by
+$t$, giving $F_{a,b}(s,t):=(sa)\circ(tb)$ for the repeated, stretched triple.
+\end{proof}
+
+For a dimension $d$ and an effective weight $\theta$ let
+$Y_\theta(d)=\operatorname{Proj}\bigoplus_{m\ge0}\SI(Q,d)_{m\theta}$.
+It is the projective good quotient of $X_d^{ss}$, normal and unirational.
+Projectivity uses acyclicity, which makes the invariant ring constant.
+We write $Y_a=Y_{\sigma_b}(a)$ and $Y_b=Y_{\theta_a}(b)$, and $L_a,L_b$
+for the descended theta line bundles. The descent and section argument at
+the start of Appendix~\ref{sec:transfer} gives all graded pieces as the
+sections of powers of these ample line bundles. For an effective weight
+the growth degree, the exponent of $t$ in the leading Hilbert asymptotic,
+is consequently $\dim Y$. If $d$ is stable its general stabilizer consists
+of scalars and $\dim Y=1-q(d)$ \cite{King,Sherman}.
+
+\begin{lemma}[Two-sided stable reduction, Lemma R]\label{lem:R}
+Let $\ee{a}{b}=0$ and $a\circ b=3$. Either the two functions, in some fixed order, are
+\[
+ t\longmapsto 2t+1,\qquad t\longmapsto\binom{t+2}{2} \qquad(t\ge1),
+\]
+or on the same quiver there is a pair $(a_*,b_*)$ with
+$F_{a,b}(s,t)=F_{a_*,b_*}(s,t)$ for every $s,t\geq1$,
+mutually stable for its own weights
+$\sigma_{b_*},\theta_{a_*}$, with $q(a_*),q(b_*)\le-1$.
+In the last case the two degrees are respectively $1-q(a_*)$ and
+$1-q(b_*)$.
+\end{lemma}
+\begin{proof}
+For the $\sigma_b$-stable decomposition of the general semistable
+$a$ write $a=\sum_i m_i\cdot a_i$. This records the dimensions of its stable
+Jordan--Hölder factors, grouping equal dimensions.
+Put $d_i(t)=a_i\circ(tb)$ and $q_i=q(a_i)$. A real or isotropic
+block contributes $sm_i$ stable dimensions $a_i$ at dimension $sa$.
+For $q_i<0$ one has $m_i=1$ and the scaled stable dimension is $sa_i$.
+The symmetric-power formula of \cite[Propositions~3.16--3.18 and Theorem~3.20]{DW}
+on this decomposition gives, for $s,t\geq1$,
+\[
+ F_{a,b}(s,t)=
+ \prod_{q_i\geq0}\binom{d_i(t)+sm_i-1}{sm_i}
+ \prod_{q_i<0}\bigl((sa_i)\circ(tb)\bigr).
+\]
+At $s=1$ this gives $P(t)=\prod_i\binom{d_i(t)+m_i-1}{m_i}$.
+On the support of $a$, if $\sigma_b=k\tau$ with $\tau$ primitive and
+$k>0$, the stable factors for the two weights agree, and the theorem for
+$\tau$ is used in degree $kt$. The zero weight has only constants.
+At $t=1$ the product is the prime $3$. Exactly one factor has
+$(d_i(1),m_i)=(2,2)$ or $(3,1)$. For every other index $j$, the quiver
+Fulton theorem \cite[Theorem~2.23]{DW} gives $p a_j\circ q b=1$
+for all positive $p,q$.
+
+In the $(2,2)$ case the repeated root is real or isotropic. A real Schur
+root has a dense orbit, giving dimension at most one for every character,
+so this root is isotropic. Sherman gives $d_i(t)=t+1$
+\cite[Theorem~1.1]{Sherman}. Hence $P(t)=\binom{t+2}{2}$. To compute
+$P^T(s)$, take the dimension $sa$ and the fixed weight $\sigma_b$.
+In its stable decomposition the isotropic factor occurs $2s$ times.
+A real or isotropic factor of multiplicity $m$ becomes $sm$ factors of
+the same dimension, and a nonisotropic imaginary factor becomes a single
+factor with dimension multiplied by $s$ \cite[Proposition~3.17]{DW}.
+All the other factors again contribute one. The remaining symmetric
+power is $\operatorname{Sym}^{2s}\C^2$, giving $2s+1$.
+
+In the $(3,1)$ case the product for $P(t)$ leaves just $a_i\circ tb$.
+At dimension $sa$ use the same scaling rule. The other factors have
+one-dimensional contribution even after scaling. The contribution at $i$
+is exactly the one for $sa_i$ alone, including
+$\operatorname{Sym}^s\C^3$ if $a_i$ is isotropic. For every $s,t$ the surviving factor is precisely $F_{a_i,b}(s,t)$, by the
+same displayed formula applied to $a_i$. Thus replacing $a$ by $a_i$
+preserves the full grid. The weight pairs to zero with $a_i$.
+
+Apply the same procedure to $b$ by dualizing representations on the
+opposite quiver. Duality and reciprocity identify $F^Q_{a,b}(s,t)$
+with $F^{Q^{\mathrm{op}}}_{b,a}(t,s)$ and exchange subobjects with
+quotients, with weight sign reversed. Translating each reduction back
+gives equality on the original ordered grid. Alternate the two tests, using
+the current weights each time. Every proper replacement decreases the sum
+of all coordinates in the two vectors. Unless an explicit answer has
+already occurred, two consecutive unchanged tests therefore give a mutually
+stable pair. Its two roots are Schur roots and neither is real. If $a_*$
+is isotropic, $Y_{a_*}$ is a normal unirational projective curve and hence
+$\PP^1$. Proposition~3.1 of \cite{Sherman} identifies the semi-invariants
+in every degree with sections of powers of the descended ample line bundle.
+Three sections force $L_{a_*}=\mathcal O(2)$, giving $P(t)=2t+1$.
+The isotropic scaling rule gives $P^T(s)=\dim\operatorname{Sym}^s\C^3$.
+The isotropic case on the other side exchanges the functions. The remaining
+self-pairings are negative integers. The moduli dimension computation now
+gives the claimed degrees and distinguishes the three alternatives.
+\end{proof}
+
+% ---- geometry ----
+\section{Minimality and the two determinant nets}\label{sec:min}
+\begin{proposition}[The degree bound]\label{prop:degree}
+For a finite acyclic quiver, if $\ee{a}{b}=0$ and $a\circ b=3$, then at
+least one of $P,P^T$ has growth degree at most two.
+\end{proposition}
+We prove the proposition by contradiction through Section~\ref{sec:cover}.
+Choose a counterexample with as few vertices as possible among \emph{all}
+finite acyclic quivers. Lemma~\ref{lem:R} gives, on this quiver, a mutually
+stable pair which we again denote by $(a,b)$. Both $Y_a$ and $Y_b$ have
+dimension at least three. In particular $q(a),q(b)\le-2$.
+
+\paragraph{Consequences of minimality.}
+If $b$ has a zero coordinate, restriction to its full support identifies
+$X_{tb},G_{tb}$ and all the spaces $\SI(Q,tb)_{s\theta_a}$ with those for the
+restricted weight on the smaller quiver. On sincere support this weight is
+$\ee{a'}{-}$ for a nonnegative vector $a'$. Indeed its nonzero weight space
+at $s=t=1$ contains a nonzero Schofield determinant of that weight by
+spanning. The Euler matrix, triangular with unit diagonal in topological
+order, determines its source dimension uniquely. The restricted weight
+pairs to zero with $b$. Reciprocity gives the same two functions on a
+smaller quiver. Dualizing to $Q^{op}$ treats a missing vertex of $a$.
+Both vectors are therefore sincere.
+
+If the $\theta_a$-unstable locus in $X_b$ has a divisor,
+Lemma~\ref{lem:divisor} gives a smaller quiver with sincere dimension $d$
+and a weight $\theta'$ such that
+\[
+ \dim\SI(Q',d)_{s\theta'}=P^T(s),\qquad
+ \dim\SI(Q',td)_{\theta'}\ge P(t)
+ \quad(s,t\ge1).
+\]
+Obtain a nonnegative source for $\theta'$ by the same spanning argument.
+The first equality retains the value three, and both growth degrees are
+still at least three. This contradicts the vertex minimum even if the new
+source has lost stability. Apply the argument on $Q^{op}$ as well. Hence
+on each side the complement of the \emph{semistable} representation space
+has codimension at least two. The proof of Lemma~\ref{lem:divisor} uses
+only its unstable-divisor argument and holds without a polarized-plane
+hypothesis.
+
+\subsection{Base points in the representation space}
+\begin{lemma}\label{lem:base}
+Let $\ee{a}{b}=0$ and $a\circ b>0$.
+In $U=X_a^{ss}(\sigma_b)$ the locus $B$ of $L$ for which $c(L,M)=0$
+for every $M\in X_b$ is empty or has codimension at least three.
+The same assertion holds with source and target interchanged by duality.
+\end{lemma}
+\begin{proof}
+A general pair has nonzero determinant. Suppose a largest component
+$Z$ of $B$ has codimension $r=1$ or $2$. Put $n=\dim U$, $m=\dim X_b$.
+In the incidence
+\[
+ I=\{(L,M_1,M_2)\in U\times X_b^2:
+                     c(L,M_1)=c(L,M_2)=0\}
+\]
+a fibre off $B$ has dimension at most $2m-2$: its two equations use
+independent test variables and each is a nonzero polynomial. Over $B$
+the fibre has dimension $2m$. Thus $\dim I\le n+2m-r$.
+The closed irreducible set $Z\times X_b^2$ attains this bound and is an
+irreducible component, also at $r=2$.
+
+Over a general point of this component choose general morphisms
+$u_i:L\to M_i$. They are nonzero and their kernels have the same generic
+dimension vector $k$, since the tests are interchangeable. Write $j$ for
+the dimension vector of the intersection of the kernels.
+Consider the incidence $H$ of all triples of representations with two
+morphisms of these ranks and this intersection dimension, temporarily
+allowing all $L\in X_a$. It is irreducible. At each vertex the two kernel
+subspaces form one orbit for the given intersection dimension. Above their
+product one chooses source arrows preserving both kernels, in a linear
+space of constant dimension. One then chooses injections of the two graded
+quotients into their targets in opens of vector bundles. Finally the two
+target arrow systems have prescribed restrictions to their images and
+extend independently in affine spaces. This is the ordinary fixed-rank
+incidence of \cite[\S6]{Sherman}. Its nonempty open over $U$ has image in
+$I$. Its image closure contains $Z\times X_b^2$ by the choice of generic
+ranks; the component assertion makes it exactly that product. Moreover
+on its general fibre over a triple, the choices of the two $u_i$ fill an
+open of the two Hom spaces (maximal ranks, then minimal intersection).
+Thus one may use the general test and general morphism for a fixed general
+$L\in Z$.
+
+A second dominance is needed. Write $S=\ker u_1$, $T=\ker u_1\cap\ker u_2$,
+and frame $S$ vertex by vertex. We claim the framed incidence dominates
+the variety of triples $(S,T,M_1)$, where $S$ has dimension $k$,
+$T\subset S$ is a subrepresentation of dimension $j$ and $M_1\in X_b$
+is independent. Framing adds an irreducible frame bundle. For general
+$M_1$ there is a flag $J'\subset J\subset M_1$ of dimensions
+$k-j$ and $a-k$, obtained from some marking by taking
+$J=u_1(L)$ and $J'=u_1(\ker u_2)$. For any given $T\subset S$ use
+$L_0=S\oplus J$ with first map the projection into $M_1$.
+Specify the second kernel as $T\oplus J'$. Its dimension is $k$ and its
+intersection with the first kernel is $T$. Embed the graded quotient into
+a fresh target of dimension $b$ and extend its arrows freely. After a
+choice of bases this is a point of the full framed incidence over the
+prescribed triple. This proves dominance, which persists on its dense
+semistable open. The auxiliary split source itself need not be semistable.
+
+We explain the simultaneous generality needed below. Over a dense open
+of $Z\times X_b$ the Hom spaces form a vector bundle. The open subset of
+maps of generic ranks projects openly to this base. For general fixed $L$,
+its image in the $L$-fibre contains a dense open of $X_b$ and the maps of
+generic ranks are dense in each Hom space there. Pull this open and the
+general flagged-kernel open back along the two dominant projections of the
+same irreducible framed two-map incidence. Their intersection is dense
+open and its projection contains a dense open of $Z$. Thus one marking
+at general fixed $L$ satisfies the generality conditions of both
+propositions.
+
+By \cite[Proposition~4.1]{Sherman}, for a fixed general $L\in Z$, a general
+$M_1$ and a morphism of general rank, restriction gives
+$\Ext^1(L,M_1)\simeq\Ext^1(S,M_1)$. For every subobject $R$ of $S$ one
+has $\ee{\dim R}{b}\ge0$, by semistability of $L$. By the second dominance
+$(S,T,M_1)$ is a general flagged-kernel/test triple in exactly the sense
+of \cite[Proposition~8.1]{Sherman}. That proposition gives
+$\Ext^1(S,M_1)=0$. The Euler identity now gives $\Hom(L,M_1)=0$,
+contradicting $L\in Z$. Duality proves the assertion for the other side.
+\end{proof}
+
+\subsection{Dominance and normality}
+Write $\mathcal S=\SI(Q,b)_{\theta_a}$. The determinant pairing defines
+rational maps
+\[
+ Y_a\dashrightarrow\PP(\mathcal S),\quad [V]\mapsto[c(V,-)],
+ \qquad
+ Y_b\dashrightarrow\PP(\mathcal S^\vee),\quad[W]\mapsto[c(-,W)] .
+\]
+Both targets are planes. If the image closure on either side were proper,
+choose two lines whose intersection misses it. Their two sections vanish
+together on the semistable open exactly along the base locus. A nonempty
+common zero set of two local equations there has a component of codimension
+at most two. Lemma~\ref{lem:base} thus makes the system base-point free.
+It descends to a morphism on the projective quotient; its pullback of
+$\mathcal O(1)$ is the ample theta line bundle. Such a morphism is finite
+onto its image, impossible since the source has dimension at least three.
+This proves dominance on both sides.
+
+For general $V\in X_a$ let $D_V=Z(c(V,-))\subset X_b^{ss}$ with its
+zero-scheme structure. Source dominance makes this a general member of the
+complete net on $X_b^{ss}$. Target dominance makes that net have image of
+dimension two. Bertini's smoothness and irreducibility theorems applied away
+from its base give a smooth irreducible general member there, nonempty by
+dominance. The base has ambient codimension at least three. The full
+Cartier divisor is Cohen--Macaulay, is generically reduced and has no
+additional component on the base. It is regular in codimension one and
+hence integral and normal. The same holds for
+$D^W=Z(c(-,W))\subset X_a^{ss}$ for general $W$.
+These are statements on the semistable opens throughout.
+
+\section{The Grassmannians of the principal intersection type}\label{sec:grass}
+For dimension vectors write $k\hookrightarrow a$ when a general
+$a$-representation contains a $k$-subrepresentation. The total
+subrepresentation incidence is a vector bundle over a product of ordinary
+Grassmannians: for a prescribed graded subspace each arrow has one zero
+block. Its projection to $X_a$ is projective, with fibre $\Gr_k(V)$ of
+tangent space $\Hom(K,V/K)$ at a subobject $K$. Its dimension minus
+$\dim X_a$ is $\ee{k}{a-k}$. Thus for general $V$ the fibre is empty or
+smooth and pure of this dimension, by generic smoothness in characteristic
+zero. This applies to every dimension type simultaneously.
+
+\begin{lemma}\label{lem:principal}
+There is a unique $k$ such that, with $r=a-k\ne0$ and $d=b-r\ge0$,
+\[
+       k\hookrightarrow a,\qquad r\hookrightarrow b,\qquad \ee{k}{d}=0.
+\]
+It is the dimension of the intersection of any two distinct $a$-subobjects
+of a general $(a+b)$-representation.
+\end{lemma}
+\begin{proof}
+The singly marked subrepresentation incidence is irreducible and, over a
+dense open in $X_{a+b}$, finite étale of degree three by \cite{DSW}.
+Its monodromy is transitive, hence transitive on unordered pairs (take
+the complementary singleton). After shrinking the base, intersection
+dimension is constant on these pairs, since it is a symmetric, generically
+constant rank datum. The two inclusions in the statement follow by
+projecting to one marked subobject and its quotient, which are generally
+distributed by the free diagonal blocks of the single incidence.
+
+For any candidate $k$, form instead the incidence of two \emph{ordered}
+graded $a$-subspaces of intersection dimension $k$, preserved by the same
+arrows. The two subspaces form one orbit at the vertices, and the allowed
+arrow blocks form a vector bundle over it. In a splitting of dimensions
+$(k,r_1,r_2,d)$ with $r_1=r_2=r$, the first subspace has blocks $(k,r_1)$
+and the second $(k,r_2)$. Forbidden are maps from the first block to
+blocks $r_1,r_2,d$, from each $r_i$ to the other $r_j$, and from each
+$r_i$ to $d$. Subtracting these arrow dimensions from the corresponding
+vertex orbit dimensions gives the excess over $\dim X_{a+b}$:
+\[
+ 2\ee{k}{r}+\ee{k}{d}+2q(r)+2\ee{r}{d}
+        =2\ee{a}{b}-\ee{k}{d}=-\ee{k}{d}.
+\]
+The generally occurring stratum dominates with finite generic fibre,
+so its excess is zero.
+
+Conversely, for either marking the induced subobject and quotient have
+independent diagonal and extension blocks. For the first marking these
+are of types $(k,r_1)$ and $(r_2,d)$, respectively. If the two hooks
+hold, varying these blocks and the bases gives general representations
+of dimensions $a,b$ independently. More explicitly, on the framed
+block space these are the two fixed-flag families whose changes of bases
+dominate $X_a,X_b$ by the hook hypotheses; being orthogonal is invariant
+under these changes of bases. Since $a\circ b>0$, their Hom is zero
+generally. The same open condition holds for the second marking, hence
+both hold together. The relative tangent space to the ordered-pair
+incidence injects into the sum of the tangent spaces for its two
+markings, both zero. Its image therefore has the full dimension of the
+incidence. At $\ee{k}{d}=0$ this equals the dimension of $X_{a+b}$, so
+the stratum dominates and its intersection type is the one found above.
+
+We also record that the two hooks alone imply $\ee{k}{d}\ge0$.
+For independent general $V,W$ one has $\Ext^1(V,W)=0$. Restrict first to
+a subobject $K\subset V$ of dimension $k$, then project to a quotient of
+$W$ of dimension $d$. Both maps on $\Ext^1$ are surjective by heredity.
+Thus this last Ext vanishes and its Euler pairing is nonnegative.
+\end{proof}
+
+Write $\gamma$ for this unique $k$, $\rho=a-\gamma$ and
+$\delta=b-\rho$. For independent general $V,W$ put
+\[
+ A=\Gr_\gamma(V),\qquad B=\Gr_\rho(W).
+\]
+They are smooth and projective. We need irreducibility \emph{after} the
+general complex diagonals $V,W$ have been fixed.
+
+\begin{lemma}\label{lem:ruled}
+$A$ and $B$ are irreducible. For some $u,v\ge0$, the divisors $D_V$
+and $D^W$ are birational to $A\times\A^u$ and $B\times\A^v$ respectively.
+\end{lemma}
+\begin{proof}
+Fix general $V$. Mark a line $[f]$ of nonzero maps $V\to W'$. At kernel
+dimension $k$ set $r=a-k$, $d=b-r$. First choose $K\in\Gr_k(V)$.
+Choose graded injections $V/K\to W'$ up to one common scalar, then choose
+all arrows of $W'$ extending the prescribed maps on the images. With
+$N=\dim X_b$, each component of the nonempty marked stratum in the full
+affine target has dimension
+\[
+ \ee{k}{r}+\sum_i r_i b_i-1+N-\sum_{h:i\to j}r_i b_j
+   =N-1-\ee{k}{d}.
+\]
+If $r\not\hookrightarrow b$, its image lies in a fixed proper closed
+subrepresentation locus, independent of $V$. Such a locus intersected
+with $X_b^{ss}$ can contain only finitely many prime divisors. General
+members $D_V$ move: two general distinct lines have different pullbacks
+on the dense open of the target plane reached by the net. There are finitely
+many rank types, so a general point of a general $D_V$ avoids all these
+special image loci. Of the remaining types, $\ee{k}{d}\ge0$ by
+Lemma~\ref{lem:principal}; only $k=\gamma$ gives zero.
+All points of $D_V$ admit a nonzero map. The dimension count thus forces
+the principal stratum to dominate $D_V$. At a smooth general point the
+matrix has corank one, since all first derivatives of a determinant
+vanish at matrices of corank at least two.
+
+To account for every component of the fixed-source stratum, vary $V$.
+The total principal incidence is irreducible: over the kernel subspaces
+and projective injection data choose source arrows preserving the kernel
+and target arrows with prescribed restrictions. The successive choices
+are locally linear or affine of fixed dimension. The locus of semistable
+targets and corank one in this total space is nonempty and open by the
+preceding paragraph. The closed complement has smaller dimension.
+For general $V$, each component of that complement either misses the
+fibre or has dimension strictly less than $N-1$ there by the fibre
+dimension theorem. Every component of the full fibre is pure of dimension
+$N-1$ by the displayed count. It therefore meets the good open densely
+and maps dominantly to $D_V$: on that open a given target gives just the
+one Hom line. If there were two components, delete their intersection
+and the other components from dense opens in each. Both images still
+contain opens of $D_V$, giving two markings above their intersection.
+Thus the fibre is irreducible, and so is its surjective image $A$.
+
+The injection data form an open of a projective bundle on $A$ and the
+arrow choices are an affine bundle over that open. At the generic point
+the affine equations have a solution by linear extension and the bundles
+are rational. The generic inverse over $D_V$ is the kernel line of
+$d^V_{W'}$. This proves the first birational description. On passing to
+the dual quiver, the common kernel of the two annihilator subobjects has
+dimension $\delta$. Indeed it annihilates the sum of the original
+subobjects. A $\delta$-subobject of $W^\vee$ is the annihilator of a
+$\rho$-subobject of $W$. This identifies the dual kernel Grassmannian
+with $B$ and proves the second description.
+\end{proof}
+
+% ---- recovery ----
+\section{Recovery on the semistable stack}\label{sec:recovery}
+For a smooth projective complex variety $A$ write
+$h^{1,0}(A)=\dim H^0(A,\Omega^1_A)$. We show that minimality forces
+$h^{1,0}(A)>0$ and $h^{1,0}(B)>0$.
+
+\subsection{Equivariant rank-one sheaves on a fixed divisor}
+Suppose first that the general $A$ has $h^{1,0}(A)=0$.
+By Lemma~\ref{lem:ruled}, $A\times\PP^u$ is a smooth projective model of
+the function field of $D_V$, and also has $h^{1,0}=0$. Hodge symmetry
+gives $H^1(\mathcal O)=0$. The exponential sequence and GAGA inject
+its Picard group into its finitely generated integral $H^2$. The divisor
+class group of $D_V$ is countable. Indeed, take a common smooth dense
+open of the two models. Restriction of class groups onto the class group
+of this open is surjective from each side. Its kernel on the $D_V$ side
+is generated by the finitely many prime divisors in the complement.
+
+Let $\mathcal W$ be the tautological $G_b$-equivariant representation on
+$X_b^{ss}$ and let $\mathcal F_V$ be the cokernel of $d^V_{\mathcal W}$.
+The matrix is injective as a map of sheaves since it is an isomorphism
+generically; its adjugate shows that $c(V,-)$ annihilates the cokernel.
+Thus on $D_V$ it gives a $G_b$-equivariant sheaf of generic rank one.
+The locally free resolution of length one in the smooth ambient variety
+gives maximal Cohen--Macaulay depth on the hypersurface at every point
+of its support. In particular there are no embedded associated primes.
+On the integral normal $D_V$ this gives torsion-freeness and Serre's
+condition $S_2$, hence reflexivity. The underlying rank-one reflexive
+sheaves are classified by $\operatorname{Cl}(D_V)$.
+
+There are at most countably many equivariant structures on each class,
+up to isomorphism. The ratio of two linearizations on the same sheaf
+is an invertible function on $G_b\times D_V$: a rank-one reflexive
+sheaf on a normal variety has endomorphism sheaf $\mathcal O$, as is
+seen by restricting to its locally free locus and extending across
+codimension two. This applies also after smooth pullback to the product.
+Over the function field $\C(D_V)$, the units on a product of general
+linear groups are constants times integral powers of the determinants,
+by localization of matrix polynomial rings. The identity element
+normalizes the constant to one. The two functions agree on the entire
+product if they agree at its generic point. Thus the ratio is one of
+countably many characters. This works even though $D_V$ is only
+quasi-affine.
+
+\subsection{Why the cokernel remembers its source}
+\begin{lemma}\label{lem:faithful}
+Assume $b$ is sincere and $X_b\setminus X_b^{ss}$ has codimension at least
+two for the given weight $\theta=\theta_a$. On the quotient stack
+$\mathfrak X=[X_b^{ss}/G_b]$, the functor
+\[
+ V\longmapsto\Phi(V)=R\mathcal Hom_Q(V,\mathcal W)
+\]
+is fully faithful contravariantly on bounded complexes of finite-dimensional
+representations. Whenever $\dim V=a$ and $c(V,-)$ is nonzero, its value
+is the pushforward of $\mathcal F_V$ from $D_V$ in cohomological degree one.
+\end{lemma}
+\begin{proof}
+For the indecomposable vertex projective $P_x$, $\Phi(P_x)=\mathcal W_x$.
+On the entire affine quotient stack the higher Ext groups between these
+bundles vanish by affineness and reductivity. The space of equivariant maps
+$\mathcal W_x\to\mathcal W_y$ has as basis the paths $x\to y$. To see
+spanning, add one arrow $y\to x$ and pair its matrix with the required
+matrix map by the trace. Invariants in the enlarged quiver are generated
+by traces of oriented cycles \cite{LBP}. The component of degree one
+in the added arrow consists of its contractions with paths $x\to y$,
+since the old quiver is acyclic. The path of length zero gives the identity
+when $x=y$. For independence specialize each original arrow to a separate
+variable times its first matrix unit. Sincerity allows these matrix units
+at both ends. Two distinct paths yield different monomials because an
+acyclic directed path is determined by its arrows. Composition is path
+concatenation.
+
+We justify restriction of these derived Hom spaces to $\mathfrak X$.
+Use the Harder--Narasimhan stratification for the slope
+$\mu(d)=\theta(d)/\sum_i d_i$; this is the Kempf--Ness stratification for
+the corresponding trace norm \cite{Hoskins}. On a nonsemistable stratum let
+$b_1,\ldots,b_k$ be the dimensions of the successive graded pieces and
+$w_1>\cdots>w_k$ their integral one-parameter-subgroup weights,
+proportional to the decreasing slopes. For every cut $i$ put
+$p_i=\sum_{h\le i}b_h$, $s_i=b-p_i$. The average slope of the whole
+object is zero, so $\theta(p_i)>0$. The prefix has no morphism to the
+tail, because their HN slope intervals are disjoint in decreasing order.
+This gives a pair of dimensions $p_i,s_i$ with Hom zero, hence the same
+holds for independent general representations in these dimensions.
+
+The incidence of $p_i$-subobjects has dimension $\dim X_b+\ee{p_i}{s_i}$.
+Its general subobject and quotient have independent general diagonal
+blocks. The relative tangent space is their Hom and so has dimension zero.
+The image therefore has codimension $-\ee{p_i}{s_i}$. It is entirely
+unstable because $\theta(p_i)>0$. Our hypothesis gives
+$-\ee{p_i}{s_i}\ge2$ for every cut.
+
+For clarity, at the associated graded object the negative-weight
+deformations transverse to the stratum are the blocks from piece $h$
+to piece $j$ for $h<j$, modulo infinitesimal basis changes. The block
+dimension after this subtraction is $-\ee{b_h}{b_j}$: there is no
+kernel in the basis-change map since higher slope has no Hom to lower
+slope. Each transverse block has weight $w_j-w_h$. Thus the positive
+weight of the \emph{conormal} determinant is
+\[
+ \eta=\sum_{h<j}(w_h-w_j)(-\ee{b_h}{b_j})
+     =\sum_{i=1}^{k-1}(w_i-w_{i+1})(-\ee{p_i}{s_i})
+     \ \ge\ 2(w_1-w_k).
+\]
+Use the grade restriction theorem \cite[\S3.4, Theorem~3.29]{HL}.
+In its window formulation, restriction across a smooth KN stratum preserves
+derived Hom between bundles whose weights on its centre lie in the same
+interval $[w,w+\eta)$. Its affine-fibration hypothesis holds here because
+the attracting representations with fixed diagonal are given by free
+upper triangular arrow blocks. The smooth stratum in the smooth ambient
+open has conormal of strictly positive weights, giving the required
+positivity. One removes the finitely many strata in their KN order.
+All vertex bundles have weights in $[w_k,w_1]$, which fits strictly inside
+the upper end of the window starting at $w_k$. Thus all mutual derived
+Hom spaces between them are preserved. In particular this computation
+is on the semistable stack, retaining the strictly semistable points.
+
+The affine calculation identifies the resulting Hom spaces, with
+composition, with the oppositely ordered Hom spaces of the projectives
+$P_x$. This proves full faithfulness on their finite direct sums, then
+on their bounded complexes by taking cones, or by the Hom spectral
+sequence with all higher Ext terms zero. The hereditary projective
+resolution of any representation has length at most one. Applying the
+functor gives precisely the two-term complex $d^V_{\mathcal W}$ described
+above. This proves both assertions.
+\end{proof}
+
+\paragraph{The contradiction furnished by one vanishing irregularity.}
+The smooth projective family of the Grassmannians $\Gr_\gamma(V)$ over
+a dense open has locally constant Hodge numbers there. Shrink the
+stable-source open so that all preceding general-source conclusions
+hold, including $h^{1,0}(A)=0$ under the present supposition. The open
+can be taken invariant under changes of bases and descends to an open
+of the stable coarse moduli. Its dominant rational map to the plane is
+a morphism after removing its base points. A general fibre on this open
+has dimension $\dim Y_a-2\ge1$ and uncountably many closed complex
+points. These are pairwise nonisomorphic stable objects.
+
+A point of the plane fixes $[c(V,-)]$, hence the same scheme $D$
+in $X_b^{ss}$ for every member of that fibre. The preceding class group
+argument requires just one such general $V$ to give countability on $D$.
+The pushforwards of the equivariant cokernels on this fixed divisor
+therefore have countably many possibilities. By Lemma~\ref{lem:faithful}
+each determines the isomorphism class of $V$. This contradicts the fibre
+count. The argument on $Q^{op}$ uses the second birational description
+of Lemma~\ref{lem:ruled}. We conclude that in our minimal counterexample
+\begin{equation}\label{eq:positive}
+ h^{1,0}(A)>0\quad\text{and}\quad h^{1,0}(B)>0
+ \qquad\text{for general independent } V,W .
+\end{equation}
+
+\section{A residual double cover and holomorphic forms}\label{sec:cover}
+Continue under the hypotheses of the minimal counterexample. Fix
+independent general complex $V\in X_a$, $W\in X_b$ and set
+\[
+ E=\bigoplus_{h:i\to j}\Hom(W_i,V_j),\qquad
+ U_z(h)=
+ \begin{pmatrix} V_h&z_h\\0&W_h\end{pmatrix}\quad (z\in E).
+\]
+These are extensions with marked first $a$-subobject $V$, keeping all
+choices of splitting. The good open in the single-marked incidence where
+there are three reduced solutions of the prescribed pair type is dense
+and invariant. The group is transitive on the possible marked graded
+subspaces. Hence this open meets the slice with standard subspace in
+a dense open of $X_a\times X_b\times E$. Its projection contains a dense
+open of $X_a\times X_b$. Thus for the general fixed pair, a dense open
+of $E$ has precisely two further reduced solutions. This order of choosing
+the diagonals is needed for the following assertion.
+
+\begin{lemma}\label{lem:cover}
+In this minimal counterexample the incidence of a second marking of
+principal type has function field $L$ with
+\[
+ [L:\C(E)]=2,\qquad
+ L\simeq \C(A\times B)(t_1,\ldots,t_m),\qquad m=\dim E+q(\rho).
+\]
+\end{lemma}
+\begin{proof}
+For a second subrepresentation $S$ let $K=S\cap V$ and
+$J=\operatorname{im}(S\to W)$, giving $(K,J)\in A\times B$.
+At vertex $i$ the subspace $S_i$ is specified by a unique map
+$l_i:J_i\to V_i/K_i$ through the condition
+$w\in J_i,\ v\bmod K_i=l_i(w)$ on $(v,w)\in V_i\oplus W_i$.
+It is preserved by the arrow $h:i\to j$ exactly when
+\begin{equation}\label{eq:graph}
+ z_h|_{J_i}\bmod K_j = l_j(W_h|_{J_i})-(V/K)_h l_i .
+\end{equation}
+This imposes no quiver isomorphism between $J$ and $V/K$.
+On $A\times B$, use the universal subbundles and quotient bundles in
+\eqref{eq:graph}. The equations are the kernel of a vector-bundle map
+from the $l$-bundle plus the trivial $E$-bundle to
+$\bigoplus_{h:i\to j}\Hom(J_i,V_j/K_j)$. The $z$-term alone is
+fibrewise surjective by linear extension and lifting. The total solution
+space $T$ is therefore a vector bundle of rank
+$\dim E+\sum_i\rho_i^2-\sum_{h:i\to j}\rho_i\rho_j=m$.
+Both fixed base factors are irreducible by Lemma~\ref{lem:ruled}. Thus
+$T$ is integral and its function field is the displayed rational extension
+of $\C(A\times B)$. In particular this irreducibility was obtained
+\emph{after fixing} $V,W$.
+
+The map $T\to E$ sends a solution to $z$. Intersection, image and the
+graph construction are inverse algebraic operations in families on the
+stratum of constant vertex ranks. Over general $z$ they identify the
+fibre with precisely the two residual markings. In characteristic zero
+this dominant generically finite morphism has degree two. Equivalently it
+agrees over a smaller open with the residual étale incidence; integrality
+makes its generic algebra a field. For a dimension check,
+\[
+ \dim T-\dim E
+ =\ee{\gamma}{\rho}+\ee{\rho}{\delta}+q(\rho)
+ =\ee{a}{b}-\ee{\gamma}{\delta}=0 .
+ \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Splitting away from the minimal counterexample]\label{rem:split}
+For the two-arrow Kronecker quiver take $a=(1,1)$ and $b=(2,2)$.
+On the open where the first arrow is invertible, a general $(3,3)$
+representation corresponds to one endomorphism with three distinct
+eigenvalues. Its three eigenlines give the three markings. Fix general
+complex diagonals of dimensions $a,b$. After identifying source and
+target by the invertible arrow, the endomorphism remains block triangular
+with these fixed diagonal eigenvalues. For each eigenvalue $\xi_i$ of the $b$-block, the spectral projector
+$\prod_{j\ne i}(M-\xi_j I)/(\xi_i-\xi_j)$ of the resulting endomorphism
+$M$ is rational in the extension entries, since all three eigenvalues
+are fixed and distinct. Their images
+are the two residual eigenlines. The generic algebra is
+$\C(E)\times\C(E)$. Here $A$ is a point and $B$ has two points.
+Counting residual solutions, or knowing transitivity before fixing
+diagonals, would therefore be insufficient for Lemma~\ref{lem:cover}.
+\end{remark}
+
+\begin{lemma}\label{lem:forms}
+Let $A,B$ be smooth irreducible projective complex varieties. If
+$X=A\times B\times\PP^m$ admits a dominant rational map of degree
+two to $\PP^N$ of the same dimension, then $h^{1,0}(A)h^{1,0}(B)=0$.
+\end{lemma}
+\begin{proof}
+Set $F=\C(\PP^N)$, $L=\C(X)$. The nontrivial involution of $L/F$ acts on
+global regular differential forms of $X$ by birational invariance for
+smooth projective models, compatibly with wedge product. An invariant
+rational $p$-form comes from $F$, since
+$\Omega^p_{L/\C}=L\otimes_F\Omega^p_{F/\C}$ by separability. We check that
+if its pullback is regular, it is regular on the base.
+
+At the generic point of a prime divisor of $\PP^N$ take a uniformizer $t$
+and lifts of a separating transcendence basis of its residue field, with
+differentials $dx_2,\ldots,dx_N$. In the finite normalization in $L$
+choose a prime divisor above it with uniformizer $s$. This is a regular
+codimension-one point; resolving the normal model and using birational
+invariance shows that the given upstairs form is regular there. Write
+$t=u s^e$ with $u$ a unit. In the logarithmic bases the map sends
+\[
+ dt/t\ \longmapsto\ e\,ds/s+du/u .
+\]
+The tangential differentials remain independent in the residue field by
+separability, while the normal coefficient of $du/u$ in the logarithmic
+basis vanishes modulo $s$. Thus the base-changed map on logarithmic
+differentials and on all exterior powers is invertible over this DVR.
+A negative order in the logarithmic lattice below remains negative above.
+For a logarithmic form of nonnegative order, regularity means that the
+residue of the coefficient of $dt/t$ vanishes. A nonzero residue remains
+nonzero above, by the factor $e$ and the residue-field injection. Thus no
+pole is possible below. Since $\PP^N$ is smooth, a rational form regular
+in codimension one is global. There are no such nonzero forms of positive
+degree on $\PP^N$.
+
+In particular the involution acts by $-1$ on every global one-form of $X$.
+Nonzero one-forms from $A$ and $B$ would have nonzero exterior product
+on $X$, as can be checked on one tangent vector from each factor. Their
+two-form would be invariant. This contradicts the vanishing just proved,
+regardless of how the involution acts on the factors.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:degree}]
+Compactifying the rational factors in Lemma~\ref{lem:cover} gives the
+degree-two rational map in Lemma~\ref{lem:forms}. One of $A,B$ has
+$h^{1,0}=0$, contrary to \eqref{eq:positive}. This excludes the minimal
+counterexample.
+\end{proof}
+
+For comparison, in a mutually stable orthogonal pair with positive
+multiplicity and $q(a),q(b)\le-2$, both degrees are at least three.
+Multiplicity one is excluded by \cite[Theorem~2.23]{DW} and two by
+\cite[Theorem~1.1]{Sherman}. The proposition excludes three, giving
+the auxiliary lower bound $a\circ b\ge4$.
+
+\section{Return to the given partitions}\label{sec:conclude}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the orthogonal pair of Lemma~\ref{lem:flags} for the given partitions.
+In the explicit case of Lemma~\ref{lem:R}, the function $P$ of the given
+triple belongs to the displayed two-element set in either ordering. Otherwise keep its mutually stable pair.
+Both degrees are at least two, and Proposition~\ref{prop:degree} forces one
+to be exactly two. The functions still count the hives of the \emph{original}
+triple and its conjugate, respectively. Their relative dimensions are the
+degrees by rational Ehrhart theory and polynomiality
+\cite[Corollary~4.2]{Rassart}. These hives are nonempty and have three integral
+points, since conjugation preserves $c$. Theorem~\ref{thm:hive-two-dimensional}
+gives the binomial polynomial on the two-dimensional side. Apply
+Proposition~\ref{prop:mutual-transfer} to the mutually stable pair to obtain
+it also on the other side. Equality of both functions under stable reduction
+holds at every positive integer. This transfers the formula back even if the
+dimensions of the reduced quiver pair no longer have flag form.
+\end{proof}
+
+\paragraph{A boundary illustrating the two answers.}
+Take $\lambda=\mu=(5,3,1)$ and $\nu=(8,6,4)$. In the stretched skew shape
+each row has length $3t$. With the usual right-to-left LR reading word,
+the first row is all ones and the second consists of $x$ ones and $3t-x$
+twos. The third row is forced to have $2t-x$ ones, $x$ twos and $t$ threes.
+The two overlaps between consecutive rows have width $t$. The first
+requires at least $t$ twos at the right of the second row, and the second
+has $t$ threes at the right of the third row. Thus $0\le x\le2t$.
+For each such $x$ the lattice-word inequalities hold: the second row
+begins its reading with at most $3t$ twos, the third begins with exactly
+$t$ threes against $3t-x$ twos, and after its twos have been read there are $3t$ twos
+against $3t+x$ ones. Hence this boundary gives $2t+1$.
+Lemma~\ref{lem:R} then gives $\binom{t+2}{2}$ for its conjugate.
+At $t=2$ these counts are five and six.
+
+\clearpage
+\appendix
+% ---- hives ----
+\section{The two-dimensional hive step}\label{sec:hives}
+
+This section supplies the hive argument needed after the quiver reduction.  The
+argument applies to the hive polytope of the original Littlewood--Richardson
+triple.  No integrality assertion for arbitrary hive polytopes is used.
+
+\subsection{Conventions and the published cycle inputs}
+
+Fix integral partitions $\lambda,\mu,\nu$ with
+$|\lambda|+|\mu|=|\nu|$.  A hive is a real labelling of the vertices of a
+triangular array such that, in each elementary rhombus, the sum of the labels
+at the obtuse vertices is at least the sum at the acute vertices.  Its slack is
+the difference of these two sums.  For corners $O,P,Q$ in cyclic order set the label at $O$ to zero.
+Read boundary differences along $O\to P$, $P\to Q$, and $O\to Q$ as
+$\lambda,\mu,\nu$, respectively, in weakly decreasing order, padding with
+zeros to the side length.  Write $H$ for this bounded rational polytope and
+$\Lambda$ for the integral-labelling lattice.  Integral hives count
+$c^\nu_{\lambda,\mu}$.  Multiplication of labels identifies the hive polytope
+for $(t\lambda,t\mu,t\nu)$ with $tH$.
+
+We recall precisely the cycle results used below.  This also specifies which
+part of the local argument comes from the primary literature.  Construct the
+bipartite honeycomb graph $G$ by putting a black vertex in each elementary
+triangle and a white vertex at each edge midpoint, joining each black vertex
+to the three white vertices of its triangle.  Add an outer black vertex joined
+to the boundary white vertices.  Replace each edge by both orientations and
+identify flows differing by equal amounts in the two opposite orientations.
+The resulting reduced flows are lattice-equivalent to hive labellings, with
+the prescribed boundary differences becoming prescribed boundary throughputs.
+A \emph{proper cycle} is a directed simple cycle avoiding the outer vertex,
+with nonzero reduced flow.  Thus a backtracking two-edge cycle, whose reduced
+flow is zero, is excluded.  We use $c$ for both the cycle and its reduced flow.
+Its length is its number of directed black--white edges.  Its nonzero reduced
+edge values are $1$ or $-1$.
+
+A proper cycle is \emph{preserving at $f$} if $f+\epsilon c\in H$ for some
+$\epsilon>0$.  It is \emph{secure at an integral $f$} if $f+c\in H$.
+Preservingness depends only on the rhombi of zero slack at $f$.  Indeed the
+finitely many positive slacks allow a sufficiently small positive step, while
+zero slacks require nonnegative change.  In Ikenmeyer's notation the slack
+change of a proper cycle belongs to $\{-2,-1,0,1,2\}$, and a cycle preserving
+at $f$ uses no negative contribution in a zero-slack rhombus
+\cite[Lemma~2.11]{Ikenmeyer}.
+
+The Littlewood--Richardson graph has vertex set $H\cap\Lambda$, with an edge
+from $f$ to $g$ when $g-f$ is the reduced flow of a proper cycle.  The following
+facts are published inputs.
+\begin{enumerate}
+\item Integral neighbours of $f$ are in bijection with secure proper cycles at
+$f$.  Equivalently, a preserving proper cycle is secure exactly when it avoids
+the simultaneous two negative contributions in each rhombus of slack one
+\cite[Definition~2.13 and Proposition~2.14]{Ikenmeyer}.
+\item This graph is connected, separately for every prescribed integral
+boundary and hence for every $tH$, $t\geq1$
+\cite[Theorem~3.12]{BI}, \cite[Theorem~2.15]{Ikenmeyer}.
+\end{enumerate}
+The local reroutings $(*)$ and $(**)$ of
+\cite[\S7.2, pp.~21--22]{Ikenmeyer} occur in a proof at coefficient two.
+We give a proof for arbitrary integral hives, including the directed edges
+introduced at each end.
+
+\begin{lemma}[Local shortening, with the directed-edge bound]\label{lem:hive-shortening}
+Let $f$ be an integral hive and let $C$ be a preserving proper cycle at $f$
+which is not secure.  There are two distinct shorter preserving proper cycles
+$D_1,D_2$ such that
+\[
+ \bigl|E(D_i)\setminus E(C)\bigr|\leq4\qquad(i=1,2),
+\]
+where the edge sets are directed edge sets in $G$.
+\end{lemma}
+
+\begin{proof}
+Integrality gives an interior lattice edge $XY$ of slack one whose
+slack changes by $-2$. Call every such edge bad. Suppress the degree-two
+white vertices used by $C$. Its polygon of triangle centres is a simple
+Jordan curve in the open triangular board. Indeed it avoids the outer
+vertex, so it cannot use a boundary midpoint, whose only other neighbour
+is a single triangle centre.
+
+Across an oriented primal edge the height increment changes by the signed
+crossing of the dual flow, with the same sign convention on all edges.
+The sum around a triangle vanishes by conservation. The board is a
+triangulated disc, so integration from the fixed corner gives the height
+increment. Equivalently, give the two sides of the directed Jordan curve
+constant labels differing by one, ordered to give the prescribed sign at a
+crossing. On every primal edge these labels have precisely the required
+difference: its interior meets $C$ only if its own dual edge is used, then
+once transversely. Up to a constant the increment is thus a bit $u$.
+All boundary sites have one common bit. On any triangle visited by $C$
+both bits occur.
+
+Here is a finite-board connectivity argument for either bit. Each component
+of sites of that bit has a primal edge to the opposite bit, by connectivity
+of the board. Mark the dual edges across its frontier. They are a nonempty
+subset of $C$. In a mixed triangle the corners of a given bit are equal
+or adjacent within its induced graph. Thus either both crossing edges
+belong to this frontier or neither does. No boundary edge crosses.
+The marked edges form a nonempty even subgraph of a single simple cycle,
+so they are all of $C$. The frontier edge determines its endpoint of the
+chosen bit, forcing uniqueness of the component.
+
+Write $T,B$ for the opposite tips of the triangles on $XY$. The slack
+change is $u(X)+u(Y)-u(T)-u(B)=-2$, so the endpoints are zero and the tips
+one. If $XY$ had an alternative simple zero path, it would form with that
+path a primal Jordan polygon. The interiors of the two incident triangles
+are disjoint from the polygon and approach opposite sides of its open edge
+$XY$. Their tips are off the polygon and accessible from these interiors,
+so $T,B$ lie on opposite sides. A one-path from $T$ to $B$ cannot meet a
+zero polygon in the planar lattice. This contradiction proves that $XY$
+is a bridge of the zero graph. In particular all bad edges form a forest.
+
+Deleting $XY$ gives zero components $L,R$ containing $X,Y$, respectively.
+Cut at $X$ by setting $v_L=0$ on $L$, $1$ elsewhere. Cut at $Y$ by doing
+the same with $R$. For each cut the complement is connected: the other
+zero component touches a one at a tip and the ones are connected. If the
+rim consists of zeros it is a connected circuit of edges avoiding $XY$
+and lies wholly in one component. If it consists of ones it keeps its
+value. Subtract the cut's rim value to restore the normalized boundary.
+
+Let $p,q$ be the two centres at $XY$. They are distinct vertices on $C$,
+and the unused dual edge $pq$ across $XY$ is a chord. For the $L$ cut the
+crossing edges are precisely this chord and the old crossings from $L$ to
+the ones. For $R$ they are the chord and the remaining old crossings.
+At $p,q$ each cut uses the chord and exactly one old edge. Elsewhere
+the cut uses both old incident edges or neither, by the mixed-triangle
+argument. Following the edge at $p$ therefore selects one whole $p,q$ arc;
+the other cut selects the complementary arc. On retained edges the ordered
+height differences are unchanged. Thus both arcs are directed as in $C$,
+and the unit differences of the cut close them by opposite directions on
+the chord. Each closure is simple and proper. No second edge joins $p,q$,
+since the triangles share only $XY$. Each discarded arc therefore has more
+than one dual edge. In the subdivided graph each closure is strictly shorter
+than $C$ and has exactly two new directed half-edges.
+
+We test when this cut is preserving. Both endpoints of every bad edge are
+strictly interior sites. If the rim bit is one this follows from their
+zeros. Otherwise the tips are interior. At a side site of the board only two
+consecutive lattice directions point strictly inward, and at a corner none
+do. The directions to the tips differ by $120^\circ$. Thus the full
+six-neighbour stars of both endpoints are available, even if a tip or a
+neighbour belongs to the boundary.
+
+For the $L$ cut a rhombus with zeros confined to one component has unchanged
+increment there or a constant cut label. If both components occur and the
+rhombus does not contain $XY$, their two sites must be the opposite acute
+tips: every other pair is adjacent. Both obtuse sites are then ones, giving
+cut slack change $+1$. Of the five rhombi containing $XY$, the central
+one has change $-1$ and original slack one. Across $YT,YB$ both obtuse
+bits are now one. Write the neighbours of $X$ in cyclic order as
+$V_0,\ldots,V_5$, with bits $(0,1,a,b,c,1)$ starting at $Y$ and with $T=V_1$.
+Let $s_i$ be the original slack across $XV_i$. Every zero neighbour of
+$X$ except $Y$ stays in $L$, so across $XT,XB$ the changes are $-a,-c$.
+Hence the cut is obstructed exactly by $s_1=0,\ a=1$ or $s_5=0,\ c=1$.
+This tests all flat rhombi. Exchanging $X,Y$ gives the other cut.
+
+For the first obstruction, expanding the radial slacks gives
+$s_3+s_4=s_0+s_1=1$. The old changes on these two edges are
+$b-1-c$ and $c-b-1$. They are nonpositive and sum to $-2$.
+The one on the flat edge is zero by preservation; the other is therefore
+$-2$ on an edge of slack one. It gives a new bad edge out of $X$ distinct
+from $XY$. Reflection $i\mapsto-i\bmod 6$ handles the second obstruction.
+This is the successor rule in $(**)$.
+
+Start at each endpoint of the initial bad edge. If its cut is blocked,
+cross a successor bad edge and test the cut at its far endpoint, always
+using the original $f,C$. No step goes back along the incoming edge.
+In the finite forest each walk stops at a preserving cut. Once a walk
+moves it stays on its own side of the initial bridge. If either moves,
+the two terminal edges are distinct, and each cycle has its own chord
+as its only new dual edge. If neither moves, the same chord closes the
+two complementary nonempty arcs. In both cases the two preserving cycles
+are distinct and each obeys the required edge bound.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begingroup
+\newcommand{\hivelocalgraph}{%
+  \coordinate (N) at (0,1.732);
+  \coordinate (E) at (1,0);
+  \coordinate (S) at (0,-1.732);
+  \coordinate (W) at (-1,0);
+  \coordinate (a) at (-.5,.866);
+  \coordinate (b) at (.5,.866);
+  \coordinate (d) at (-.5,-.866);
+  \coordinate (e) at (.5,-.866);
+  \coordinate (z) at (0,0);
+  \coordinate (p) at (0,.577);
+  \coordinate (q) at (0,-.577);
+  \draw[gray!55] (N)--(E)--(S)--(W)--cycle (W)--(E);
+  \draw[gray!55] (a)--(p)--(b) (p)--(z)--(q) (d)--(q)--(e);
+  \foreach \v in {a,b,d,e,z}
+    \node[circle,draw,fill=white,inner sep=1.5pt] at (\v) {};
+  \foreach \v in {p,q}
+    \node[circle,fill,inner sep=1.5pt] at (\v) {};
+}
+\begin{tikzpicture}[scale=.90,>=stealth,font=\scriptsize]
+  \begin{scope}
+    \hivelocalgraph
+    \draw[->,thick] (a)--(p)--(b);
+    \draw[->,thick] (e)--(q)--(d);
+    \draw[->,dashed] (d) .. controls (-2,-.8) and (-2,.8) .. (a);
+    \draw[->,dashed] (b) .. controls (2,.8) and (2,-.8) .. (e);
+    \node[left] at (-1.6,0) {$P_L$};
+    \node[right] at (1.6,0) {$P_R$};
+    \node[above left] at (a) {$a$};
+    \node[above right] at (b) {$b$};
+    \node[below left] at (d) {$d$};
+    \node[below right] at (e) {$e$};
+    \node[right] at (p) {$p$};
+    \node[right] at (q) {$q$};
+    \node[right] at (z) {$z$};
+    \node at (0,-2.15) {bad passages of $C$};
+  \end{scope}
+  \begin{scope}[xshift=4.7cm]
+    \hivelocalgraph
+    \draw[->,very thick] (a)--(p)--(z)--(q)--(d);
+    \draw[->,dashed] (d) .. controls (-2,-.8) and (-2,.8) .. (a);
+    \node[left] at (-1.6,0) {$P_L$};
+    \node at (0,-2.15) {$D_L=P_L+(a,p,z,q,d)$};
+  \end{scope}
+  \begin{scope}[xshift=9.4cm]
+    \hivelocalgraph
+    \draw[->,very thick] (e)--(q)--(z)--(p)--(b);
+    \draw[->,dashed] (b) .. controls (2,.8) and (2,-.8) .. (e);
+    \node[right] at (1.6,0) {$P_R$};
+    \node at (0,-2.15) {$D_R=P_R+(e,q,z,p,b)$};
+  \end{scope}
+\end{tikzpicture}
+\endgroup
+\caption{The two local shortcuts at a bad rhombus, with the orientation of
+\cite[\S7.2, p.~22]{Ikenmeyer}.  Black vertices $p,q$ are triangle centres,
+and white vertices are side midpoints.  Dashed curves denote the retained
+directed subpaths of $C$, schematically outside the rhombus.  The two middle
+edges of the local closure run through $z$.  When an end shortcut is blocked,
+the propagation rule moves this same local template to the corresponding end
+of the bad-rhombus chain.}
+\label{fig:hive-shortcuts}
+\end{figure}
+
+Here is also a coordinate description for comparison with the primary
+pictograms.  Take the rhombus vertices as
+$(0,\sqrt3),(1,0),(0,-\sqrt3),(-1,0)$.  Then
+\[
+\begin{gathered}
+a=(-\tfrac12,\tfrac{\sqrt3}{2}),\quad
+b=(\tfrac12,\tfrac{\sqrt3}{2}),\quad
+d=(-\tfrac12,-\tfrac{\sqrt3}{2}),\quad
+e=(\tfrac12,-\tfrac{\sqrt3}{2}),\\
+p=(0,\tfrac1{\sqrt3}),\qquad
+q=(0,-\tfrac1{\sqrt3}),\qquad z=(0,0).
+\end{gathered}
+\]
+In this orientation the two bad passages are $a\to p\to b$ and
+$e\to q\to d$.  Removing them from the simple directed cycle leaves the
+directed subpaths $P_L:d\leadsto a$ and $P_R:b\leadsto e$.
+The two candidate closures are $a\to p\to z\to q\to d$ and
+$e\to q\to z\to p\to b$.  Each contains exactly four directed
+black--white edges.  At the bad rhombus shown, the two edges through $z$ are
+absent from $C$ since simplicity prevents a second visit to $p$ or $q$.
+This description concerns the two candidate closures.  Their preservingness
+is supplied by the local tests and, when needed, the propagation to the two
+end rhombi in the preceding proof.
+
+The four-edge local passage reuses its first and last edges from $C$.
+The two edges through $z$ account for its entire new directed support.
+
+\begin{lemma}[The two shorter cycles are not reversals]\label{lem:hive-nonreverse}
+The cycles $D_1,D_2$ in Lemma~\ref{lem:hive-shortening} cannot be reversals of
+one another.
+\end{lemma}
+
+\begin{proof}
+The part of $G$ away from the outer vertex is a subdivision of the hexagonal
+grid, with one white vertex inserted in each edge.  Each nonzero proper
+simple cycle therefore has length at least twelve.  Suppose $D_2=-D_1$.
+At most four directed edges of $D_1$ are absent from $C$.  Every directed edge
+of $D_1$ which occurs in $C$ has its reverse in $D_2$.  That reverse cannot
+occur in $C$, since a nonzero directed simple cycle does not traverse an
+undirected edge both ways.  Thus at most four edges of $D_1$ occur in $C$
+as well.  Its length would be at most eight, a contradiction.
+\end{proof}
+
+\begin{lemma}[One reversal pair controls every preserving cycle]\label{lem:hive-antipodal}
+Suppose an integral hive has exactly one secure proper cycle, or exactly two
+secure proper cycles which are reversals of one another.  Every preserving
+proper cycle at that hive is secure.
+\end{lemma}
+
+\begin{proof}
+If a nonsecure preserving proper cycle exists, choose one of least length.
+Lemma~\ref{lem:hive-shortening} supplies two shorter preserving cycles.
+Minimality makes both secure.  They are distinct and, by
+Lemma~\ref{lem:hive-nonreverse}, are not reversals.  Either stated possibility
+for the secure cycles is contradicted.
+\end{proof}
+
+\subsection{Collinear integral hives}
+
+\begin{proposition}[Collinear rigidity at three integral points]\label{prop:hive-collinear}
+If $H$ has exactly three integral points and these are collinear, then $H$ is
+the integral segment joining the extreme points.  In particular,
+\[
+ \#(tH\cap\Lambda)=2t+1\qquad(t\in\mathbb Z_{\geq0}).
+\]
+\end{proposition}
+
+\begin{proof}
+Write the points as $f_0,f_0+v,f_0+2v$, where $v$ is primitive in the lattice
+on their line.  Convexity ensures that no integral point of that line between
+the extremes is missing.  Every nonzero proper cycle is primitive as a reduced
+integral flow, since its nonzero edge values are $1$ or $-1$.  Hence a
+Littlewood--Richardson edge between points on this line can only join
+consecutive points.  Connectedness forces both consecutive edges to exist,
+so $v$ is itself a proper cycle.  The secure cycles are $v$ at $f_0$, the pair
+$v,-v$ at $f_0+v$, and $-v$ at $f_0+2v$.
+Lemma~\ref{lem:hive-antipodal} makes these the complete lists of preserving
+proper cycles at the three points.
+
+Put $S=[f_0,f_0+2v]$.  A nonnegative affine slack vanishes at a point of the
+open segment exactly when it vanishes at both endpoints.  Thus every point
+of the open segment has the same flat rhombi as $f_0+v$.  Preserving proper
+cycles there are consequently precisely $v,-v$.  At the endpoints the
+preceding one-cycle assertions apply.
+
+Fix $t\geq1$.  The integral points of $tS$ are $tf_0+kv$, $0\leq k\leq2t$.
+Scaling preserves all zero-slack sets.  Every graph edge from one of these
+points is a secure, and hence preserving, proper cycle.  In the open segment
+only the two directions $v,-v$ are possible, and at its endpoints only the
+inward direction is possible.  Therefore no edge leaves $tS\cap\Lambda$.
+Connectedness of the entire graph of $tH$ shows that every integral point of
+$tH$ belongs to $tS$.
+
+If the rational polytope $H$ had a point outside $S$, it would have a rational
+vertex outside $S$.  Clearing its denominator would give an integral point of
+some $tH$ outside $tS$.  Hence $H=S$, and counting the integral points of its
+dilations proves the formula.  At $t=0$ the count is one by normalization.
+\end{proof}
+
+\subsection{The interior argument and the quadratic polynomial}
+
+\begin{lemma}[No interior integral hive in dimension at least two at multiplicity three]\label{lem:hive-no-interior}
+If $H$ has exactly three integral points and $\dim H\geq2$, then its relative
+interior contains no integral point.
+\end{lemma}
+
+\begin{proof}
+Suppose $f$ is such a point.  Every slack which is zero at $f$ vanishes on all
+of $H$, because it is a nonnegative affine function on $H$.  Consequently a
+proper cycle preserving at $f$ also preserves in the reverse direction.
+Connectedness supplies a neighbour of $f$.  Choose a shortest preserving
+proper cycle $c$.  It is secure, since otherwise
+Lemma~\ref{lem:hive-shortening} gives a shorter preserving one.  The reverse
+$-c$ is preserving and has the same length, so it too is secure.  The two
+neighbours $f+c,f-c$ exhaust the other two integral hives.  Thus the secure
+cycles at $f$ are exactly $c,-c$.  Lemma~\ref{lem:hive-antipodal} shows that
+these are all the preserving proper cycles there.
+
+Consider any dilation $tH$, $t\geq1$.  Every rhombus flat at $f$ is an equality
+on $H$ and on its dilation.  A secure cycle at any integral point of $tH$
+therefore has zero change in each such rhombus, and is preserving at $f$.
+It must equal $c$ or $-c$.  Connectedness, starting at $tf$, places all the
+integral points of $tH$ on $tf+\mathbb Rc$.  Clearing the denominators of the
+vertices of $H$ now implies $H\subset f+\mathbb Rc$.  This contradicts
+$\dim H\geq2$.
+\end{proof}
+
+\begin{theorem}[Two-dimensional classification at multiplicity three]\label{thm:hive-two-dimensional}
+Suppose $\dim H=2$ and $\#(H\cap\Lambda)=3$.  Then $H$ is the unimodular
+triangle with these three integral points as vertices.  For every
+$t\in\mathbb Z_{\geq0}$,
+\[
+ \#(tH\cap\Lambda)=\binom{t+2}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Polynomiality of stretched Littlewood--Richardson coefficients
+\cite[Corollary~4.2]{Rassart}, together with rational Ehrhart theory, writes
+the counting function as $P(t)=At^2+Bt+1$.  For completeness, degree equals
+relative dimension, and the constant term is one even though $H$ is a
+rational polytope.  To see the latter, choose a common denominator $N$ of its
+vertices.  The polynomial $P(Ns)$ agrees for all positive integers $s$ with
+the Ehrhart polynomial of the integral polytope $NH$, whose value at zero is
+one.  Polynomial identity gives $P(0)=1$.
+
+The condition $P(1)=3$ gives $A+B=2$.
+Lemma~\ref{lem:hive-no-interior} and rational Ehrhart reciprocity
+\cite[Theorem~1]{Beck} give $P(-1)=0$, hence $A-B=-1$.  Thus
+$A=1/2$, $B=3/2$, proving the formula at every nonnegative integer.
+There is no affine-lattice index correction in this use of reciprocity.  If
+$f_0$ is any integral hive, then the lattice in the affine span of $tH$ is
+$tf_0+(\operatorname{span}(H-f_0)\cap\Lambda)$ for every positive integer $t$.
+
+Proposition~\ref{prop:hive-collinear} shows that the three points are not
+collinear.  Let $T$ be their triangle.  It has no other integral points,
+since $T\subset H$.  Pick's theorem in the intrinsic two-dimensional lattice
+gives its area as $1/2$ when a fundamental parallelogram has area one.  The leading Ehrhart coefficient of $H$
+is its area in the same normalization, also $1/2$.  A full-dimensional convex
+polygon containing $T$ and any point outside $T$ has strictly greater area.
+Therefore $H=T$.  Its area and integral vertices say exactly that it is
+unimodular.
+\end{proof}
+
+\begin{remark}[The scope of the hive argument]\label{rem:hive-scope}
+The argument proves the needed conclusion when the hive dimension is two,
+and proves the linear formula whenever the three integral hives are
+collinear.  The dimension bound used elsewhere in this manuscript comes from
+the quiver argument.  In particular no inference that three integral hives
+affinely span an arbitrary rational hive polytope has entered the proof.
+\end{remark}
+
+\subsection{An independent test at scale three}\label{sec:scale-three}
+
+The following test uses only the cycle inputs of this appendix. It
+provides a way to check a particular triple without the quiver argument.
+Write $P(t)=\#(tH\cap\Lambda)$ and $T(t)=\binom{t+2}{2}$.
+
+\begin{proposition}\label{prop:scale-three}
+Suppose $P(1)=3$. Either $P(t)=2t+1$ for every $t\ge0$, or
+$P(t)=T(t)$ for every $t\ge0$, or
+\[
+             P(t)\ \ge\ \sum_{j=0}^{\lfloor t/3\rfloor}T(t-3j)
+             \qquad(t\ge0).
+\]
+The three alternatives are mutually exclusive. In particular, one of
+the first two laws holds if and only if $P(3)\le10$.
+\end{proposition}
+
+\begin{proof}
+Let $x,y,z$ be the integral hives. The collinear case is
+Proposition~\ref{prop:hive-collinear}. Otherwise put $U=\operatorname{span}
+\{y-x,z-x\}$ and $S=x+y+z\in3H$. The flats of $S$ are precisely the
+rhombi flat at all three hives, by nonnegativity. Their slack functionals
+annihilate $U$.
+
+First suppose every proper cycle preserving at $S$ has increment in $U$.
+At every positive scale $t$, each hive in $tx+U$ is flat on the flats
+of $S$. An edge starting there is therefore preserving at $S$, so it
+stays in $tx+U$. By connectedness, every integral hive of $tH$ lies in
+that plane. Clearing vertex denominators now gives $H\subset x+U$.
+Theorem~\ref{thm:hive-two-dimensional} gives the second law.
+
+Otherwise choose a shortest preserving cycle at $S$ whose increment is
+outside $U$. It is secure. Indeed, if it were insecure, use the terminal
+bad edge of one of the walks in the proof of
+Lemma~\ref{lem:hive-shortening}. At that \emph{same} edge the two cuts
+are shorter proper cycles and at least one is preserving. Their increments
+sum to the original increment, since $v_L+v_R=1+u$ before subtracting
+the respective rim values. By minimality the preserving cut lies in $U$
+and hence has zero slack change on every flat of $S$. Subtraction shows
+that the other cut preserves as well. It too lies in $U$, a contradiction.
+This argument needs no assertion that both cuts at an arbitrary bad edge
+preserve.
+
+The secure move gives an integral $w\in3H$ outside $3x+U$.
+The four vectors $(x,1),(y,1),(z,1),(w,3)$ are linearly independent.
+Their nonnegative integral combinations of last coordinate $t$ therefore
+give distinct hives of $tH$. With coefficient $j$ on the last vector
+there are $T(t-3j)$ such combinations. This proves the bound. At scale
+three the first two laws give $7$ and $10$, whereas the bound gives at
+least $11$.
+\end{proof}
+
+In fact, a single inequality $P(t)\le T(t)$ at any $t\ge3$ suffices.
+The formal counterparts are \texttt{LeanPlane.c3\_two\_laws\_iff\_three}
+and \texttt{ThreeStack.c3\_gap}. The test leaves the uniform inequality
+$P(3)\le10$ to be proved if one wants to bypass the geometric argument
+in all ranks.
+
+% ---- transfer ----
+\section{One-sided transfer through a polarized plane}\label{sec:transfer}
+We give the transfer argument in the generality needed for the LR application.
+For a finite acyclic quiver $Q$, write $X_b=\operatorname{Rep}(Q,b)$,
+$G_b=\prod_{x\in Q_0}\operatorname{GL}(b_x)$ and
+\[
+ R(Q,b,\theta)=\bigoplus_{s\geq0}\operatorname{SI}(Q,b)_{s\theta}.
+\]
+The stability convention is $\theta(\dim W')\leq0$ for every subrepresentation
+$W'$ of a $\theta$-semistable representation $W$, with strict inequality for
+proper nonzero subrepresentations in the stable case. Semi-invariant weights
+below follow this convention. The theta line bundle on the GIT quotient is
+an actual ample line bundle, and its sections in every nonnegative degree
+are the corresponding semi-invariants. We recall the reason for the last
+point because localization is used repeatedly. On a closed semistable orbit
+$\bigoplus_i B_i^{m_i}$, the character restricts to
+$\prod_i\det^{\theta(\dim B_i)}=1$, so descent applies. A regular
+semi-invariant $h$ on $X_b^{ss}$ gives a section of the descended bundle.
+For sufficiently large divisible $N$, Serre's theorem identifies its power
+$h^N$ with a polynomial semi-invariant of degree $sN$. Since $h$ is a rational
+function on affine space and its coordinate ring is integrally closed,
+$h$ itself is polynomial. Degree zero follows from projectivity and
+irreducibility of the quotient. These are the standard GIT constructions
+of \cite{King}; see also \cite[Proposition 3.1]{Sherman}.
+
+\begin{lemma}[A surface of degree one]\label{lem:surface-one}
+Let $Y$ be a normal projective surface and $L$ an ample line bundle with
+$L^2=1$ and $h^0(Y,L)\geq3$. Then $(Y,L)\simeq
+(\mathbb P^2,\mathcal O_{\mathbb P^2}(1))$.
+\end{lemma}
+\begin{proof}
+Choose three independent sections and let $\Lambda$ be their net. Every
+nonzero effective Weil divisor $D$ has positive integral $L$-degree. A fixed
+curve in $\Lambda$, together with a moving member, would therefore give
+$L^2\geq2$. Thus the net has no fixed curve. Its image in $\mathbb P^2$ is
+nondegenerate. If the image were a curve, its degree would be at least two.
+The pullback of a general line would have at least two nonzero effective
+components, counted with multiplicity, again giving $L^2\geq2$.
+Consequently the rational map is dominant.
+
+Two general members of the net have no common component. Their total
+intersection number is one. Local intersection multiplicities of effective
+Cartier divisors without common components on a normal surface are positive
+integers. A base point would consume this total intersection number.
+The inverse image of a general point of $\mathbb P^2$, which is nonempty
+by dominance, would contribute another intersection away from the base
+locus. Thus the net has no base point. The resulting morphism satisfies
+$\varphi^*\mathcal O(1)=L$, and ampleness excludes positive-dimensional
+fibres. It is finite and has degree $L^2=1$. A finite birational morphism
+onto the normal surface $\mathbb P^2$ is an isomorphism.
+\end{proof}
+
+\begin{theorem}[One-sided transfer]\label{thm:transfer}
+Suppose that $b$ is $\theta$-stable and that
+$R(Q,b,\theta)$ is a polynomial ring on three generators of degree one.
+Then, for every integer $t\geq1$,
+\[
+ \dim\operatorname{SI}(Q,tb)_\theta\leq\binom{t+2}{2}.
+\]
+\end{theorem}
+\begin{proof}
+We induct on the number of vertices, simultaneously for all weights and
+dimension vectors. Vertices where $b_x=0$ can be deleted. This deletion
+preserves the spaces for every $tb$ and preserves stability. We may assume
+that $b$ is sincere. Set $X=X_b$, $G=G_b$, and
+$Y=\operatorname{Proj}R(Q,b,\theta)$. By hypothesis its polarization is
+$(\mathbb P^2,\mathcal O(1))$. General stability gives
+\[
+ \dim Y=1-\langle b,b\rangle=2.
+\]
+There is no one-vertex case.
+
+\paragraph{Producing a divisor.}
+Suppose that $X\setminus X^s$ has codimension at least two. Every unit on
+$X^s$ is constant, since $X$ is affine space. The quotient
+$X^s\longrightarrow Y^s$ is a principal bundle for
+$\overline G=G/\mathbb C^*$, with the scalar subgroup embedded diagonally.
+A character of $\overline G$ whose associated line bundle is trivial is
+represented by a nowhere-zero equivariant regular function on $X^s$.
+Such a function is constant, so the character is trivial. Hence
+\[
+ X^*(\overline G)\lhook\joinrel\longrightarrow\operatorname{Pic}(Y^s).
+\]
+The group on the left has rank $|Q_0|-1$, since $b$ is sincere. On the
+right, restriction from $\mathbb P^2$ is surjective, so the rank is at most
+one. Therefore, if $|Q_0|\geq3$, the complement of the stable locus contains
+an irreducible divisor $N$. The connected group $G$ preserves every such
+component. The UFD property of $\mathbb C[X]$ gives $N=Z(u)$ for an
+irreducible semi-invariant $u$, of weight $\tau$.
+
+We first remove any divisor consisting entirely of unstable points. Only
+when all such divisors have been removed do we treat a divisor whose
+general point is strictly semistable.
+
+\paragraph{An unstable divisor.}
+Assume $Z(u)\cap X^{ss}=\varnothing$, and put $X_u=\{u\ne0\}$.
+The extension property established above gives, in every degree $s\geq0$,
+\begin{equation}\label{eq:transfer-local-ring}
+ \mathbb C[X_u]_{s\theta}=\operatorname{SI}(Q,b)_{s\theta}.
+\end{equation}
+In particular $\mathbb C[X_u]^G=\mathbb C$. The variety $X_u$ is smooth
+affine. Luna's zero-dimensional quotient corollary
+\cite[III, \S1, Corollaire 2, pp.~98--99]{Luna} applies globally here.
+If $G\cdot P$ is its unique closed orbit, it identifies $X_u$ with
+\[
+ G\times^{\operatorname{Aut}(P)}\operatorname{Ext}^1_Q(P,P).
+\]
+Indeed the normal representation to the orbit in the open subset of
+$\operatorname{Rep}(Q,b)$ is $\operatorname{Ext}^1_Q(P,P)$.
+
+The stabilizer is reductive. Decompose $P$ into indecomposables as
+$P=\bigoplus_{i=1}^r B_i^{d_i}$. The radical of the finite-dimensional
+algebra $\operatorname{End}(P)$ would give a normal unipotent subgroup
+$1+\operatorname{rad}\operatorname{End}(P)$ of its unit group. It is
+therefore zero. Thus $B_i$ are pairwise Hom-orthogonal bricks and
+$\operatorname{Aut}(P)=\prod_i\operatorname{GL}(d_i)$. Its normal
+representation is the representation space of the Ext-quiver $Q_P$ on
+these $r$ vertices, with $\dim\operatorname{Ext}^1(B_i,B_j)$ arrows
+$i\to j$. This quiver has no oriented cycle. A loop or oriented cycle,
+using that all $d_i>0$, would yield a nonconstant trace invariant on its
+representation space, whereas the invariant ring is $\mathbb C$.
+In particular each $B_i$ is exceptional. Order the vertices topologically
+in the direction required for an exceptional sequence. The vectors
+$b_i=\dim B_i$ are linearly independent.
+
+There are exactly $|Q_0|-1$ such vectors. To see this, the units of
+$\mathbb C[X_u]$ modulo constants form $\langle u\rangle\simeq\mathbb Z$. On an associated
+bundle with affine-space fibre, units are precisely the characters of
+$G$ trivial on $H=\prod_i\operatorname{GL}(d_i)$, up to constants.
+Restriction of characters is
+\[
+ \mathbb Z^{Q_0}\longrightarrow\mathbb Z^r,
+ \qquad \chi\longmapsto (\chi(b_i))_i.
+\]
+It has rank $r$ by the linear independence of the $b_i$. Its kernel has
+rank one, whence $r=|Q_0|-1$.
+
+Complete the exceptional sequence $B_1,\ldots,B_r$ by an exceptional
+object $F$. The perpendicular-category results in
+\cite[\S\S2.6--2.7]{DW} show that their extension category is
+$\mathcal W={}^\perp F$ or $F^\perp$, and is equivalent to
+$\operatorname{Rep}(Q_P)$. Its simple objects are the $B_i$. Suppose
+for definiteness that $\mathcal W={}^\perp F$. For each $t\geq1$ set
+\[
+ X_t=\operatorname{Rep}(Q,tb)_{c_F}.
+\]
+The determinant criterion identifies $X_t$ exactly with representations
+lying in $\mathcal W$. Every such object has composition multiplicities
+$td_i$, because $tb=\sum_i td_i b_i$ and the $b_i$ are independent.
+Scaling the off-diagonal blocks of a composition filtration specializes
+every such object to $P_t=\bigoplus_i B_i^{td_i}$ inside $X_t$.
+Every closed orbit in this affine variety must therefore contain $P_t$,
+and a closed orbit exists. Thus $G_{tb}\cdot P_t$ is its unique closed orbit. This smooth affine variety has
+quotient one point, and the same Luna corollary gives
+\begin{equation}\label{eq:transfer-associated}
+ X_t\simeq G_{tb}\times^{G_{td}}\operatorname{Rep}(Q_P,td).
+\end{equation}
+For $t=1$, the principal opens $X_1$ and $X_u$ coincide. The complement
+$X_u\setminus X_1$ is a closed invariant subset of $X_u$ avoiding its
+unique closed orbit, and is consequently empty. Conversely every point
+of $X_1$ specializes to $P$, where $u\ne0$. Its $u$-value cannot vanish,
+since $Z(u)\cap X_1$ is closed invariant. This proves the reverse inclusion.
+The case $F^\perp$ uses $c^F$ with the same argument.
+
+Functions of character $\chi$ on $G\times^H Z$ correspond to functions
+of restricted character on $Z$. For the coordinate-ring action $(g\cdot f)(z)=f(g^{-1}z)$ they are
+recovered by $f([g,z])=\chi(g)^{-1}f([1,z])$. Consequently
+\begin{equation}\label{eq:transfer-characters}
+ \mathbb C[X_t]_\chi\simeq
+ \operatorname{SI}(Q_P,td)_{\chi_P},
+ \qquad \chi_P=(\chi(b_i))_i.
+\end{equation}
+The vector $\chi_P$ is independent of $t$. At $t=1$, this and
+\eqref{eq:transfer-local-ring} preserve the entire graded ring.
+General $\theta$-stability implies general $\theta_P$-stability, since
+subrepresentations in the smaller category correspond to subobjects in
+$\mathcal W$ and have the same weight. For arbitrary $t$, restriction to
+the dense open $X_t$ is injective. Thus
+\[
+ \operatorname{SI}(Q,tb)_\theta\lhook\joinrel\longrightarrow
+ \operatorname{SI}(Q_P,td)_{\theta_P}.
+\]
+Induction applies to the quiver with one fewer vertex.
+
+\paragraph{A strictly semistable divisor.}
+We may now assume that there is no divisor consisting entirely of
+unstable points. At the general point of $N$ there is a proper nonzero
+subrepresentation of some dimension $b'$ with $\theta(b')=0$. There are
+finitely many choices of $b'$. For each choice, the locus $R(b')$ of
+representations containing such a subrepresentation is closed and
+irreducible, by the usual projective Grassmann incidence. General stability
+makes it proper. For one choice we therefore have $N=R(b')$.
+Put $b''=b-b'$. Both dimensions are semistable. The direct-sum morphism
+\[
+ Y_\theta(b')\times Y_\theta(b'')\longrightarrow Y_\theta(b)
+\]
+has finite fibres by uniqueness of the multiplicities of stable factors
+in a polystable representation. It is proper, hence finite onto its image.
+Its image lies in $Y\setminus Y^s$, of dimension at most one. Thus one
+factor moduli space is a point.
+
+If a semistable dimension has point moduli, each of its stable factors is
+exceptional. Otherwise the stable representations of the dimension $e$
+of such a factor have moduli dimension $1-\langle e,e\rangle\geq1$.
+Replacing that factor in a polystable representative would produce a
+positive-dimensional collection of distinct S-equivalence classes, a
+contradiction.
+
+Suppose first that $Y_\theta(b')$ is a point. A stable factor occurring as
+a subobject of a general $b'$-dimensional representation is thus a fixed
+exceptional $\theta$-stable object $E$, with $e=\dim E$ and $\theta(e)=0$.
+A finite choice among its factors suffices to find one $E$ occurring in
+general points of $N$. The closed irreducible incidence image $R(e)$ of subobjects of dimension
+$e$ therefore contains $N$. It is proper since a general stable object has
+no proper subobject of weight zero. Thus $R(e)=N$; the subobject on the
+dense marked locus is isomorphic to $E$. Closedness here is used for
+the dimension-vector condition; only density is needed for the fixed
+isomorphism type.
+For a general stable $W$ of dimension $b$ we have
+$\operatorname{Hom}(E,W)=0$. An image of a nonzero map would be a quotient
+of the stable object $E$ of weight at least zero, and a proper subobject
+of $W$ of negative weight. It is proper because $e<b$.
+The $e$-subrepresentation incidence has dimension
+\[
+ \dim X+\langle e,b-e\rangle
+ =\dim X+\langle e,b\rangle-1.
+\]
+Its image is the divisor $N$. If its general fibre has dimension $f$, then
+$\langle e,b\rangle=f\geq0$. The Hom vanishing and the Euler identity give
+the opposite inequality. Hence $\langle e,b\rangle=0$ and
+$\operatorname{Ext}^1(E,W)=0$ generally.
+
+The determinant $c^E$ is nonzero and vanishes on $N$. On a semistable
+representation, a nonzero map from $E$ is injective. A proper nonzero
+quotient of $E$ would have positive weight, contradicting semistability
+of its image. Every other component of $Z(c^E)$ would therefore consist
+entirely of unstable representations, which has been excluded. We have
+$c^E=\mathrm{const}\cdot u^k$. Its weight is $\langle e,-\rangle$.
+The vector $e$ is primitive, since $\langle e,e\rangle=1$, and the Euler
+matrix is unimodular. On sincere support this weight is primitive as
+well. Thus $k=1$ and $\tau=\langle e,-\rangle$.
+
+For every $s\geq0$ and $j\geq1$, a semi-invariant of weight
+$s\theta+j\tau$ vanishes at a general point of $N$. That point contains
+$E$ and $(s\theta+j\tau)(e)=j>0$, violating the necessary
+semistability inequality for a nonvanishing semi-invariant. Divisibility
+by the prime $u$, followed by induction on $j$, proves
+\begin{equation}\label{eq:transfer-divisibility}
+ \operatorname{SI}(Q,b)_{s\theta+j\tau}
+ =u^j\operatorname{SI}(Q,b)_{s\theta}.
+\end{equation}
+It follows that localization at $u$ preserves the entire $\theta$-graded
+ring. Now $X_u$ is the $b$-dimensional part of $E^\perp$. This category
+is equivalent to representations of an acyclic quiver with one fewer
+vertex. Its simple objects and the composition multiplicities of $b$
+give exactly the construction \eqref{eq:transfer-associated} for every
+$t$. Delete zero multiplicities if necessary. Equations
+\eqref{eq:transfer-characters} and \eqref{eq:transfer-divisibility}
+preserve the graded ring at $t=1$ and give the required injection for
+all $t$. Stability again passes to the smaller category. Induction applies.
+
+If instead $Y_\theta(b'')$ is a point, a general point of $N$ has a fixed
+exceptional stable quotient $E$, of dimension $e$ and weight zero.
+Duality gives $\operatorname{Hom}(W,E)=0$ generally,
+$\langle b,e\rangle=0$, and $c_E=\mathrm{const}\cdot u$, with
+$\tau=-\langle-,e\rangle$. For completeness, on the general divisor let
+$K$ be the kernel of the quotient onto $E$. Then
+\[
+ (s\theta+j\tau)(\dim K)
+ =-j\langle b-e,e\rangle=j>0.
+\]
+This is the positive subobject test which proves the same divisibility
+formula. One now uses ${}^\perp E$. This covers both divisor cases.
+
+\paragraph{The two-vertex endpoint and every dilation.}
+There remain two sincere vertices, with $m$ parallel arrows in one
+direction. Write $b=(x,y)$ with $x,y>0$. The moduli dimension gives
+\begin{equation}\label{eq:transfer-vieta}
+ x^2+y^2+1=mxy.
+\end{equation}
+If $y>x$, the other root
+$y'=mx-y=(x^2+1)/y$ is a positive integer and $y'\leq x<y$.
+The symmetric operation applies when $x>y$. Repeatedly decreasing the sum
+reaches $x=y$. Equation \eqref{eq:transfer-vieta} then gives
+$(m-2)x^2=1$, so $m=3$ and $x=y=1$ at the endpoint.
+
+Here the reduction of semi-invariants is a direct complementary-minor
+calculation. At a sink of dimension $y$, combine the three arrow matrices
+into $A\colon\mathbb C^{3x}\to\mathbb C^y$. Its maximal minors are the
+Pl\"ucker coordinates. Replacing a quotient of dimension $y$ by its
+kernel of dimension $3x-y$ identifies the coordinate rings of the two
+Grassmann cones, degree by degree. Restricting the $\operatorname{GL}(3x)$
+action to the three copies of $\operatorname{GL}(x)$ gives the change in
+characters. In the transformation convention
+\[
+ f(g_yAg_x^{-1})=\det(g_x)^{-u}\det(g_y)^v f(A),
+\]
+the new, reversed-arrow source exponent is $-v$ and its target exponent
+is $3v-u$. Indeed the determinant twist on $\mathbb C^{3x}$ restricts to
+$\det(g_x)^{3v}$. The same calculation for
+$\mathbb C^{3tx}\to\mathbb C^{ty}$ gives the identical exponent change.
+It is also compatible with every multiple of the weight. A stable representation has full rank at the reflected sink or source,
+since a simple direct summand there would contradict stability. Here is
+also an explicit check of stability after reflecting a sink. Write the
+old stability weight as $(u,-v)$, where $ux=vy$ and $u,v>0$; positivity
+follows from effectivity of the nonconstant polynomial weight. Put
+$K=\ker A\subset U^{\oplus3}$, $\dim U=x$. The new weight, in the order
+(new source, new target), is $(v,u-3v)$. For a subobject $(S,T)$ of the
+reflected representation, $S\subset K\cap T^{\oplus3}$, so, writing
+$r=\dim T$, its weight is at most
+\[
+ v\dim(K\cap T^{\oplus3})+(u-3v)r
+ =ur-v\dim A(T^{\oplus3}).
+\]
+This is the weight of the old subobject generated by $T$. It is strictly
+negative when $0\ne T\ne U$. If $T=U$ and $S\ne K$, the new weight is
+strictly negative because $v>0$. The case $T=0$ gives the zero subobject.
+Duality proves the corresponding source calculation. The full-rank open
+sets correspond by the kernel/quotient construction, so general stability
+is preserved. The graded ring hypothesis and the spaces of the fixed
+weight at every $tb$ pass through all the reductions as well.
+
+At $(1,1)$ the three arrows are three scalar variables of one primitive
+weight. An effective weight is its $j$-fold multiple, $j\geq1$, and its
+degree-one space has dimension $\binom{j+2}{2}$. The ring hypothesis forces
+$j=1$. For $(t,t)$, the relevant semi-invariants are homogeneous of degree
+$t$ in three $t\times t$ matrices. Schur--Weyl decomposition of
+\[
+ \operatorname{Sym}^t
+ ((\mathbb C^t)^*\otimes\mathbb C^t\otimes\mathbb C^3)
+\]
+selects the determinant representations on the first two factors. Each
+corresponds to the sign representation of the symmetric group $S_t$.
+Their tensor product is trivial. The remaining multiplicity space is
+therefore $\operatorname{Sym}^t\mathbb C^3$, up to duality, of dimension
+$\binom{t+2}{2}$. This proves the bound for every $t\geq1$ and closes
+the induction.
+\end{proof}
+
+\begin{lemma}[Unstable-divisor reduction]\label{lem:divisor}\label{lem:unstable-reduction}
+Let $b$ be sincere and $\theta$-stable. If the unstable locus contains a
+divisor, there exist an acyclic quiver $Q'$ with $|Q_0|-1$ vertices, a
+sincere $\theta'$-stable vector $d$, and product-compatible isomorphisms
+\[
+ \operatorname{SI}(Q',d)_{s\theta'}\simeq
+ \operatorname{SI}(Q,b)_{s\theta}\quad(s\geq0),
+\]
+together with injections
+\[
+ \operatorname{SI}(Q,tb)_\theta\lhook\joinrel\longrightarrow
+ \operatorname{SI}(Q',td)_{\theta'}\quad(t\geq1).
+\]
+\end{lemma}
+\begin{proof}
+The unstable-divisor paragraph of the proof of
+Theorem~\ref{thm:transfer} uses general stability and the extension property
+of the theta bundle. It makes no use of the plane hypothesis. Its
+character-rank calculation gives precisely one fewer vertex, and all
+composition multiplicities $d_i$ are positive. Equations
+\eqref{eq:transfer-local-ring}--\eqref{eq:transfer-characters} give the
+asserted maps with their indicated degree ranges.
+\end{proof}
+
+\begin{proposition}[Transfer within the mutually stable case]
+\label{prop:mutual-transfer}
+Let $\langle a,b\rangle=0$, $a\circ b=3$, and suppose that $a$ and $b$
+are stable for $-\langle-,b\rangle$ and $\langle a,-\rangle$, respectively.
+Assume $q(a),q(b)\leq-1$. If either of the functions
+$a\circ tb$ and $sa\circ b$ is $\binom{t+2}{2}$ or
+$\binom{s+2}{2}$ for every positive integer, then both functions have that
+form for every positive integer. Both polarized moduli spaces are
+$(\mathbb P^2,\mathcal O(1))$.
+\end{proposition}
+\begin{proof}
+Suppose $sa\circ b=\binom{s+2}{2}$. Hilbert asymptotics of the genuine
+ample theta bundle give $\dim Y_b=2$ and $L_b^2=1$.
+Lemma~\ref{lem:surface-one} identifies its entire section ring with a
+polynomial ring on three generators in degree one.
+Theorem~\ref{thm:transfer} gives
+$a\circ tb\leq\binom{t+2}{2}$ for all $t$. The other moduli dimension is
+$1-q(a)\geq2$, and its ample bundle has positive leading Hilbert
+coefficient. The bound forces dimension two and $0<L_a^2\leq1$.
+Since $L_a$ is Cartier, its square is integral, hence equals one.
+Lemma~\ref{lem:surface-one} now gives the claimed equality in every
+degree on this side as well. Exchange the sides by vector-space duality
+on $Q^{op}$ for the reverse implication. In degree zero both functions
+have the value one.
+\end{proof}
+
+% ---- references ----
+\clearpage
+\begin{thebibliography}{GPS}
+\small
+\bibitem[Bec]{Beck}
+M. Beck, \emph{Multidimensional Ehrhart reciprocity}.
+\href{https://arxiv.org/abs/math/0111331}{arXiv:math/0111331}, Theorem~1.
+\bibitem[BI]{BI}
+P. B\"urgisser and C. Ikenmeyer, \emph{Deciding positivity of
+Littlewood--Richardson coefficients}, SIAM J. Discrete Math. \textbf{27}
+(2013), 1639--1681. \href{https://arxiv.org/abs/1204.2484}{arXiv:1204.2484}.
+\bibitem[DSW]{DSW}
+H. Derksen, A. Schofield and J. Weyman, \emph{On the number of
+subrepresentations of a general quiver representation}.
+\href{https://arxiv.org/abs/math/0507393}{arXiv:math/0507393}.
+\bibitem[DW00]{DW00}
+H. Derksen and J. Weyman, \emph{Semi-invariants of quivers and saturation
+for Littlewood--Richardson coefficients}, J. Amer. Math. Soc. \textbf{13}
+(2000), 467--479.
+\bibitem[DW]{DW}
+H. Derksen and J. Weyman, \emph{The combinatorics of quiver representations},
+Ann. Inst. Fourier (Grenoble) \textbf{61} (2011), 1061--1131.
+\href{https://arxiv.org/abs/math/0608288}{arXiv:math/0608288}.
+The numbering cited here is that of the arXiv version.
+\bibitem[Gro]{Fin}
+J. Groen, \emph{Fixed-multiplicity finiteness for ordinary
+Littlewood--Richardson stretching}, companion manuscript, version 0.2 (2026).
+\bibitem[GPS]{GPS}
+A. Garber, I. Pak and Z. Slonim, \emph{On stretched Kostka polynomials},
+\href{https://arxiv.org/abs/2611.18973}{arXiv:2611.18973v1} (2026).
+\bibitem[HL]{HL}
+D. Halpern-Leistner, \emph{The derived category of a GIT quotient},
+\href{https://arxiv.org/abs/1203.0276}{arXiv:1203.0276v3},
+particularly Theorem~3.29.
+\bibitem[Hos]{Hoskins}
+V. Hoskins, \emph{Stratifications associated to reductive group actions
+on affine spaces}, \href{https://arxiv.org/abs/1210.6811}{arXiv:1210.6811}.
+\bibitem[Ike]{Ikenmeyer}
+C. Ikenmeyer, \emph{Small Littlewood--Richardson coefficients},
+J. Algebraic Combin. \textbf{44} (2016), 1--29.
+\href{https://arxiv.org/abs/1209.1521}{arXiv:1209.1521v1}.
+The page references to the local cycle construction refer to this preprint.
+\bibitem[Kin]{King}
+A. D. King, \emph{Moduli of representations of finite dimensional algebras},
+Quart. J. Math. Oxford Ser. (2) \textbf{45} (1994), 515--530.
+\bibitem[KTT]{KTT}
+R. C. King, C. Tollu and F. Toumazet, \emph{Stretched
+Littlewood--Richardson and Kostka coefficients}, in \emph{Symmetry in Physics},
+CRM Proc. Lecture Notes \textbf{34} (2004), 99--112.
+\href{https://doi.org/10.1090/crmp/034/10}{doi:10.1090/crmp/034/10}.
+\bibitem[LBP]{LBP}
+L. Le Bruyn and C. Procesi, \emph{Semisimple representations of quivers},
+Trans. Amer. Math. Soc. \textbf{317} (1990), 585--598.
+\href{https://doi.org/10.1090/S0002-9947-1990-0958897-0}{doi:10.1090/S0002-9947-1990-0958897-0}.
+\bibitem[Lun]{Luna}
+D. Luna, \emph{Slices \'etales}, Bull. Soc. Math. France, M\'em.
+\textbf{33} (1973), 81--105.
+\href{https://www.numdam.org/item/MSMF_1973__33__81_0/}{Numdam},
+III, \S1, Corollaire~2.
+\bibitem[Ras]{Rassart}
+E. Rassart, \emph{A polynomiality property for Littlewood--Richardson
+coefficients}, J. Combin. Theory Ser. A \textbf{107} (2004), 161--179.
+\href{https://arxiv.org/abs/math/0308101}{arXiv:math/0308101}.
+\bibitem[She]{Sherman}
+C. Sherman, \emph{Quiver generalization of a conjecture of King, Tollu, and
+Toumazet}, J. Algebra \textbf{480} (2017), 487--504.
+\href{https://arxiv.org/abs/1603.05626}{arXiv:1603.05626}.
+\end{thebibliography}
+
+\end{document}
