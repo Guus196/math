@@ -15,6 +15,8 @@ Both papers ask what happens to a Littlewood–Richardson coefficient when we mu
 
 These are proposed proofs. I’d especially welcome feedback on the geometric arguments. If you spot a gap, please open an issue with the section and the step you’re concerned about.
 
+Guus Adema’s follow-up manuscript gives a proposed rank-independent degree bound and derives both the finiteness and value-three assertions. The proof was developed with GPT-6.3 Astra and Claude Opus 5.5. [A degree bound for stretched Littlewood–Richardson coefficients](papers/ktt-degree-bound/)
+
 ## What you can check
 
 The [Lean supplement](formal/) includes a useful shortcut. For any one triple with P(1) = 3, the two proposed formulas cover that triple exactly when P(3) ≤ 10. Lean also verifies the reduction of general finiteness to a uniform degree bound, and proves strict positivity for a family with examples in every degree from two onward.
